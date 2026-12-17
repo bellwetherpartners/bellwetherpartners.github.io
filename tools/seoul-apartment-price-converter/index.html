@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seoul Apartment Price Converter: eok &amp; pyeong to USD per sq ft | Bellwether Partners</title><meta name="description" content="Free calculator: convert a Seoul apartment price in eok (억) and size in pyeong or m² into US dollars, price per square foot and price per pyeong."><link rel="canonical" href="https://bellwetherpartners.github.io/tools/seoul-apartment-price-converter/">
+<meta property="og:title" content="Seoul Apartment Price Converter: eok &amp; pyeong to USD per sq ft | Bellwether Partners"><meta property="og:description" content="Free calculator: convert a Seoul apartment price in eok (억) and size in pyeong or m² into US dollars, price per square foot and price per pyeong."><meta property="og:type" content="website"><meta property="og:url" content="https://bellwetherpartners.github.io/tools/seoul-apartment-price-converter/"><meta property="og:image" content="https://bellwetherpartners.github.io/og.png"><meta property="og:site_name" content="Bellwether Partners">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Bellwether_Ptnr"><link rel="icon" href="https://bellwetherpartners.github.io/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://bellwetherpartners.github.io/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Seoul Apartment Price Converter", "applicationCategory": "FinanceApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any"}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="https://bellwetherpartners.github.io/">Bellwether <span>Partners</span></a>
+<nav class="main"><a href="https://bellwetherpartners.github.io/guides/">Guides</a><a href="https://bellwetherpartners.github.io/tools/">Free tools</a><a href="https://bellwetherpartners.github.io/shop/">Shop</a><a class="hide-m" href="https://seouldecoded.substack.com">Newsletter</a></nav></div></header><div class="wrap narrow"><div class="crumb"><a href="https://bellwetherpartners.github.io/">Home</a> › <a href="https://bellwetherpartners.github.io/tools/">Free tools</a></div>
+<article class="calc"><span class="tag">Free tool · Seoul</span><h1>Seoul Apartment Price Converter</h1>
+<p>Type a Seoul listing price and size. See it in US dollars, price per square foot, and price per pyeong. Use the <b>exclusive area</b> (전용면적) for an apples-to-apples comparison with US square footage.</p>
+<div class="row"><div><label for="eok">Price in eok (억 = ₩100,000,000)</label><input id="eok" type="number" step="0.1" value="25"></div>
+<div><label for="fx">KRW per 1 USD</label><input id="fx" type="number" step="1" value="1450"></div></div>
+<div class="row"><div><label for="size">Size</label><input id="size" type="number" step="0.1" value="84"></div>
+<div><label for="unit">Unit</label><select id="unit"><option value="m2">m² (exclusive area)</option><option value="py">pyeong (평, exclusive)</option><option value="sqft">sq ft</option></select></div></div>
+<div class="row"><div><label for="jeonse">Optional: jeonse deposit in eok</label><input id="jeonse" type="number" step="0.1" placeholder="e.g. 12"></div><div></div></div>
+<div class="out"><div><b id="usd">–</b>US dollars</div><div><b id="psf">–</b>per sq ft (USD)</div><div><b id="ppy">–</b>per pyeong (KRW)</div><div><b id="sqft">–</b>sq ft</div><div><b id="jr">–</b>jeonse ratio</div></div>
+<p id="fxnote" style="font-size:13px;color:#5d6676;margin-top:10px">Exchange rate is editable. We try to load today's rate automatically.</p>
+<h2>How it works</h2><ul><li>1 eok = ₩100,000,000. A "25-eok" apartment costs ₩2.5 billion.</li><li>1 pyeong = 3.3058 m² = 35.58 sq ft. 1 m² = 10.764 sq ft.</li><li>Jeonse ratio = jeonse deposit ÷ sale price. A high ratio means a smaller gap between renting and owning, and more risk for tenants if prices fall.</li></ul>
+<div class="cta"><span class="tag">Go deeper</span><h3>Seoul Home Field Guide</h3><p>The vocabulary, documents and visit checklists for renting or buying in Seoul as a newcomer.</p><a class="btn dark" href="https://bellwetherpartners.gumroad.com/l/seoul-home-field-guide?utm_source=site&utm_campaign=converter">Get the guide · $29</a></div>
+<p>Related: <a href="https://bellwetherpartners.github.io/guides/pyeong-to-square-feet/">Pyeong to square feet</a> · <a href="https://bellwetherpartners.github.io/guides/how-to-read-seoul-apartment-listing/">How to read a Seoul listing</a> · <a href="https://bellwetherpartners.github.io/guides/foreigners-buying-apartment-seoul/">Can foreigners buy in Seoul?</a></p>
+</article></div>
+<script>
+(function(){const $=id=>document.getElementById(id);
+function fmt(n,d){return n.toLocaleString('en-US',{maximumFractionDigits:d||0})}
+function calc(){const eok=+$('eok').value,fx=+$('fx').value,s=+$('size').value,u=$('unit').value;
+ if(!(eok>0&&fx>0&&s>0)){return}
+ const m2=u==='m2'?s:u==='py'?s*3.305785:s/10.7639, sq=m2*10.7639, py=m2/3.305785, krw=eok*1e8, usd=krw/fx;
+ $('usd').textContent='$'+fmt(usd); $('psf').textContent='$'+fmt(usd/sq); $('ppy').textContent='₩'+fmt(krw/py/1e6,1)+'M'; $('sqft').textContent=fmt(sq);
+ const j=+$('jeonse').value; $('jr').textContent=j>0?fmt(j/eok*100,1)+'%':'–';}
+['eok','fx','size','unit','jeonse'].forEach(i=>$(i).addEventListener('input',calc));calc();
+fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>{if(d&&d.rates&&d.rates.KRW){$('fx').value=Math.round(d.rates.KRW);$('fxnote').textContent='Rate loaded automatically ('+(d.time_last_update_utc||'').slice(0,16)+'). You can edit it.';calc();}}).catch(()=>{});
+})();
+</script>
+<div class="band"><div class="wrap narrow"><h2>Get the Seoul Decoded letter</h2><p>One plain-English note a week on Seoul apartments and US stocks. Free.</p>
+<form class="subscribe" action="https://seouldecoded.substack.com/subscribe" method="get" target="_blank"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><button class="btn" type="submit" style="border:0;cursor:pointer">Subscribe free</button></form></div></div><div class="foot"><div class="wrap"><p class="serif" style="font-size:20px;color:#f7f3ea;margin:0">Bellwether Partners</p>
+<p>Seoul apartments and US stocks, decoded in plain English by a US citizen in Seoul.</p>
+<p><a href="https://bellwetherpartners.github.io/guides/">Guides</a> · <a href="https://bellwetherpartners.github.io/tools/">Free tools</a> · <a href="https://bellwetherpartners.github.io/shop/">Shop</a> · <a href="https://seouldecoded.substack.com">Newsletter</a> · <a href="https://www.youtube.com/@BellwetherPartners">YouTube</a> · <a href="https://x.com/Bellwether_Ptnr">X</a> · <a href="https://www.instagram.com/bellwether_partners/">Instagram</a> · <a href="https://bellwetherpartners.github.io/about/">About</a></p>
+<p>Education only. Not investment, tax, legal or real-estate advice, and not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or real-estate agent.</p><p>© 2026 Bellwether Partners</p></div></div></body></html>

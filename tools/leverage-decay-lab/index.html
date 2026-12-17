@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leverage Decay Lab</title><style>
+:root{--bg:#f1f2ef;--card:#fff;--sunk:#e8eae5;--ink:#141b26;--mute:#566070;--line:#d9ddd6;--gold:#8c6d2c;--ok:#1b8a5a;--warn:#b5651d;--bad:#b3261e;--s1:#2a78d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e131b;--card:#151c27;--sunk:#1b2431;--ink:#e8ecf2;--mute:#a2acba;--line:#27313f;--gold:#d8b566;--ok:#3cc28a;--warn:#e39a4f;--bad:#ef6b62;--s1:#3987e5}}
+:root[data-theme="dark"]{--bg:#0e131b;--card:#151c27;--sunk:#1b2431;--ink:#e8ecf2;--mute:#a2acba;--line:#27313f;--gold:#d8b566;--ok:#3cc28a;--warn:#e39a4f;--bad:#ef6b62;--s1:#3987e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:24px 16px 40px}
+.k{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font:600 clamp(28px,5vw,44px)/1.05 Georgia,serif;margin:6px 0 8px}h2{font-size:17px;margin:0 0 10px}h3{font-size:14.5px;margin:14px 0 6px}
+.lede{color:var(--mute);max-width:68ch;margin:0}.mute{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.two{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}@media (max-width:820px){.two{grid-template-columns:1fr}}
+.ctl{display:flex;flex-direction:column;gap:10px}.ctl label,.form label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+textarea{min-height:64px;resize:vertical}input[type=checkbox],input[type=radio]{width:auto}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.btn{border:1px solid var(--gold);background:var(--gold);color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}.btn.ghost{background:transparent;color:var(--gold)}
+.tag{display:inline-block;font:600 11px ui-monospace,Menlo,monospace;padding:2px 7px;border-radius:99px;border:1px solid currentColor}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-bad{color:var(--bad)}.t-mute{color:var(--mute)}
+.item{border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border-bottom:0}.item b{font-size:14.5px}
+table{width:100%;border-collapse:collapse}th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13.5px}.num{font:13px ui-monospace,Menlo,monospace;text-align:right}
+.ov{overflow-x:auto}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hit{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}.hit div{background:var(--sunk);border-radius:8px;padding:10px}.hit b{display:block;font:500 20px ui-monospace,Menlo,monospace}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:99px;cursor:pointer;font:inherit;font-size:13.5px}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.foot{margin-top:22px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}.chk input{margin-top:5px}.chk.done span{text-decoration:line-through;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600}
+@media print{.tabs,.noprint{display:none!important}.pane{display:block!important}body{background:#fff;color:#000}.card{border-color:#ccc}}
+</style><link rel="canonical" href="https://bellwetherpartners.github.io/tools/leverage-decay-lab/"><meta property="og:image" content="https://bellwetherpartners.github.io/og.png"></head><body><div style="background:#0f1d33;color:#f7f3ea;padding:10px 16px;font:14px Inter,sans-serif"><a href="https://bellwetherpartners.github.io/" style="color:#b08d57;text-decoration:none;letter-spacing:2px">BELLWETHER PARTNERS</a> · Free tool · <a href="https://bellwetherpartners.github.io/tools/" style="color:#d9d3c4">More free tools</a> · <a href="https://seouldecoded.substack.com" style="color:#d9d3c4">Free newsletter</a></div>
+<div class="wrap">
+<div class="k">Leverage Decay Lab · free · v1 · EN/KR</div>
+<h1>Why a 3x fund can lose money<br>while the index goes nowhere.</h1>
+<p class="lede">Daily-reset leveraged ETFs promise 2x or 3x of <b>one day's</b> move, not of a year's. Over many days, volatility quietly eats the return. Play with made-up price paths below and watch it happen. 레버리지 ETF의 변동성 끌림(volatility decay)을 가상 경로로 직접 확인하는 실험실이에요. No real tickers, no backtests, no forecasts.</p>
+
+<div class="tabs noprint" id="tabs"><button data-p="p1" class="on">1 · Zig-zag 지그재그</button><button data-p="p2">2 · Random paths 무작위 경로</button><button data-p="p3">3 · The math 원리</button><button data-p="p4">4 · Checklist 체크리스트</button></div>
+
+<div class="pane on" id="p1"><div class="card">
+<h2>A market that goes up and down by the same %</h2>
+<p>The index alternates: up X% one day, down X% the next. Choose the size and number of days.</p>
+<div class="form">
+<label>Daily move X (%)<input type="number" id="zx" value="5" min="0.1" max="30" step="0.1"></label>
+<label>Days<input type="number" id="zd" value="40" min="2" max="500"></label>
+<label>Leverage<select id="zl"><option>2</option><option selected>3</option><option>-1</option><option>-3</option></select></label>
+</div>
+<div class="hit" id="zh"></div>
+<svg id="zs" viewBox="0 0 600 220" role="img" aria-label="Index versus leveraged fund value over days" style="width:100%;height:auto;margin-top:10px"></svg>
+<p class="k" id="zt"></p>
+</div></div>
+
+<div class="pane" id="p2"><div class="card">
+<h2>Many random markets with the same average</h2>
+<p>Each path draws daily moves at random with the drift and volatility you set. The leveraged fund is rebuilt from those same days. Results are a simulation of made-up markets, not of any real fund.</p>
+<div class="form">
+<label>Yearly drift of index (%)<input type="number" id="rm" value="8" step="0.5"></label>
+<label>Yearly volatility (%)<input type="number" id="rv" value="25" min="1" max="120" step="1"></label>
+<label>Years<input type="number" id="ry" value="5" min="1" max="20"></label>
+<label>Leverage<select id="rl"><option>2</option><option selected>3</option></select></label>
+<label>Fund fee per year (%)<input type="number" id="rf" value="0.9" step="0.05" min="0"></label>
+<label>Paths<input type="number" id="rn" value="400" min="50" max="3000" step="50"></label>
+</div>
+<button class="btn noprint" id="rgo">Run again 다시 돌리기</button>
+<div class="hit" id="rh"></div>
+<div class="ov"><table><thead><tr><th>Outcome of leveraged fund vs. leverage × index</th><th class="num">Share of paths</th></tr></thead><tbody id="rb"></tbody></table></div>
+<p class="k" id="rt"></p>
+</div></div>
+
+<div class="pane" id="p3"><div class="card">
+<h2>The math in one line</h2>
+<p>For a daily-reset fund with leverage L, a rough long-run growth rate is:</p>
+<p style="font:500 16px ui-monospace,Menlo,monospace;background:var(--sunk);padding:12px;border-radius:8px;overflow-x:auto">growth ≈ L × μ − (L² − L) × σ² ÷ 2 − fees − financing</p>
+<p>μ is the index's average return, σ its volatility. The drag term grows with <b>L²</b>: tripling leverage multiplies the volatility drag by six compared with 1x (3² − 3 = 6). That is why 3x funds do best in calm, steady trends and worst in choppy markets.</p>
+<div class="grid2">
+<div class="item"><b>Path dependence 경로 의존성</b><div>Two markets ending at the same level can leave a leveraged fund in very different places.</div></div>
+<div class="item"><b>Not a buy-and-hold multiplier</b><div>"3x" is only true for a single day. Over a year it can be more or less than 3x.</div></div>
+<div class="item"><b>Gaps and crashes</b><div>A one-day index fall of 33% would wipe out a 3x fund before fees. Real funds manage this, but the risk is real.</div></div>
+<div class="item"><b>Single-stock leverage</b><div>Single stocks are usually far more volatile than an index, so the σ² drag is much larger.</div></div>
+</div>
+</div></div>
+
+<div class="pane" id="p4"><div class="card">
+<h2>Before you hold a leveraged ETF</h2>
+<div id="ck"></div>
+<p class="k">Tick what applies to you. Saved only in this browser.</p>
+</div></div>
+
+<div class="foot">Educational simulation only. Made-up data; not a forecast, not a recommendation of any security, not investment advice. More rule-based money tools: Bellwether Partners on Gumroad. © Bellwether Partners</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+const pct=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%';
+function line(pts,mx,mn,col,w){return `<polyline fill="none" stroke="${col}" stroke-width="${w}" points="${pts.map((v,i)=>`${40+i*(550/(pts.length-1))},${200-(v-mn)/(mx-mn||1)*180}`).join(' ')}"/>`}
+function zig(){const x=(+$('zx').value||0)/100,d=Math.max(2,Math.min(500,+$('zd').value||2)),L=+$('zl').value;let a=[1],b=[1];
+ for(let i=0;i<d;i++){const r=i%2?-x:x;a.push(a[i]*(1+r));b.push(Math.max(0,b[i]*(1+L*r)))}
+ const mx=Math.max(...a,...b),mn=Math.min(...a,...b),cs=getComputedStyle(document.documentElement);
+ $('zs').innerHTML=`<line x1="40" x2="590" y1="${200-(1-mn)/(mx-mn||1)*180}" y2="${200-(1-mn)/(mx-mn||1)*180}" stroke="${cs.getPropertyValue('--line')}" stroke-dasharray="4 4"/>`+line(a,mx,mn,cs.getPropertyValue('--mute'),2)+line(b,mx,mn,cs.getPropertyValue('--s1'),2.5)+`<text x="40" y="214" font-size="11" fill="${cs.getPropertyValue('--mute')}">day 0</text><text x="590" y="214" font-size="11" text-anchor="end" fill="${cs.getPropertyValue('--mute')}">day ${d}</text><text x="44" y="16" font-size="12" fill="${cs.getPropertyValue('--s1')}">${L}x fund</text><text x="110" y="16" font-size="12" fill="${cs.getPropertyValue('--mute')}">index</text>`;
+ const ia=a[d]-1,ib=b[d]-1;
+ $('zh').innerHTML=`<div><span class="k">Index</span><b>${pct(ia)}</b></div><div><span class="k">${L}x × index</span><b>${pct(L*ia)}</b></div><div><span class="k">${L}x fund (actual)</span><b style="color:var(--${ib<L*ia?'bad':'ok'})">${pct(ib)}</b></div>`;
+ $('zt').textContent=`After ${d} days of ±${(x*100).toFixed(1)}% the index is ${pct(ia)}, but the ${L}x fund is ${pct(ib)}. The gap is volatility decay, before any fees.`}
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+function run(){const m=(+$('rm').value||0)/100,s=Math.max(.01,(+$('rv').value||1)/100),Y=Math.max(1,Math.min(20,+$('ry').value||1)),L=+$('rl').value,f=(+$('rf').value||0)/100,N=Math.max(50,Math.min(3000,+$('rn').value||50));
+ const n=Math.round(252*Y),mu=m/252,sd=s/Math.sqrt(252),fd=f/252;let idx=[],lev=[],worse=0,lossWhileUp=0,wiped=0;
+ for(let k=0;k<N;k++){let a=1,b=1;for(let i=0;i<n;i++){const r=mu+sd*gauss();a*=1+r;b=Math.max(0,b*(1+L*r-fd))}idx.push(a-1);lev.push(b-1);if(b-1<L*(a-1))worse++;if(a>1&&b<1)lossWhileUp++;if(b<.1)wiped++}
+ const med=v=>{const c=[...v].sort((x,y)=>x-y);return c[Math.floor(c.length/2)]};
+ $('rh').innerHTML=`<div><span class="k">Median index</span><b>${pct(med(idx))}</b></div><div><span class="k">Median ${L}x fund</span><b>${pct(med(lev))}</b></div><div><span class="k">Fund lost money while index rose</span><b>${(lossWhileUp/N*100).toFixed(0)}%</b></div>`;
+ $('rb').innerHTML=`<tr><td>Fund did worse than ${L}x the index's total return</td><td class="num">${(worse/N*100).toFixed(0)}%</td></tr><tr><td>Fund did better than ${L}x the index's total return</td><td class="num">${(100-worse/N*100).toFixed(0)}%</td></tr><tr><td>Fund lost 90% or more</td><td class="num">${(wiped/N*100).toFixed(0)}%</td></tr>`;
+ $('rt').textContent=`${N} made-up markets, ${Y} year(s), ${(s*100).toFixed(0)}% volatility. Raise volatility and watch the median ${L}x result fall even with the same drift.`}
+const C=['I know this fund resets daily and is meant for short holding periods','I have read the fund\'s own prospectus section on long-term holding','I know what a 33% one-day index fall would do to this fund','I sized the position so a −80% outcome would not change my life','I have an exit rule written down before buying','I am not buying because of a recent big green day','I am not using leverage on a single stock'];
+let st={};try{st=JSON.parse(localStorage.getItem('ldl_c')||'{}')}catch(e){}
+function ck(){$('ck').innerHTML=C.map((c,i)=>`<label class="chk ${st[i]?'done':''}"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${c}</span></label>`).join('');$('ck').querySelectorAll('input').forEach(c=>c.onchange=()=>{st[c.dataset.i]=c.checked;try{localStorage.setItem('ldl_c',JSON.stringify(st))}catch(e){}ck()})}
+['zx','zd','zl'].forEach(i=>$(i).addEventListener('input',zig));
+$('rgo').onclick=()=>{seed=Math.floor(Math.random()*4e9);run()};['rm','rv','ry','rl','rf','rn'].forEach(i=>$(i).addEventListener('change',run));
+zig();run();ck();
+</script>
+
+</body></html>
