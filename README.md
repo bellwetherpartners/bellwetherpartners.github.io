@@ -1,2 +1,2 @@
 # bellwetherpartners.github.io
-Bellwether Partners — asset management, explained by the rules.
+Bellwether Partners — Seoul apartments &amp; US stocks, decoded in plain English.
