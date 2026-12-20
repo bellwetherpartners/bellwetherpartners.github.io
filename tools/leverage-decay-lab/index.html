@@ -33,6 +33,7 @@ details{border-bottom:1px solid var(--line);padding:8px 0}summary{cursor:pointer
 <h1>Why a 3x fund can lose money<br>while the index goes nowhere.</h1>
 <p class="lede">Daily-reset leveraged ETFs promise 2x or 3x of <b>one day's</b> move, not of a year's. Over many days, volatility quietly eats the return. Play with made-up price paths below and watch it happen. 레버리지 ETF의 변동성 끌림(volatility decay)을 가상 경로로 직접 확인하는 실험실이에요. No real tickers, no backtests, no forecasts.</p>
 
+<div class="card noprint" id="presets" style="margin-bottom:12px"><b>One-click scenarios</b> <span class="k">Illustrative settings for the random-path simulator, not records of any real year or fund.</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn ghost" data-m="-33" data-v="35" data-y="1">Tech-bear year: index −33%, 35% vol</button><button class="btn ghost" data-m="0" data-v="35" data-y="1">Flat but choppy: index 0%, 35% vol</button><button class="btn ghost" data-m="10" data-v="60" data-y="1">Crash and rebound: index +10%, 60% vol</button></div></div>
 <div class="tabs noprint" id="tabs"><button data-p="p1" class="on">1 · Zig-zag 지그재그</button><button data-p="p2">2 · Random paths 무작위 경로</button><button data-p="p3">3 · The math 원리</button><button data-p="p4">4 · Checklist 체크리스트</button></div>
 
 <div class="pane on" id="p1"><div class="card">
@@ -113,6 +114,7 @@ const C=['I know this fund resets daily and is meant for short holding periods',
 let st={};try{st=JSON.parse(localStorage.getItem('ldl_c')||'{}')}catch(e){}
 function ck(){$('ck').innerHTML=C.map((c,i)=>`<label class="chk ${st[i]?'done':''}"><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span>${c}</span></label>`).join('');$('ck').querySelectorAll('input').forEach(c=>c.onchange=()=>{st[c.dataset.i]=c.checked;try{localStorage.setItem('ldl_c',JSON.stringify(st))}catch(e){}ck()})}
 ['zx','zd','zl'].forEach(i=>$(i).addEventListener('input',zig));
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>{$('rm').value=b.dataset.m;$('rv').value=b.dataset.v;$('ry').value=b.dataset.y;$('rl').value='3';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='p2'));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p2'));seed=7;run();$('rh').scrollIntoView({behavior:'smooth',block:'center'})});
 $('rgo').onclick=()=>{seed=Math.floor(Math.random()*4e9);run()};['rm','rv','ry','rl','rf','rn'].forEach(i=>$(i).addEventListener('change',run));
 zig();run();ck();
 </script>
