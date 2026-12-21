@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="color-scheme" content="light">
+<title>Position Sizing &amp; Leverage Drawdown Calculator | Bellwether Partners</title>
+<meta name="description" content="Free interactive calculator: how big a position your risk budget allows, what a stop-loss costs, and what 2x/3x leverage does to the recovery math. Runs entirely in your browser with zero tracking.">
+<link rel="canonical" href="https://bellwetherpartners.github.io/studio/demo/position-sizing/">
+<style>
+  :root{
+    --navy:#0F1E36;
+    --navy2:#162a4c;
+    --ivory:#F7F5F0;
+    --paper:#FFFDF8;
+    --gold:#B89B64;
+    --gold-d:#8C6D2C;
+    --gold-l:#D9C398;
+    --ink:#1A2233;
+    --mute:#5B6475;
+    --line:#E4DDCE;
+    --sunk:#F1EDE3;
+    --rust:#A23B2A;
+    --ok:#1B7A52;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font:16px/1.55 var(--sans);
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+    overflow-x:hidden;
+  }
+  button{font:inherit}
+  .bw-app{max-width:920px;margin:0 auto;padding:0 0 26px}
+
+  /* ---------- Header band ---------- */
+  .bw-head{
+    background:var(--navy);
+    color:var(--ivory);
+    padding:26px 26px 24px;
+    border-bottom:3px solid var(--gold);
+    box-shadow:0 0 0 100vmax var(--navy);
+    clip-path:inset(0 -100vmax);
+  }
+  .bw-brandline{
+    display:flex;align-items:center;gap:9px;
+    font-size:11px;font-weight:700;letter-spacing:2.6px;text-transform:uppercase;
+    color:var(--gold);
+  }
+  .bw-mark{display:inline-flex;width:18px;height:18px;flex:0 0 18px}
+  .bw-mark svg{display:block;width:100%;height:100%}
+  .bw-head h1{
+    font-family:var(--serif);font-weight:600;letter-spacing:.2px;
+    font-size:clamp(28px,4.6vw,42px);line-height:1.08;margin:14px 0 8px;color:var(--ivory);
+  }
+  .bw-head p{
+    margin:0;max-width:640px;font-size:15px;line-height:1.55;color:#CFC9BA;
+  }
+
+  /* ---------- Layout ---------- */
+  .bw-main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:20px 20px 0;align-items:start}
+  @media (max-width:740px){ .bw-main{grid-template-columns:1fr} }
+
+  /* ---------- Inputs panel ---------- */
+  .bw-inputs{
+    background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--navy);
+    padding:16px 16px 14px;
+  }
+  .bw-inputs-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .bw-inputs h2{
+    font-family:var(--serif);font-weight:600;font-size:23px;color:var(--navy);margin:0;letter-spacing:.2px;
+  }
+  .bw-reset{
+    background:none;border:0;padding:2px 0;cursor:pointer;
+    font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-d);
+    border-bottom:1px solid var(--gold);line-height:1.2;
+  }
+  .bw-reset:hover{color:var(--navy);border-color:var(--navy)}
+  .bw-reset:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .bw-field{margin:0 0 13px}
+  .bw-field>label,.bw-field>legend{
+    display:block;padding:0;margin:0 0 5px;
+    font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);
+  }
+  fieldset.bw-field{border:0;min-width:0;padding:0}
+  .bw-inputwrap{
+    display:flex;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:2px;
+    transition:border-color .12s,box-shadow .12s;
+  }
+  .bw-inputwrap:focus-within{border-color:var(--navy);box-shadow:0 0 0 2px rgba(184,155,100,.35)}
+  .bw-pre,.bw-suf{
+    flex:0 0 auto;color:var(--mute);font-size:15px;font-weight:600;line-height:1;
+  }
+  .bw-pre{padding:0 0 0 10px}
+  .bw-suf{padding:0 10px 0 0}
+  .bw-inputwrap input{
+    flex:1 1 auto;min-width:0;width:100%;
+    border:0;background:transparent;outline:0;
+    padding:8px 10px;color:var(--navy);
+    font:600 19px/1.3 var(--sans);letter-spacing:.1px;
+    font-variant-numeric:tabular-nums;
+    -moz-appearance:textfield;appearance:textfield;
+  }
+  .bw-inputwrap input::-webkit-outer-spin-button,
+  .bw-inputwrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .bw-inputwrap input:invalid{color:var(--rust)}
+  .bw-hint{font-size:12px;line-height:1.4;color:var(--mute);margin:5px 0 0}
+
+  /* Leverage segmented control */
+  .bw-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .bw-segopt{position:relative;display:block;cursor:pointer}
+  .bw-segopt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .bw-segopt span{
+    display:block;padding:7px 4px 6px;text-align:center;
+    background:#fff;border:1px solid var(--line);border-radius:2px;
+    transition:background .12s,border-color .12s,color .12s;
+  }
+  .bw-segopt b{display:block;font-size:18px;font-weight:700;line-height:1.15;color:var(--navy);letter-spacing:.2px}
+  .bw-segopt i{
+    display:block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.9px;
+    text-transform:uppercase;color:var(--mute);margin-top:2px;white-space:nowrap;
+  }
+  .bw-segopt input:checked+span{background:var(--navy);border-color:var(--navy)}
+  .bw-segopt input:checked+span b{color:var(--ivory)}
+  .bw-segopt input:checked+span i{color:var(--gold-l)}
+  .bw-segopt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+  .bw-segopt:hover input:not(:checked)+span{border-color:var(--gold)}
+
+  .bw-privacy{
+    margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.5;color:var(--mute);
+    display:flex;gap:7px;align-items:flex-start;
+  }
+  .bw-lock{flex:0 0 auto;width:12px;height:14px;margin-top:1px}
+
+  /* ---------- Result cards ---------- */
+  .bw-results{display:flex;flex-direction:column;gap:11px;min-width:0}
+  .bw-card{
+    background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);
+    padding:13px 16px 12px;min-width:0;
+  }
+  .bw-eyebrow{
+    display:block;font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+    color:var(--gold-d);margin-bottom:2px;
+  }
+  .bw-value{
+    display:block;font-size:clamp(28px,4.2vw,38px);font-weight:700;line-height:1.12;
+    color:var(--navy);letter-spacing:-.4px;overflow-wrap:anywhere;
+  }
+  .bw-value .bw-plus{color:var(--ok);font-weight:600;margin-right:1px}
+  .bw-value .bw-minus{color:var(--rust);font-weight:600;margin-right:1px}
+  .bw-sub{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--mute)}
+  .bw-sub b{color:var(--navy);font-weight:700}
+  .bw-sub .bw-loss{color:var(--rust)}
+  .bw-sub .bw-gain{color:var(--ok)}
+  .bw-formula{margin:2px 0 0;font-size:12px;color:var(--mute);font-style:italic}
+
+  .bw-bars{margin-top:9px;display:grid;gap:4px}
+  .bw-barline{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:7px;align-items:center;font-size:10.5px;color:var(--mute)}
+  .bw-barline em{font-style:normal;letter-spacing:.5px;text-transform:uppercase;font-weight:700;font-size:9.5px}
+  .bw-track{height:5px;background:var(--sunk);border-radius:1px;overflow:hidden}
+  .bw-fill{display:block;height:100%;width:0;border-radius:1px;transition:width .2s ease}
+  .bw-fill.commit{background:var(--navy)}
+  .bw-fill.expo{background:var(--gold)}
+  .bw-barline b{font-weight:700;color:var(--navy);font-size:11.5px;min-width:34px;text-align:right}
+
+  .bw-warn{
+    background:#FBF0EC;border:1px solid #E7BCAE;border-left:3px solid var(--rust);
+    color:#7A2A1C;padding:9px 12px;font-size:12.5px;line-height:1.5;border-radius:2px;
+  }
+  .bw-warn b{font-weight:700}
+
+  /* ---------- Leverage comparison ---------- */
+  .bw-section{padding:24px 20px 0}
+  .bw-section h2{
+    font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.2;color:var(--navy);
+    margin:0 0 4px;letter-spacing:.2px;
+  }
+  .bw-lead{margin:0 0 12px;font-size:13.5px;color:var(--mute);line-height:1.5}
+  .bw-lead b{color:var(--navy)}
+  .bw-levs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+  @media (max-width:600px){ .bw-levs{grid-template-columns:1fr} }
+  .bw-lev{
+    background:var(--paper);border:1px solid var(--line);padding:13px 14px 10px;position:relative;
+    transition:border-color .12s,box-shadow .12s;
+  }
+  .bw-lev.is-active{border-color:var(--navy);box-shadow:inset 0 3px 0 var(--gold)}
+  .bw-lev-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .bw-lev-head strong{
+    font-family:var(--serif);font-size:29px;font-weight:600;line-height:1;color:var(--navy);letter-spacing:.2px;
+  }
+  .bw-lev-tag{
+    font-size:9.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);
+    border:1px solid var(--line);padding:2px 6px;border-radius:2px;background:#fff;white-space:nowrap;
+  }
+  .bw-lev.is-active .bw-lev-tag{background:var(--navy);border-color:var(--navy);color:var(--gold-l)}
+  .bw-lev dl{margin:0}
+  .bw-lev-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #EEE8DA}
+  .bw-lev-row:first-child{border-top:0}
+  .bw-lev-row dt{font-size:11px;color:var(--mute);letter-spacing:.2px;white-space:nowrap}
+  .bw-lev-row dd{margin:0;font-size:14px;font-weight:700;color:var(--navy);text-align:right;white-space:nowrap}
+  .bw-lev-row dd.bw-neg{color:var(--rust)}
+  .bw-lev-row dd.bw-pos{color:var(--ok)}
+  .bw-fine{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--mute)}
+
+  /* ---------- Drag note ---------- */
+  .bw-note{
+    margin:22px 20px 0;background:var(--navy);color:var(--ivory);
+    border-left:4px solid var(--gold);padding:18px 20px 16px;
+  }
+  .bw-note h2{
+    font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;color:var(--ivory);margin:0 0 6px;
+  }
+  .bw-note p{margin:0;font-size:13.5px;line-height:1.62;color:#D8D2C3}
+  .bw-note b{color:var(--gold-l);font-weight:700}
+  .bw-note .bw-note-foot{margin-top:8px;font-size:11.5px;color:#9FA7B5}
+
+  /* ---------- Formulas ---------- */
+  .bw-math-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media (max-width:600px){ .bw-math-grid{grid-template-columns:1fr} }
+  .bw-math-card{background:var(--paper);border:1px solid var(--line);padding:11px 13px}
+  .bw-math-card span{
+    display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-d);margin-bottom:3px;
+  }
+  .bw-math-card code{
+    display:block;font:600 13.5px/1.45 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    color:var(--navy);white-space:normal;
+  }
+
+  /* ---------- Footer ---------- */
+  .bw-foot{
+    margin:22px 20px 0;padding-top:12px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.55;color:var(--mute);
+  }
+  .bw-foot p{margin:0 0 4px}
+  .bw-foot a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold)}
+  .bw-foot a:hover{color:var(--gold-d)}
+
+  @media (max-width:700px){
+    .bw-lev-row dt{font-size:10.5px}
+    .bw-lev-row dd{font-size:13px}
+  }
+  @media (max-width:480px){
+    .bw-head{padding:20px 16px 18px}
+    .bw-main{padding:14px 12px 0}
+    .bw-section{padding:20px 12px 0}
+    .bw-note{margin:18px 12px 0;padding:16px}
+    .bw-foot{margin:18px 12px 0}
+    .bw-inputs{padding:14px 13px 12px}
+    .bw-card{padding:12px 13px 11px}
+  }
+  @media print{
+    body{background:#fff}
+    .bw-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bw-reset{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="bw-app" id="bw-app">
+
+  <header class="bw-head">
+    <div class="bw-brandline">
+      <span class="bw-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="22" height="22" stroke="#B89B64" stroke-width="1.4"/>
+          <path d="M6 17V9M12 17V5M18 17v-5" stroke="#B89B64" stroke-width="1.8" stroke-linecap="square"/>
+        </svg>
+      </span>
+      Bellwether Partners · Free tool
+    </div>
+    <h1>Position Sizing &amp; Leverage Drawdown Calculator</h1>
+    <p>How big a position your risk budget allows, what a stop-loss actually costs, and what 2×/3× leverage does to the recovery math.</p>
+  </header>
+
+  <main class="bw-main">
+
+    <section class="bw-inputs" aria-labelledby="bw-inputs-h">
+      <div class="bw-inputs-head">
+        <h2 id="bw-inputs-h">Your inputs</h2>
+        <button type="button" class="bw-reset" id="bw-reset">Reset</button>
+      </div>
+
+      <div class="bw-field">
+        <label for="bw-portfolio">Portfolio value</label>
+        <div class="bw-inputwrap">
+          <span class="bw-pre" aria-hidden="true">$</span>
+          <input id="bw-portfolio" type="number" min="1" step="1000" value="100000" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="bw-field">
+        <label for="bw-risk">Risk per trade</label>
+        <div class="bw-inputwrap">
+          <input id="bw-risk" type="number" min="0.05" max="100" step="0.1" value="1" inputmode="decimal" autocomplete="off">
+          <span class="bw-suf" aria-hidden="true">% of portfolio</span>
+        </div>
+      </div>
+
+      <div class="bw-field">
+        <label for="bw-stop">Stop-loss below entry</label>
+        <div class="bw-inputwrap">
+          <input id="bw-stop" type="number" min="0.1" max="99" step="0.5" value="8" inputmode="decimal" autocomplete="off">
+          <span class="bw-suf" aria-hidden="true">%</span>
+        </div>
+      </div>
+
+      <fieldset class="bw-field">
+        <legend>Leverage</legend>
+        <div class="bw-seg" role="radiogroup" aria-label="Leverage">
+          <label class="bw-segopt">
+            <input type="radio" name="bw-lev" value="1" checked>
+            <span><b>1×</b><i>No leverage</i></span>
+          </label>
+          <label class="bw-segopt">
+            <input type="radio" name="bw-lev" value="2">
+            <span><b>2×</b><i>Double</i></span>
+          </label>
+          <label class="bw-segopt">
+            <input type="radio" name="bw-lev" value="3">
+            <span><b>3×</b><i>Triple</i></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="bw-field">
+        <label for="bw-sigma">Volatility (σ, annual)</label>
+        <div class="bw-inputwrap">
+          <input id="bw-sigma" type="number" min="0" max="150" step="1" value="20" inputmode="decimal" autocomplete="off">
+          <span class="bw-suf" aria-hidden="true">%</span>
+        </div>
+        <p class="bw-hint">Only used for the 2×/3× volatility-drag note.</p>
+      </div>
+
+      <p class="bw-privacy">
+        <svg class="bw-lock" viewBox="0 0 12 14" fill="none" aria-hidden="true">
+          <rect x="1" y="6" width="10" height="7" stroke="#8C6D2C" stroke-width="1.2"/>
+          <path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" stroke="#8C6D2C" stroke-width="1.2"/>
+        </svg>
+        <span>Runs entirely in your browser. No cookies, no analytics, no network requests — your numbers never leave this page.</span>
+      </p>
+    </section>
+
+    <section class="bw-results" aria-label="Results">
+      <div class="bw-card">
+        <span class="bw-eyebrow">Max position size</span>
+        <strong class="bw-value" id="bw-out-pos">$12,500</strong>
+        <p class="bw-sub" id="bw-out-pos-sub">Market exposure <b>$12,500</b> at 1× · <b>12.5%</b> of the portfolio</p>
+        <div class="bw-bars" aria-hidden="true">
+          <div class="bw-barline"><em>Committed</em><span class="bw-track"><span class="bw-fill commit" id="bw-bar-commit"></span></span><b id="bw-bar-commit-val">12.5%</b></div>
+          <div class="bw-barline"><em>Exposure</em><span class="bw-track"><span class="bw-fill expo" id="bw-bar-expo"></span></span><b id="bw-bar-expo-val">12.5%</b></div>
+        </div>
+        <p class="bw-formula">= portfolio × risk% ÷ (stop% × leverage)</p>
+      </div>
+
+      <div class="bw-card">
+        <span class="bw-eyebrow">Dollar at risk at stop</span>
+        <strong class="bw-value" id="bw-out-risk">$1,000</strong>
+        <p class="bw-sub" id="bw-out-risk-sub"><b>1.00%</b> of the portfolio — your risk budget</p>
+        <p class="bw-formula">= position × stop% × leverage</p>
+      </div>
+
+      <div class="bw-card">
+        <span class="bw-eyebrow">Drawdown to recover</span>
+        <strong class="bw-value" id="bw-out-rec"><span class="bw-plus">+</span>8.70%</strong>
+        <p class="bw-sub" id="bw-out-rec-sub">Gain needed to get back to even after a <span class="bw-loss">−8.0%</span> stop-out on the position.</p>
+        <p class="bw-sub" id="bw-out-rec-sub2">Portfolio: <span class="bw-loss">−1.00%</span> → <span class="bw-gain">+1.01%</span> to recover.</p>
+      </div>
+
+      <div class="bw-warn" id="bw-warn" role="status" hidden></div>
+    </section>
+  </main>
+
+  <section class="bw-section" aria-labelledby="bw-lev-h">
+    <h2 id="bw-lev-h">Leverage at a glance</h2>
+    <p class="bw-lead" id="bw-lev-lead">Same portfolio, same risk budget, same stop — at 1×, 2× and 3×.</p>
+    <div class="bw-levs">
+      <article class="bw-lev" id="bw-lev-card-1" data-lev="1">
+        <header class="bw-lev-head"><strong>1×</strong><span class="bw-lev-tag">Cash</span></header>
+        <dl>
+          <div class="bw-lev-row"><dt>Position size</dt><dd data-f="pos">$12,500</dd></div>
+          <div class="bw-lev-row"><dt>Market exposure</dt><dd data-f="expo">$12,500</dd></div>
+          <div class="bw-lev-row"><dt>Dollar at risk</dt><dd data-f="risk">$1,000</dd></div>
+          <div class="bw-lev-row"><dt>Stop-out drawdown</dt><dd data-f="dd" class="bw-neg">−8.0%</dd></div>
+          <div class="bw-lev-row"><dt>Gain to recover</dt><dd data-f="rec" class="bw-pos">+8.70%</dd></div>
+          <div class="bw-lev-row"><dt>Vol drag / yr</dt><dd data-f="drag">0.0%</dd></div>
+        </dl>
+      </article>
+      <article class="bw-lev" id="bw-lev-card-2" data-lev="2">
+        <header class="bw-lev-head"><strong>2×</strong><span class="bw-lev-tag">Leveraged</span></header>
+        <dl>
+          <div class="bw-lev-row"><dt>Position size</dt><dd data-f="pos">$6,250</dd></div>
+          <div class="bw-lev-row"><dt>Market exposure</dt><dd data-f="expo">$12,500</dd></div>
+          <div class="bw-lev-row"><dt>Dollar at risk</dt><dd data-f="risk">$1,000</dd></div>
+          <div class="bw-lev-row"><dt>Stop-out drawdown</dt><dd data-f="dd" class="bw-neg">−16.0%</dd></div>
+          <div class="bw-lev-row"><dt>Gain to recover</dt><dd data-f="rec" class="bw-pos">+19.05%</dd></div>
+          <div class="bw-lev-row"><dt>Vol drag / yr</dt><dd data-f="drag">4.0%</dd></div>
+        </dl>
+      </article>
+      <article class="bw-lev" id="bw-lev-card-3" data-lev="3">
+        <header class="bw-lev-head"><strong>3×</strong><span class="bw-lev-tag">Leveraged</span></header>
+        <dl>
+          <div class="bw-lev-row"><dt>Position size</dt><dd data-f="pos">$4,167</dd></div>
+          <div class="bw-lev-row"><dt>Market exposure</dt><dd data-f="expo">$12,500</dd></div>
+          <div class="bw-lev-row"><dt>Dollar at risk</dt><dd data-f="risk">$1,000</dd></div>
+          <div class="bw-lev-row"><dt>Stop-out drawdown</dt><dd data-f="dd" class="bw-neg">−24.0%</dd></div>
+          <div class="bw-lev-row"><dt>Gain to recover</dt><dd data-f="rec" class="bw-pos">+31.58%</dd></div>
+          <div class="bw-lev-row"><dt>Vol drag / yr</dt><dd data-f="drag">12.0%</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="bw-fine">Stop-out drawdown assumes the stop is hit in a single move (leverage × stop) before daily-reset effects; multi-day outcomes are path-dependent. Volatility drag ≈ (L² − L) × σ² ÷ 2 per year, before fees and financing. At full L× buying power, a 1/L market move wipes out the account — 50% at 2×, 33% at 3×. Position size is capped at 100% of the portfolio.</p>
+  </section>
+
+  <section class="bw-note" aria-labelledby="bw-drag-h">
+    <h2 id="bw-drag-h">The 2×/3× volatility-drag note</h2>
+    <p id="bw-drag-text">Daily-reset leveraged funds promise 2× or 3× of one day’s move, not of a year’s. A rough long-run growth rate is L·μ − (L² − L)·σ²/2, so at <b>20%</b> annual volatility the drag is <b>4.0%/yr at 2×</b> and <b>12.0%/yr at 3×</b> — before fees and financing. Leverage also deepens the hole a stop leaves: an <b>8.0%</b> stop is roughly a <b>16.0%</b> drawdown at 2× (<b>+19.05%</b> to recover) and a <b>24.0%</b> drawdown at 3× (<b>+31.58%</b> to recover), against <b>8.0%</b> (<b>+8.70%</b>) at 1×.</p>
+    <p class="bw-note-foot">Illustrative formulas only. Leveraged ETFs reset daily; volatility drag, fees and financing compound against you in choppy markets.</p>
+  </section>
+
+  <section class="bw-section" aria-labelledby="bw-math-h">
+    <h2 id="bw-math-h">The math in one line</h2>
+    <div class="bw-math-grid">
+      <div class="bw-math-card"><span>Position size</span><code>portfolio × risk% ÷ (stop% × leverage)</code></div>
+      <div class="bw-math-card"><span>Dollar at risk</span><code>position × stop% × leverage</code></div>
+      <div class="bw-math-card"><span>Gain to recover</span><code>drawdown ÷ (1 − drawdown)</code></div>
+      <div class="bw-math-card"><span>Volatility drag per year</span><code>(L² − L) × σ² ÷ 2</code></div>
+    </div>
+  </section>
+
+  <footer class="bw-foot">
+    <p>Educational tool only — not investment advice. Estimates use simple formulas and ignore slippage, fees, taxes, margin interest and path dependence.</p>
+    <p>© Bellwether Partners · <a href="https://bellwetherpartners.github.io/" target="_blank" rel="noopener noreferrer">bellwetherpartners.github.io</a> · Built to run in an iframe with zero tracking.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var app = $('bw-app');
+  var els = {
+    portfolio: $('bw-portfolio'),
+    risk: $('bw-risk'),
+    stop: $('bw-stop'),
+    sigma: $('bw-sigma'),
+    levs: app.querySelectorAll('input[name="bw-lev"]'),
+    reset: $('bw-reset'),
+    outPos: $('bw-out-pos'),
+    outPosSub: $('bw-out-pos-sub'),
+    outRisk: $('bw-out-risk'),
+    outRiskSub: $('bw-out-risk-sub'),
+    outRec: $('bw-out-rec'),
+    outRecSub: $('bw-out-rec-sub'),
+    outRecSub2: $('bw-out-rec-sub2'),
+    warn: $('bw-warn'),
+    barCommit: $('bw-bar-commit'),
+    barExpo: $('bw-bar-expo'),
+    barCommitVal: $('bw-bar-commit-val'),
+    barExpoVal: $('bw-bar-expo-val'),
+    levLead: $('bw-lev-lead'),
+    dragText: $('bw-drag-text'),
+    cards: [null, $('bw-lev-card-1'), $('bw-lev-card-2'), $('bw-lev-card-3')]
+  };
+
+  var DEFAULTS = { portfolio: '100000', risk: '1', stop: '8', sigma: '20', lev: '1' };
+
+  var f0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+  var f1 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var f2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function isNum(v){ return typeof v === 'number' && isFinite(v); }
+
+  function money(v){
+    if(!isNum(v)) return '—';
+    var sign = v < 0 ? '−' : '';
+    var a = Math.abs(v);
+    if(a >= 1000) return sign + '$' + f0.format(a);
+    if(a >= 10) return sign + '$' + f1.format(a);
+    return sign + '$' + f2.format(a);
+  }
+
+  function pct(fraction, digits, signed){
+    if(!isNum(fraction)) return '—';
+    var v = fraction * 100;
+    var body = (digits === 2 ? f2 : f1).format(Math.abs(v)) + '%';
+    if(signed) return (v < 0 ? '−' : '+') + body;
+    return (v < 0 ? '−' : '') + body;
+  }
+
+  function parseNum(el){
+    var raw = String(el.value).replace(/,/g, '.').trim();
+    if(raw === '') return NaN;
+    return Number(raw);
+  }
+
+  function readInputs(){
+    var P = parseNum(els.portfolio);
+    var r = parseNum(els.risk);
+    var s = parseNum(els.stop);
+    var sig = parseNum(els.sigma);
+    var L = 1;
+    for(var i = 0; i < els.levs.length; i++){
+      if(els.levs[i].checked) L = Number(els.levs[i].value);
+    }
+    return { P: P, r: r, s: s, sig: sig, L: L };
+  }
+
+  function compute(P, rPct, sPct, L, sigPct){
+    var r = rPct / 100, s = sPct / 100, sig = sigPct / 100;
+    var target = P * r / (s * L);
+    var capped = target > P;
+    var pos = Math.min(target, P);
+    var exposure = pos * L;
+    var risk = pos * s * L;
+    var wiped = s * L >= 1;
+    var posDD = Math.min(s * L, 1);
+    var recPos = wiped ? NaN : posDD / (1 - posDD);
+    var portDD = Math.min(risk / P, 1);
+    var recPort = portDD >= 1 ? NaN : portDD / (1 - portDD);
+    var drag = (L * L - L) * sig * sig / 2;
+    return {
+      target: target, capped: capped, pos: pos, exposure: exposure, risk: risk,
+      wiped: wiped, posDD: posDD, recPos: recPos, portDD: portDD, recPort: recPort, drag: drag
+    };
+  }
+
+  function setText(el, txt){ if(el && el.textContent !== txt) el.textContent = txt; }
+
+  function setCardText(card, field, txt, cls){
+    var dd = card.querySelector('[data-f="' + field + '"]');
+    if(!dd) return;
+    dd.textContent = txt;
+    dd.classList.remove('bw-neg', 'bw-pos');
+    if(cls) dd.classList.add(cls);
+  }
+
+  function render(){
+    var inp = readInputs();
+    var P = inp.P, r = inp.r, s = inp.s;
+    var sig = isNum(inp.sig) ? Math.min(Math.max(inp.sig, 0), 150) : 20;
+    var L = inp.L;
+    var valid = isNum(P) && P > 0 && isNum(r) && r > 0 && r <= 100 && isNum(s) && s > 0 && s < 100;
+    var warns = [];
+
+    if(!valid){
+      setText(els.outPos, '—');
+      setText(els.outPosSub, 'Enter a portfolio value, a risk % (0–100) and a stop-loss % (0–100).');
+      setText(els.outRisk, '—');
+      setText(els.outRiskSub, '—');
+      els.outRec.innerHTML = '—';
+      setText(els.outRecSub, '—');
+      setText(els.outRecSub2, '—');
+      setText(els.barCommitVal, '—'); setText(els.barExpoVal, '—');
+      els.barCommit.style.width = '0%'; els.barExpo.style.width = '0%';
+      for(var k = 1; k <= 3; k++){
+        setCardText(els.cards[k], 'pos', '—'); setCardText(els.cards[k], 'expo', '—');
+        setCardText(els.cards[k], 'risk', '—'); setCardText(els.cards[k], 'dd', '—');
+        setCardText(els.cards[k], 'rec', '—'); setCardText(els.cards[k], 'drag', '—');
+      }
+      setText(els.levLead, 'Same portfolio, same risk budget, same stop — at 1×, 2× and 3×.');
+      warns.push('Please enter a portfolio value above zero, a risk % between 0 and 100, and a stop-loss % between 0 and 100.');
+      showWarn(warns);
+      return;
+    }
+
+    var cur = compute(P, r, s, L, sig);
+
+    /* ---- Main cards ---- */
+    setText(els.outPos, money(cur.pos));
+
+    var posShare = cur.pos / P;
+    var expoShare = cur.exposure / P;
+    els.outPosSub.innerHTML = 'Market exposure <b>' + money(cur.exposure) + '</b> at ' + L + '× · <b>' + pct(posShare, 1) + '</b> of the portfolio';
+
+    var scale = Math.max(P, cur.exposure);
+    els.barCommit.style.width = Math.min(100, cur.pos / scale * 100).toFixed(1) + '%';
+    els.barExpo.style.width = Math.min(100, cur.exposure / scale * 100).toFixed(1) + '%';
+    setText(els.barCommitVal, pct(posShare, 1));
+    setText(els.barExpoVal, pct(expoShare, 1));
+
+    setText(els.outRisk, money(cur.risk));
+    var riskShare = cur.risk / P;
+    if(cur.capped){
+      els.outRiskSub.innerHTML = '<b>' + pct(riskShare, 2) + '</b> of the portfolio — under your ' + pct(r / 100, 2) + ' budget because the position is capped at 100% of the portfolio.';
+    } else {
+      els.outRiskSub.innerHTML = '<b>' + pct(riskShare, 2) + '</b> of the portfolio — your risk budget';
+    }
+
+    if(cur.wiped){
+      els.outRec.innerHTML = '—';
+      setText(els.outRecSub, 'Wipeout: a ' + pct(s / 100, 1) + ' stop at ' + L + '× is a ' + pct(s * L / 100, 1) + ' loss on the position — more than the position itself.');
+      els.outRecSub2.innerHTML = 'Portfolio: <span class="bw-loss">−100%</span> — nothing left to recover.';
+    } else {
+      els.outRec.innerHTML = '<span class="bw-plus">+</span>' + pct(cur.recPos, 2);
+      els.outRecSub.innerHTML = 'Gain needed to get back to even after a <span class="bw-loss">−' + pct(cur.posDD, 1) + '</span> stop-out on the position.';
+      els.outRecSub2.innerHTML = 'Portfolio: <span class="bw-loss">−' + pct(cur.portDD, 2) + '</span> → <span class="bw-gain">+' + pct(cur.recPort, 2) + '</span> to recover.';
+    }
+
+    /* ---- Warnings ---- */
+    if(cur.wiped){
+      warns.push('<b>Wipeout risk:</b> at ' + L + '×, a ' + pct(s / 100, 1) + ' stop is a ' + pct(s * L / 100, 1) + ' loss on the position. Use a tighter stop or lower leverage.');
+    } else if(cur.capped){
+      warns.push('<b>Position capped:</b> your ' + pct(r / 100, 2) + ' risk budget could support a ' + money(cur.target) + ' position, which is more than your ' + money(P) + ' portfolio. Capped at ' + money(cur.pos) + ' — a full stop would cost ' + money(cur.risk) + ' (' + pct(riskShare, 2) + ' of the portfolio), under your ' + pct(r / 100, 2) + ' budget.');
+    }
+    showWarn(warns);
+
+    /* ---- Leverage comparison ---- */
+    for(var n = 1; n <= 3; n++){
+      var c = compute(P, r, s, n, sig);
+      var card = els.cards[n];
+      card.classList.toggle('is-active', n === L);
+      setCardText(card, 'pos', money(c.pos));
+      setCardText(card, 'expo', money(c.exposure));
+      setCardText(card, 'risk', money(c.risk));
+      if(c.wiped){
+        setCardText(card, 'dd', 'Wipeout', 'bw-neg');
+        setCardText(card, 'rec', '—', '');
+      } else {
+        setCardText(card, 'dd', '−' + pct(c.posDD, 1), 'bw-neg');
+        setCardText(card, 'rec', '+' + pct(c.recPos, 2), 'bw-pos');
+      }
+      setCardText(card, 'drag', pct(c.drag, 1), '');
+    }
+
+    els.levLead.innerHTML = 'Same <b>' + money(P) + '</b> portfolio, <b>' + pct(r / 100, 1) + '</b> risk per trade and <b>' + pct(s / 100, 1) + '</b> stop — at 1×, 2× and 3×.';
+
+    /* ---- Volatility drag note ---- */
+    var c2 = compute(P, r, s, 2, sig);
+    var c3 = compute(P, r, s, 3, sig);
+    var c1 = compute(P, r, s, 1, sig);
+    var sigTxt = pct(sig / 100, sig % 1 === 0 ? 0 : 1);
+    function holeTxt(c, lev){
+      if(c.wiped) return 'a <b>wipeout</b> at ' + lev + '×';
+      return 'a <b>' + pct(c.posDD, 1) + '</b> drawdown at ' + lev + '× (<b>+' + pct(c.recPos, 2) + '</b> to recover)';
+    }
+    els.dragText.innerHTML =
+      'Daily-reset leveraged funds promise 2× or 3× of one day’s move, not of a year’s. A rough long-run growth rate is L·μ − (L² − L)·σ²/2, so at <b>' + sigTxt + '</b> annual volatility the drag is <b>' + pct(c2.drag, 1) + '/yr at 2×</b> and <b>' + pct(c3.drag, 1) + '/yr at 3×</b> — before fees and financing. ' +
+      'Leverage also deepens the hole a stop leaves: a <b>' + pct(s / 100, 1) + '</b> stop is roughly ' + holeTxt(c2, '2') + ' and ' + holeTxt(c3, '3') + ', against <b>' + pct(c1.posDD, 1) + '</b> (<b>+' + pct(c1.recPos, 2) + '</b>) at 1×.';
+  }
+
+  function showWarn(list){
+    if(!list.length){
+      els.warn.hidden = true;
+      els.warn.innerHTML = '';
+      return;
+    }
+    els.warn.hidden = false;
+    els.warn.innerHTML = list.join(' ');
+  }
+
+  /* ---- Listeners ---- */
+  var inputs = [els.portfolio, els.risk, els.stop, els.sigma];
+  for(var i = 0; i < inputs.length; i++){
+    inputs[i].addEventListener('input', render);
+    inputs[i].addEventListener('change', render);
+  }
+  for(var j = 0; j < els.levs.length; j++){
+    els.levs[j].addEventListener('change', render);
+  }
+  els.reset.addEventListener('click', function(){
+    els.portfolio.value = DEFAULTS.portfolio;
+    els.risk.value = DEFAULTS.risk;
+    els.stop.value = DEFAULTS.stop;
+    els.sigma.value = DEFAULTS.sigma;
+    for(var m = 0; m < els.levs.length; m++){
+      els.levs[m].checked = (els.levs[m].value === DEFAULTS.lev);
+    }
+    render();
+  });
+
+  render();
+
+  /* ---- Iframe-friendly: tell an embedding parent our height (no network) ---- */
+  if(window.parent && window.parent !== window){
+    var sendHeight = function(){
+      try{
+        window.parent.postMessage({
+          type: 'bellwether-calculator-height',
+          height: Math.ceil((document.getElementById('bw-app') || document.body).getBoundingClientRect().height)
+        }, '*');
+      }catch(e){}
+    };
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+    if(typeof ResizeObserver !== 'undefined'){
+      try{ new ResizeObserver(sendHeight).observe(document.body); }catch(e){}
+    }
+    setTimeout(sendHeight, 60);
+  }
+})();
+</script>
+</body>
+</html>

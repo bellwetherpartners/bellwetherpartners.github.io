@@ -9,7 +9,24 @@
 <span class="tag">Bellwether Studio</span>
 <h1>The calculator your readers keep asking for.</h1>
 <p>Bellwether Studio builds interactive finance calculators and sourced research notes for paid newsletter writers and small advisory firms. Your colours, your methodology, a page your readers bookmark.</p>
-<p>The working demo is our own <a href="https://bellwetherpartners.github.io/tools/leverage-decay-lab/">Leverage Decay Lab</a>: three inputs, one chart, an answer in a second. Try a preset, then picture it under your name.</p>
+<p>The working demo is our own <a href="https://bellwetherpartners.github.io/studio/demo/position-sizing/">Position Sizing &amp; Leverage Drawdown Calculator</a>: four inputs, three answers, zero tracking. Try it below, then picture it under your name.</p>
+<p style="margin-top:18px"><a class="btn dark" href="#live-demo">Try a live embedded demo →</a> <a class="btn" style="background:transparent;border:1px solid var(--line)" href="https://bellwetherpartners.github.io/studio/demo/position-sizing/">Open the demo full page</a></p>
+<h2 id="live-demo">Try a live embedded demo</h2>
+<p>This is a real Bellwether calculator, embedded from this site. It runs entirely in your browser: no cookies, no analytics, no network requests, no sign-up. Change the inputs and watch the numbers move.</p>
+<iframe id="studio-demo-frame" src="https://bellwetherpartners.github.io/studio/demo/position-sizing/" title="Position Sizing &amp; Leverage Drawdown Calculator — live demo" loading="lazy" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:1200px;border:1px solid var(--line);display:block;background:#f7f5f0"></iframe>
+<p style="font-size:13px;color:var(--mute);margin-top:8px">Demo: Position Sizing &amp; Leverage Drawdown Calculator. <a href="https://bellwetherpartners.github.io/studio/demo/position-sizing/" target="_blank" rel="noopener">Open the demo in a new tab →</a></p>
+<script>
+(function(){
+  var f=document.getElementById('studio-demo-frame');
+  if(!f)return;
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='bellwether-calculator-height')return;
+    if(e.source!==f.contentWindow)return;
+    var h=Number(e.data.height);
+    if(isFinite(h)&&h>300){f.style.height=Math.min(Math.max(Math.ceil(h),400),6000)+'px';}
+  });
+})();
+</script>
 <h2>Three ways to work with us</h2>
 <table>
 <tr><th>Option</th><th>Price</th><th>What you get</th></tr>
