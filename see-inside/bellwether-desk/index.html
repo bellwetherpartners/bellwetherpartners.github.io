@@ -88,7 +88,7 @@
 .bd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 6px}
 @media(max-width:640px){.bd-stats{grid-template-columns:1fr}}
 .bd-stat{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:10px 13px 10px}
-.bd-stat span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#8a6d3b}
+.bd-stat>span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#8a6d3b}
 .bd-stat b{display:block;font-size:25px;font-weight:700;color:var(--navy);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bd-stat small{display:block;font-size:12px;line-height:1.5;color:var(--mute);margin-top:2px}
 .bd-stat small b{display:inline;font-size:12px;color:var(--navy)}
@@ -206,7 +206,7 @@
 <div class="bd-stat"><span>Dollar at risk at stop</span><b id="bd-s3-risk">$1,000</b><small id="bd-s3-risk-sub">1.00% of the portfolio — your risk budget</small></div>
 <div class="bd-stat"><span>Drawdown to recover</span><b id="bd-s3-rec">+8.70%</b><small id="bd-s3-rec-sub">Gain needed to get back to even after a −8.0% stop-out on the position.</small><small id="bd-s3-rec-sub2">Portfolio: −1.00% → +1.01% to recover.</small></div>
 </div>
-<div class="bd-flag" id="bd-s3-flag" role="status">At a 1.00% risk budget and an 8.0% stop at 1×, the largest position this rule allows is $12,500. 3 of 3 equity sleeves are larger — a full stop on QQQ ($30,000) would risk $2,400 (2.40% of the $100k model) against a 1.00% budget. A stop-based limit is written for a single trade; if a core sleeve is held without a stop, write that exception down.</div>
+<div class="bd-flag" id="bd-s3-flag" role="status">With a 1.00% risk budget and a stop at 8.0% (1×), the largest position this rule allows is $12,500. 3 of 3 equity sleeves are larger — a full stop on QQQ ($30,000) would risk $2,400 (2.40% of the $100k model) against a 1.00% budget. A stop-based limit is written for a single trade; if a core sleeve is held without a stop, write that exception down.</div>
 <h3>Leverage at a glance</h3>
 <div class="bd-tablewrap"><table class="bd-table">
 <thead><tr><th scope="col">Leverage</th><th scope="col" class="bd-num">Max position</th><th scope="col" class="bd-num">Stop-out drawdown</th><th scope="col" class="bd-num">Gain to recover</th><th scope="col" class="bd-num">Vol drag / yr</th></tr></thead>
@@ -370,9 +370,7 @@ function usd(v, d){
   var a = Math.abs(v);
   if (d === 2) return sign + '$' + F2.format(a);
   if (d === 1) return sign + '$' + F1.format(a);
-  if (a >= 1000) return sign + '$' + F0.format(roundTo(a, 0));
-  if (a >= 10) return sign + '$' + F1.format(roundTo(a, 1));
-  return sign + '$' + F2.format(roundTo(a, 2));
+  return sign + '$' + F0.format(roundTo(a, 0));
 }
 function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function set(id, txt){ var el = $(id); if (el) el.textContent = txt; }
@@ -533,7 +531,7 @@ function renderSizing(n){
 
   if (over.length) {
     flag.className = 'bd-flag';
-    flag.innerHTML = 'At a <b>' + pc(r, 2) + '</b> risk budget and a <b>' + pc(s, 1) + '</b> stop at <b>' + L + '×</b>, the largest position this rule allows is <b>' + usd(c.pos, 0) + '</b>. ' + over.length + ' of ' + held + ' equity sleeves ' + (over.length === 1 ? 'is' : 'are') + ' larger — a full stop on ' + over[0].k + ' (' + usd(over[0].usd, 0) + ') would risk ' + usd(over[0].risk, 0) + ' (' + pc(over[0].risk / MODEL * 100, 2) + ' of the $100k model) against a ' + pc(r, 2) + ' budget. A stop-based limit is written for a single trade; if a core sleeve is held without a stop, write that exception down.';
+    flag.innerHTML = 'With a <b>' + pc(r, 2) + '</b> risk budget and a stop at <b>' + pc(s, 1) + '</b> (<b>' + L + '×</b>), the largest position this rule allows is <b>' + usd(c.pos, 0) + '</b>. ' + over.length + ' of ' + held + ' equity sleeves ' + (over.length === 1 ? 'is' : 'are') + ' larger — a full stop on ' + over[0].k + ' (' + usd(over[0].usd, 0) + ') would risk ' + usd(over[0].risk, 0) + ' (' + pc(over[0].risk / MODEL * 100, 2) + ' of the $100k model) against a ' + pc(r, 2) + ' budget. A stop-based limit is written for a single trade; if a core sleeve is held without a stop, write that exception down.';
   } else if (held === 0) {
     flag.className = 'bd-flag is-ok';
     flag.textContent = 'No equity sleeve is held in this mix — nothing to check here.';
