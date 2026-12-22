@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCHD dividend calculator: how many shares for $1,000 a month | Bellwether Partners</title><meta name="description" content="Enter your own price and yield assumption to see shares and capital needed for a monthly dividend target. No yield claims, education only."><link rel="canonical" href="https://bellwetherpartners.github.io/tools/schd-calculator/">
+<meta property="og:title" content="SCHD dividend calculator: how many shares for $1,000 a month | Bellwether Partners"><meta property="og:description" content="Enter your own price and yield assumption to see shares and capital needed for a monthly dividend target. No yield claims, education only."><meta property="og:type" content="article"><meta property="og:url" content="https://bellwetherpartners.github.io/tools/schd-calculator/"><meta property="og:image" content="https://bellwetherpartners.github.io/og.png"><meta property="og:site_name" content="Bellwether Partners">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Bellwether_Ptnr"><link rel="icon" href="https://bellwetherpartners.github.io/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://bellwetherpartners.github.io/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="https://bellwetherpartners.github.io/">Bellwether <span>Partners</span></a>
+<nav class="main"><a href="https://bellwetherpartners.github.io/guides/">Research</a><a href="https://bellwetherpartners.github.io/notes/">Notes</a><a href="https://bellwetherpartners.github.io/tools/">Tools</a><a class="hide-m" href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a><a href="https://bellwetherpartners.github.io/shop/">Shop</a><a class="hide-m" href="https://seouldecoded.substack.com">Newsletter</a><a class="hide-m" href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a></nav></div></header><div class="wrap narrow"><div class="crumb"><a href="https://bellwetherpartners.github.io/">Home</a> › <a href="https://bellwetherpartners.github.io/tools/">Tools</a></div><article>
+<h1>SCHD dividend calculator: shares for $1,000 a month</h1>
+<p><em>Bellwether Partners · New York, New York</em></p>
+<p><strong>Our call:</strong> run your own numbers. Enter a share price and a dividend yield <em>you</em> assume — yields change, dividends are not guaranteed, and this page makes no claim about SCHD's current yield or future payouts.</p>
+<div class="calc">
+<label>Share price ($)</label><input id="price" type="number" value="28" min="0" step="0.01">
+<label>Assumed dividend yield (% per year)</label><input id="yield" type="number" value="3.5" min="0" step="0.1">
+<label>Target monthly income ($)</label><input id="target" type="number" value="1000" min="0" step="50">
+<div class="out"><div>Shares needed<b id="shares">—</b></div><div>Capital required<b id="capital">—</b></div><div>Annual dividends at your assumption<b id="annual">—</b></div></div>
+</div>
+<script>
+function calc(){var p=parseFloat(document.getElementById('price').value)||0,y=(parseFloat(document.getElementById('yield').value)||0)/100,t=parseFloat(document.getElementById('target').value)||0;
+var dps=p*y,shares=dps>0?Math.ceil(t*12/dps):0;
+document.getElementById('shares').textContent=shares?shares.toLocaleString():'—';
+document.getElementById('capital').textContent=shares?'$'+Math.round(shares*p).toLocaleString():'—';
+document.getElementById('annual').textContent=shares?'$'+Math.round(shares*dps).toLocaleString():'—';}
+['price','yield','target'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+</script>
+<h2>Read the result like a desk</h2>
+<p>The capital figure is the point: dividend income is bought with principal, and principal can fall. Check the <a href="https://bellwetherpartners.github.io/tools/drawdown-table/">drawdown table</a> before sizing any income position, and compare wrappers in <a href="https://bellwetherpartners.github.io/notes/spy-vs-voo/">SPY vs. VOO</a>.</p>
+<div class="cta"><h3>Capital, kept in order.</h3><p>Start free with the <a href="https://bellwetherpartners.gumroad.com/l/weekly-desk-doctrine?utm_source=site&utm_medium=notes">Weekly Desk + Doctrine ($0+)</a>, or take the full set: <a href="https://bellwetherpartners.gumroad.com/l/complete-desk?utm_source=site&utm_medium=cta&utm_campaign=complete-desk&utm_content=notes">The Complete Desk — $49</a>. Education only, not financial advice.</p></div>
+<p class="disc">Education only. Not financial advice, and not a recommendation to buy or sell any security. Dividends can be cut and prices can fall. Bellwether Partners is not a registered investment adviser.</p>
+</article></div><div class="foot"><div class="wrap"><p class="serif" style="font-size:20px;color:#f7f3ea;margin:0">Bellwether Partners</p>
+<p>Bellwether Partners · New York, New York. Independent research on US equities, with Seoul real estate as a comparison case. Sourced, dated, education only.</p>
+<p><a href="https://bellwetherpartners.github.io/guides/">Guides</a> · <a href="https://bellwetherpartners.github.io/tools/">Free tools</a> · <a href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a> · <a href="https://bellwetherpartners.github.io/shop/">Shop</a> · <a href="https://seouldecoded.substack.com">Newsletter</a> · <a href="https://www.youtube.com/@BellwetherPartners">YouTube</a> · <a href="https://x.com/Bellwether_Ptnr">X</a> · <a href="https://www.instagram.com/bellwether_partners/">Instagram</a> · <a href="https://bellwetherpartners.github.io/studio/">Studio</a> · <a href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a> · <a href="https://bellwetherpartners.github.io/about/">About</a></p>
+<p>Education only. Not investment, tax, legal or real-estate advice, and not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or real-estate agent. Some links are affiliate links: if you sign up through them, we may earn a commission at no cost to you.</p><p>© 2026 Bellwether Partners</p></div></div></body></html>
