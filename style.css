@@ -15,8 +15,8 @@ header.top{background:var(--navy);color:var(--ivory)}header.top .wrap{display:fl
 .btn.ghost{background:transparent;color:var(--ivory);border:1px solid #6b7690}.btn.dark{background:var(--navy);color:var(--ivory)}
 section{padding:46px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--gold);transform:translateY(-2px)}.card h3{margin:.3em 0 .25em;font-size:22px}.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
-.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}.price{margin-top:12px;font-weight:700;color:var(--navy)}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}.card h2,.card h3{margin:.3em 0 .25em;font-size:22px}.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8a6d3b;font-weight:700}.price{margin-top:12px;font-weight:700;color:var(--navy)}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .pillars a{background:var(--paper);padding:26px;text-decoration:none;color:var(--ink)}.pillars a:hover{background:#fff}.pillars b{font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--navy);display:block}
 .band{background:var(--navy);color:var(--ivory);padding:44px 0}.band h2{color:var(--ivory);margin-top:0}.band p{color:#cfc8b8}
