@@ -1,0 +1,755 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See inside Bellwether Desk: five checks on a virtual $100,000 model | Bellwether Partners</title><meta name="description" content="An interactive preview of the Bellwether Desk: target weights, ETF overlap, position sizing against a risk budget, a rebalance drift alert and a cost-and-compliance check, run on an illustrative $100k model."><link rel="canonical" href="https://bellwetherpartners.github.io/see-inside/bellwether-desk/">
+<meta property="og:title" content="See inside Bellwether Desk: five checks on a virtual $100,000 model | Bellwether Partners"><meta property="og:description" content="An interactive preview of the Bellwether Desk: target weights, ETF overlap, position sizing, rebalance drift and a cost-and-compliance check — on an illustrative $100k model."><meta property="og:type" content="website"><meta property="og:url" content="https://bellwetherpartners.github.io/see-inside/bellwether-desk/"><meta property="og:image" content="https://bellwetherpartners.github.io/og.png"><meta property="og:site_name" content="Bellwether Partners">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Bellwether_Ptnr"><link rel="icon" href="https://bellwetherpartners.github.io/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://bellwetherpartners.github.io/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "See inside Bellwether Desk: five checks on a virtual $100,000 model", "url": "https://bellwetherpartners.github.io/see-inside/bellwether-desk/", "description": "Interactive preview of the Bellwether Desk: allocation targets, ETF overlap, position sizing, rebalance drift and a compliance and cost check on an illustrative $100k model.", "isPartOf": {"@type": "WebSite", "name": "Bellwether Partners", "url": "https://bellwetherpartners.github.io/"}, "publisher": {"@type": "Organization", "name": "Bellwether Partners", "url": "https://bellwetherpartners.github.io/"}}</script>
+<style>
+/* ---- Bellwether Desk preview (bd-*) — uses the site palette from /style.css ---- */
+.bd-notice{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:#fbf6ea;border:1px solid var(--gold);border-left:4px solid var(--gold);padding:12px 16px;margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.bd-notice b{color:var(--navy);font-weight:700}
+.bd-notice span{color:var(--mute);font-size:13.5px}
+.bd{margin:24px 0 8px;border:1px solid var(--line);background:var(--paper);box-shadow:0 1px 0 rgba(15,29,51,.04)}
+.bd-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--navy);border-bottom:3px solid var(--gold)}
+.bd-tab{appearance:none;border:0;border-right:1px solid rgba(255,255,255,.12);background:transparent;color:#cfc8b8;text-align:left;padding:12px 12px 11px;cursor:pointer;font:600 12.5px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.2px;display:block}
+.bd-tab:last-child{border-right:0}
+.bd-tab-n{display:block;font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:3px}
+.bd-tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.bd-tab[aria-selected="true"]{background:var(--gold);color:var(--navy)}
+.bd-tab[aria-selected="true"] .bd-tab-n{color:var(--navy);opacity:.7}
+.bd-tab:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+@media(max-width:820px){.bd-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-tab{border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:480px){.bd-tabs{grid-template-columns:1fr}.bd-tab{border-right:0}}
+.bd-screen{padding:24px 26px 22px}
+.bd-js .bd-screen{display:none}
+.bd-js .bd-screen.is-active{display:block}
+@media(max-width:700px){.bd-screen{padding:20px 15px 18px}}
+.bd-eyebrow{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a6d3b;margin-bottom:2px}
+.bd-screen h2{font-size:clamp(25px,3.2vw,33px);margin:.12em 0 .25em;line-height:1.15}
+.bd-screen h3{font-size:20px;margin:24px 0 4px}
+.bd-h3-note{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12.5px;font-weight:400;color:var(--mute);letter-spacing:0}
+.bd-lead{margin:0 0 14px;font-size:15.5px;line-height:1.6;color:var(--mute);max-width:80ch}
+.bd-lead a{color:var(--navy)}
+.bd-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bd-table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+.bd-table th,.bd-table td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:middle}
+.bd-table thead th{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);font-weight:700;border-bottom:2px solid var(--navy);white-space:nowrap}
+.bd-table td.bd-num,.bd-table th.bd-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-table tbody th{font-weight:700;color:var(--navy);white-space:nowrap}
+.bd-table tbody th span{display:block;font-weight:400;font-size:11.5px;color:var(--mute);letter-spacing:.2px}
+.bd-table tbody tr.is-active td,.bd-table tbody tr.is-active th{background:#f6f1e4}
+.bd-w{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);background:#fff;border-radius:2px;padding:2px 6px}
+.bd-w input{width:46px;border:0;outline:0;text-align:right;font:700 14.5px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--navy);background:transparent;padding:3px 0;-moz-appearance:textfield;appearance:textfield}
+.bd-w input::-webkit-outer-spin-button,.bd-w input::-webkit-inner-spin-button,.bd-inpwrap input::-webkit-outer-spin-button,.bd-inpwrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bd-w span{font-size:13px;color:var(--mute)}
+.bd-w:focus-within{border-color:var(--navy);box-shadow:0 0 0 2px rgba(176,141,87,.25)}
+.bd-track{display:block;width:110px;height:6px;background:#ece5d5;border-radius:1px;overflow:hidden}
+.bd-fill{display:block;height:100%;background:var(--gold);border-radius:1px;transition:width .15s ease}
+.bd-status{font-size:13.5px;line-height:1.5;color:var(--mute);margin:8px 0 4px}
+.bd-status.is-warn{color:#8a4b1f}
+.bd-fine{font-size:12.5px;line-height:1.65;color:var(--mute);margin:10px 0 0}
+.bd-fine a{color:var(--navy)}
+.bd-reset{background:none;border:0;padding:0;color:#8a6d3b;font:700 11.5px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.2px;text-transform:uppercase;border-bottom:1px solid var(--gold);cursor:pointer}
+.bd-reset:hover{color:var(--navy);border-color:var(--navy)}
+.bd-pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:720px){.bd-pairs{grid-template-columns:1fr}}
+.bd-pair{border:1px solid var(--line);border-top:3px solid var(--navy);background:#fff;padding:12px 14px}
+.bd-pair-k{display:block;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8a6d3b}
+.bd-pair strong{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600;line-height:1.05;color:var(--navy);margin:2px 0 4px}
+.bd-pair-s{display:block;font-size:12px;line-height:1.5;color:var(--mute)}
+.bd-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:720px){.bd-grid2{grid-template-columns:1fr}}
+.bd-card{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:13px 15px 12px}
+.bd-card-k{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8a6d3b}
+.bd-big{display:block;font-size:clamp(30px,3.6vw,40px);font-weight:700;line-height:1.1;color:var(--navy);letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.bd-plus{color:#1b7a52;font-weight:600;margin-right:1px}
+.bd-neg{color:#a23b2a}
+.bd-sub{margin:5px 0 0;font-size:13px;line-height:1.55;color:var(--mute)}
+.bd-sub b{color:var(--navy)}
+.bd-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px;margin:14px 0 16px;align-items:end}
+.bd-controls-4{grid-template-columns:minmax(180px,1fr) minmax(260px,2fr)}
+@media(max-width:640px){.bd-controls-4{grid-template-columns:1fr}}
+.bd-field{border:0;padding:0;margin:0;min-width:0}
+.bd-field>label,.bd-field>legend{display:block;padding:0;margin:0 0 5px;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
+.bd-inpwrap{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:2px;padding:0 8px}
+.bd-inpwrap input{flex:1 1 auto;min-width:0;width:100%;border:0;outline:0;padding:7px 0;font:700 17px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--navy);background:transparent;-moz-appearance:textfield;appearance:textfield}
+.bd-inpwrap span{flex:0 0 auto;font-size:11.5px;color:var(--mute);font-weight:600;padding-left:4px}
+.bd-inpwrap:focus-within{border-color:var(--navy);box-shadow:0 0 0 2px rgba(176,141,87,.25)}
+.bd-seg{display:flex;gap:4px}
+.bd-seg-opt{position:relative;flex:1 1 0;cursor:pointer;display:block}
+.bd-seg-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.bd-seg-opt span{display:block;text-align:center;padding:8px 6px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.2px;border-radius:2px;white-space:nowrap}
+.bd-seg-opt input:checked+span{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.bd-seg-opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.bd-seg-opt:hover input:not(:checked)+span{border-color:var(--gold)}
+.bd-flag{border:1px solid #e7bcae;border-left:3px solid #a23b2a;background:#fbf0ec;color:#7a2a1c;padding:10px 13px;font-size:13.5px;line-height:1.55;margin:12px 0}
+.bd-flag.is-ok{border-color:#bcd3c4;border-left-color:#1b7a52;background:#f0f6f1;color:#1d4a35}
+.bd-flag b{font-weight:700}
+.bd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 6px}
+@media(max-width:640px){.bd-stats{grid-template-columns:1fr}}
+.bd-stat{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);padding:10px 13px 10px}
+.bd-stat>span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:#8a6d3b}
+.bd-stat b{display:block;font-size:25px;font-weight:700;color:var(--navy);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bd-stat small{display:block;font-size:12px;line-height:1.5;color:var(--mute);margin-top:2px}
+.bd-stat small b{display:inline;font-size:12px;color:var(--navy)}
+.bd-pill{display:inline-block;padding:2px 7px;border-radius:2px;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
+.bd-pill-ok{background:#e9f3ec;color:#1b6b48;border:1px solid #bcd3c4}
+.bd-pill-bad{background:#f8e7e1;color:#8f2e1e;border:1px solid #e7bcae}
+.bd-pill-info{background:#eef1f6;color:#2c4166;border:1px solid #cfd8e6}
+.bd-checks{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:6px}
+.bd-checks li{background:#fff;border:1px solid var(--line);padding:0}
+.bd-checks label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;font-size:14.5px;line-height:1.45;cursor:pointer;color:var(--ink)}
+.bd-checks input{margin:2px 0 0;accent-color:#0f1d33;width:16px;height:16px;flex:0 0 16px}
+.bd-checks label:has(input:checked){background:#f6f1e4}
+.bd-costctl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:10.5px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--mute)}
+.bd-costctl .bd-inpwrap{width:104px;flex:0 0 104px}
+.bd-costctl .bd-inpwrap input{text-align:right;padding:5px 0;font-size:15px}
+.bd-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:12px 16px;background:#faf7f0}
+.bd-pgbtn{appearance:none;background:var(--navy);color:var(--ivory);border:1px solid var(--navy);padding:8px 14px;font:700 12px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.bd-pgbtn:hover:not(:disabled){background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.bd-pgbtn:disabled{opacity:.3;cursor:default}
+.bd-pgbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bd-pgstatus{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);font-weight:700;text-align:center}
+.bd-disclaimer{margin:0;padding:10px 16px;border-top:1px solid var(--line);background:var(--navy);color:#cfc8b8;font-size:12px;line-height:1.5}
+.bd-disclaimer b{color:var(--gold);font-weight:600}
+.bd-cta h2{margin-top:.15em}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="https://bellwetherpartners.github.io/">Bellwether <span>Partners</span></a>
+<nav class="main"><a href="https://bellwetherpartners.github.io/guides/">Research</a><a class="hide-m" href="https://bellwetherpartners.github.io/notes/">Notes</a><a href="https://bellwetherpartners.github.io/tools/">Tools</a><a class="hide-m" href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a><a href="https://bellwetherpartners.github.io/shop/">Shop</a><a class="hide-m" href="https://seouldecoded.substack.com">Newsletter</a><a class="hide-m" href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a></nav></div></header>
+<div class="hero" style="padding:50px 0 54px"><div class="wrap">
+<span class="eyebrow">See inside · Bellwether Desk</span>
+<h1>Five checks on a virtual $100,000 portfolio</h1>
+<p>One illustrative $100k model — $75,000 in three ETFs, a Treasury sleeve and cash — walked through the checks the Desk is built to run: target weights, overlap and concentration, position size against a risk budget, rebalance drift, and a last look at cost, tax and compliance.</p>
+<a class="btn" href="#desk">Start the walkthrough</a><a class="btn ghost" href="#what-is-live">What is live now</a>
+</div></div>
+<div class="wrap">
+<div class="crumb"><a href="https://bellwetherpartners.github.io/">Home</a> › <a href="https://bellwetherpartners.github.io/shop/">Shop</a> › Bellwether Desk preview</div>
+
+<p class="bd-notice" role="note"><b>Illustrative $100k model — not investment advice, not real client holdings.</b> <span>The portfolio figures are calculated in your browser from the inputs on this page and the dated holdings listed on Screen 2. Nothing is sent anywhere.</span></p>
+
+<div class="bd" id="desk">
+<div class="bd-tabs" role="tablist" aria-label="Bellwether Desk preview screens">
+<button type="button" class="bd-tab" role="tab" id="bd-tab-1" aria-controls="bd-screen-1" aria-selected="true"><span class="bd-tab-n">01</span><span class="bd-tab-t">Allocation &amp; Target Weights</span></button>
+<button type="button" class="bd-tab" role="tab" id="bd-tab-2" aria-controls="bd-screen-2" aria-selected="false" tabindex="-1"><span class="bd-tab-n">02</span><span class="bd-tab-t">Overlap &amp; Factor Concentration</span></button>
+<button type="button" class="bd-tab" role="tab" id="bd-tab-3" aria-controls="bd-screen-3" aria-selected="false" tabindex="-1"><span class="bd-tab-n">03</span><span class="bd-tab-t">Position Sizing &amp; Drawdown Check</span></button>
+<button type="button" class="bd-tab" role="tab" id="bd-tab-4" aria-controls="bd-screen-4" aria-selected="false" tabindex="-1"><span class="bd-tab-n">04</span><span class="bd-tab-t">Rebalance Drift Alert</span></button>
+<button type="button" class="bd-tab" role="tab" id="bd-tab-5" aria-controls="bd-screen-5" aria-selected="false" tabindex="-1"><span class="bd-tab-n">05</span><span class="bd-tab-t">Compliance &amp; Cost Check</span></button>
+</div>
+
+<section class="bd-screen is-active" id="bd-screen-1" role="tabpanel" aria-labelledby="bd-tab-1" tabindex="0">
+<span class="bd-eyebrow">01 · Allocation &amp; Target Weights</span>
+<h2>Start with the weights, not the orders</h2>
+<p class="bd-lead">Five sleeves, one virtual $100,000. Change any target and every other screen recalculates. If the targets do not total 100%, the desk scales them proportionally for the checks.</p>
+<div class="bd-tablewrap"><table class="bd-table">
+<thead><tr><th scope="col">Sleeve</th><th scope="col">Role in the model</th><th scope="col" class="bd-num">Target %</th><th scope="col" class="bd-num">Target $</th><th scope="col">Weight</th></tr></thead>
+<tbody>
+<tr><th scope="row">QQQ<span>Nasdaq-100 ETF</span></th><td>Growth / technology tilt</td><td class="bd-num"><span class="bd-w"><input type="number" id="bd-w-QQQ" data-w="QQQ" min="0" max="100" step="1" value="30" inputmode="decimal" autocomplete="off" aria-label="QQQ target weight, percent"><span>%</span></span></td><td class="bd-num" id="bd-usd-QQQ">$30,000</td><td><span class="bd-track"><span class="bd-fill" id="bd-bar-QQQ" style="width:30%"></span></span></td></tr>
+<tr><th scope="row">VOO<span>S&amp;P 500 ETF</span></th><td>US large-cap core</td><td class="bd-num"><span class="bd-w"><input type="number" id="bd-w-VOO" data-w="VOO" min="0" max="100" step="1" value="30" inputmode="decimal" autocomplete="off" aria-label="VOO target weight, percent"><span>%</span></span></td><td class="bd-num" id="bd-usd-VOO">$30,000</td><td><span class="bd-track"><span class="bd-fill" id="bd-bar-VOO" style="width:30%"></span></span></td></tr>
+<tr><th scope="row">SCHD<span>US Dividend Equity ETF</span></th><td>Dividend / value sleeve</td><td class="bd-num"><span class="bd-w"><input type="number" id="bd-w-SCHD" data-w="SCHD" min="0" max="100" step="1" value="15" inputmode="decimal" autocomplete="off" aria-label="SCHD target weight, percent"><span>%</span></span></td><td class="bd-num" id="bd-usd-SCHD">$15,000</td><td><span class="bd-track"><span class="bd-fill" id="bd-bar-SCHD" style="width:15%"></span></span></td></tr>
+<tr><th scope="row">Treasury<span>T-bills / short duration</span></th><td>Defensive ballast</td><td class="bd-num"><span class="bd-w"><input type="number" id="bd-w-Treasury" data-w="Treasury" min="0" max="100" step="1" value="15" inputmode="decimal" autocomplete="off" aria-label="Treasury target weight, percent"><span>%</span></span></td><td class="bd-num" id="bd-usd-Treasury">$15,000</td><td><span class="bd-track"><span class="bd-fill" id="bd-bar-Treasury" style="width:15%"></span></span></td></tr>
+<tr><th scope="row">Cash<span>Cash / money market</span></th><td>Liquidity</td><td class="bd-num"><span class="bd-w"><input type="number" id="bd-w-Cash" data-w="Cash" min="0" max="100" step="1" value="10" inputmode="decimal" autocomplete="off" aria-label="Cash target weight, percent"><span>%</span></span></td><td class="bd-num" id="bd-usd-Cash">$10,000</td><td><span class="bd-track"><span class="bd-fill" id="bd-bar-Cash" style="width:10%"></span></span></td></tr>
+</tbody></table></div>
+<p class="bd-status" id="bd-alloc-total">Targets total 100% — $100,000 across 5 sleeves.</p>
+<p><button type="button" class="bd-reset" id="bd-alloc-reset">Reset to the model mix</button></p>
+<p class="bd-fine">QQQ is the Invesco Nasdaq-100 ETF, VOO the Vanguard S&amp;P 500 ETF and SCHD the Schwab U.S. Dividend Equity ETF. This five-sleeve mix is a simple index-based example for the walkthrough, not a recommendation. Funds carry fees and tracking risk; leveraged versions add volatility drag.</p>
+</section>
+
+<section class="bd-screen" id="bd-screen-2" role="tabpanel" aria-labelledby="bd-tab-2" tabindex="0">
+<span class="bd-eyebrow">02 · Overlap &amp; Factor Concentration</span>
+<h2>Three funds can be one decision</h2>
+<p class="bd-lead">Two funds can look like two decisions and still own the same companies at the same weight. These are the same issuer holdings and smallest-weight method as the free <a href="https://bellwetherpartners.github.io/tools/etf-overlap/">ETF overlap calculator</a> — QQQ (Invesco, Dec 20, 2026), VOO (Vanguard, Nov 30, 2026) and SCHD (Schwab, Dec 21, 2026).</p>
+<div class="bd-pairs">
+<div class="bd-pair"><span class="bd-pair-k">QQQ ↔ VOO</span><strong>51.8%</strong><span class="bd-pair-s">85 companies in both · about $52 of every $100 in QQQ is matched by the same companies in VOO</span></div>
+<div class="bd-pair"><span class="bd-pair-k">VOO ↔ SCHD</span><strong>8.7%</strong><span class="bd-pair-s">45 companies in both · about $9 of every $100 in VOO is matched by the same companies in SCHD</span></div>
+<div class="bd-pair"><span class="bd-pair-k">QQQ ↔ SCHD</span><strong>5.6%</strong><span class="bd-pair-s">8 companies in both · about $6 of every $100 in QQQ is matched by the same companies in SCHD</span></div>
+</div>
+<div class="bd-grid2">
+<div class="bd-card"><span class="bd-card-k">Top 10 companies · share of the $100k model</span><strong class="bd-big" id="bd-s2-top10">25.5%</strong><p class="bd-sub" id="bd-s2-top10-sub">of the whole $100k model ($25,455) — 33.9% of the ETF sleeve. Top five: 17.4%.</p></div>
+<div class="bd-card"><span class="bd-card-k">Largest single company</span><strong class="bd-big" id="bd-s2-big">4.90%</strong><p class="bd-sub" id="bd-s2-big-sub">Apple — $4,896 of the $100k model.</p></div>
+</div>
+<p class="bd-status" id="bd-s2-sleeve">The ETF sleeve is 75.0% of the $100k model ($75,000); Treasury and cash make up 25.0% ($25,000).</p>
+<h3>What the ETF sleeve really owns <span class="bd-h3-note">top 10 companies by share of the whole $100k model</span></h3>
+<div class="bd-tablewrap"><table class="bd-table">
+<thead><tr><th scope="col">Company</th><th scope="col" class="bd-num">Share of ETF sleeve</th><th scope="col" class="bd-num">Share of $100k</th><th scope="col" class="bd-num">$ of $100k</th></tr></thead>
+<tbody id="bd-s2-mix-body">
+<tr><th scope="row">Apple</th><td class="bd-num">6.53%</td><td class="bd-num">4.90%</td><td class="bd-num">$4,896</td></tr>
+<tr><th scope="row">NVIDIA</th><td class="bd-num">4.59%</td><td class="bd-num">3.44%</td><td class="bd-num">$3,444</td></tr>
+<tr><th scope="row">Microsoft</th><td class="bd-num">4.51%</td><td class="bd-num">3.38%</td><td class="bd-num">$3,381</td></tr>
+<tr><th scope="row">Alphabet (A and C shares)</th><td class="bd-num">4.09%</td><td class="bd-num">3.07%</td><td class="bd-num">$3,069</td></tr>
+<tr><th scope="row">Amazon</th><td class="bd-num">3.50%</td><td class="bd-num">2.62%</td><td class="bd-num">$2,622</td></tr>
+<tr><th scope="row">Meta Platforms</th><td class="bd-num">2.28%</td><td class="bd-num">1.71%</td><td class="bd-num">$1,713</td></tr>
+<tr><th scope="row">Broadcom</th><td class="bd-num">2.20%</td><td class="bd-num">1.65%</td><td class="bd-num">$1,653</td></tr>
+<tr><th scope="row">Micron Technology</th><td class="bd-num">2.16%</td><td class="bd-num">1.62%</td><td class="bd-num">$1,620</td></tr>
+<tr><th scope="row">Tesla</th><td class="bd-num">2.10%</td><td class="bd-num">1.58%</td><td class="bd-num">$1,578</td></tr>
+<tr><th scope="row">Advanced Micro Devices</th><td class="bd-num">1.97%</td><td class="bd-num">1.48%</td><td class="bd-num">$1,479</td></tr>
+</tbody></table></div>
+<p class="bd-fine" id="bd-s2-count">570 companies in the mix · 122 appear in more than one of the three funds · 8 appear in all three. Holdings are dated snapshots and change.</p>
+<p class="bd-fine">Reading the concentration: at the starting weights the ten largest companies are about a quarter of the whole $100k model; change Screen 1's weights and this table follows. Overlap is where two funds double up; it says nothing about which fund will do better. Sources: Invesco QQQ holdings (Dec 20, 2026), Vanguard VOO stock holdings (Nov 30, 2026), Schwab Asset Management SCHD (Dec 21, 2026).</p>
+</section>
+
+<section class="bd-screen" id="bd-screen-3" role="tabpanel" aria-labelledby="bd-tab-3" tabindex="0">
+<span class="bd-eyebrow">03 · Position Sizing &amp; Drawdown Check</span>
+<h2>How big a position does a 1% risk budget allow?</h2>
+<p class="bd-lead">The same formula as the free <a href="https://bellwetherpartners.github.io/studio/demo/position-sizing/">Position Sizing &amp; Leverage Drawdown Calculator</a>: position = portfolio × risk% ÷ (stop% × leverage). Here it is run on the $100,000 model, then applied to its equity sleeves.</p>
+<div class="bd-controls">
+<div class="bd-field"><label for="bd-risk">Risk per trade</label><div class="bd-inpwrap"><input id="bd-risk" type="number" min="0.05" max="100" step="0.1" value="1" inputmode="decimal" autocomplete="off"><span>% of portfolio</span></div></div>
+<div class="bd-field"><label for="bd-stop">Stop-loss below entry</label><div class="bd-inpwrap"><input id="bd-stop" type="number" min="0.1" max="99" step="0.5" value="8" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+<div class="bd-field"><label for="bd-sigma">Volatility (σ, annual)</label><div class="bd-inpwrap"><input id="bd-sigma" type="number" min="0" max="150" step="1" value="20" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+<fieldset class="bd-field"><legend>Leverage</legend><div class="bd-seg" role="radiogroup" aria-label="Leverage">
+<label class="bd-seg-opt"><input type="radio" name="bd-lev" value="1" checked><span>1×</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-lev" value="2"><span>2×</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-lev" value="3"><span>3×</span></label>
+</div></fieldset>
+</div>
+<div class="bd-stats">
+<div class="bd-stat"><span>Max position size</span><b id="bd-s3-pos">$12,500</b><small id="bd-s3-pos-sub">Market exposure $12,500 at 1× · 12.5% of the $100k model</small></div>
+<div class="bd-stat"><span>Dollar at risk at stop</span><b id="bd-s3-risk">$1,000</b><small id="bd-s3-risk-sub">1.00% of the portfolio — your risk budget</small></div>
+<div class="bd-stat"><span>Drawdown to recover</span><b id="bd-s3-rec">+8.70%</b><small id="bd-s3-rec-sub">Gain needed to get back to even after a −8.0% stop-out on the position.</small><small id="bd-s3-rec-sub2">Portfolio: −1.00% → +1.01% to recover.</small></div>
+</div>
+<div class="bd-flag" id="bd-s3-flag" role="status">With a 1.00% risk budget and a stop at 8.0% (1×), the largest position this rule allows is $12,500. 3 of 3 equity sleeves are larger — a full stop on QQQ ($30,000) would risk $2,400 (2.40% of the $100k model) against a 1.00% budget. A stop-based limit is written for a single trade; if a core sleeve is held without a stop, write that exception down.</div>
+<h3>Leverage at a glance</h3>
+<div class="bd-tablewrap"><table class="bd-table">
+<thead><tr><th scope="col">Leverage</th><th scope="col" class="bd-num">Max position</th><th scope="col" class="bd-num">Stop-out drawdown</th><th scope="col" class="bd-num">Gain to recover</th><th scope="col" class="bd-num">Vol drag / yr</th></tr></thead>
+<tbody id="bd-s3-levbody">
+<tr class="is-active"><th scope="row">1×</th><td class="bd-num">$12,500</td><td class="bd-num">−8.0%</td><td class="bd-num">+8.70%</td><td class="bd-num">0.0%</td></tr>
+<tr><th scope="row">2×</th><td class="bd-num">$6,250</td><td class="bd-num">−16.0%</td><td class="bd-num">+19.05%</td><td class="bd-num">4.0%</td></tr>
+<tr><th scope="row">3×</th><td class="bd-num">$4,167</td><td class="bd-num">−24.0%</td><td class="bd-num">+31.58%</td><td class="bd-num">12.0%</td></tr>
+</tbody></table></div>
+<h3>The same rule on each equity sleeve <span class="bd-h3-note">sleeve $ is the target weight from Screen 1</span></h3>
+<div class="bd-tablewrap"><table class="bd-table">
+<thead><tr><th scope="col">Sleeve</th><th scope="col" class="bd-num">Sleeve $</th><th scope="col" class="bd-num">Max position $</th><th scope="col" class="bd-num">Sleeve ÷ max</th><th scope="col" class="bd-num" id="bd-s3-colrisk">If stopped at −8.0% (1×): at risk</th><th scope="col">Check</th></tr></thead>
+<tbody id="bd-s3-sleeves">
+<tr><th scope="row">QQQ</th><td class="bd-num">$30,000</td><td class="bd-num">$12,500</td><td class="bd-num">2.4×</td><td class="bd-num">$2,400 (2.40%)</td><td><span class="bd-pill bd-pill-bad">Above the budget</span></td></tr>
+<tr><th scope="row">VOO</th><td class="bd-num">$30,000</td><td class="bd-num">$12,500</td><td class="bd-num">2.4×</td><td class="bd-num">$2,400 (2.40%)</td><td><span class="bd-pill bd-pill-bad">Above the budget</span></td></tr>
+<tr><th scope="row">SCHD</th><td class="bd-num">$15,000</td><td class="bd-num">$12,500</td><td class="bd-num">1.2×</td><td class="bd-num">$1,200 (1.20%)</td><td><span class="bd-pill bd-pill-bad">Above the budget</span></td></tr>
+</tbody></table></div>
+<p><button type="button" class="bd-reset" id="bd-s3-reset">Reset the sizing inputs</button></p>
+<p class="bd-fine">Stop-out drawdown assumes the stop is hit in a single move (leverage × stop) before daily-reset effects; multi-day outcomes are path-dependent. Volatility drag ≈ (L² − L) × σ² ÷ 2 per year, before fees and financing. Position size is capped at 100% of the portfolio. Slippage, fees, taxes and margin interest are ignored. <a href="https://bellwetherpartners.github.io/studio/demo/position-sizing/">Open the full calculator →</a></p>
+</section>
+
+<section class="bd-screen" id="bd-screen-4" role="tabpanel" aria-labelledby="bd-tab-4" tabindex="0">
+<span class="bd-eyebrow">04 · Rebalance Drift Alert</span>
+<h2>When a winner grows past its band</h2>
+<p class="bd-lead">Targets come from Screen 1. Pick a band and a hypothetical year; the desk recomputes the drifted weights and flags any sleeve outside the band. Rule order: fill the gap with new contributions first, and sell only if the sleeve is still outside.</p>
+<div class="bd-controls bd-controls-4">
+<fieldset class="bd-field"><legend>Band (± percentage points)</legend><div class="bd-seg" role="radiogroup" aria-label="Band">
+<label class="bd-seg-opt"><input type="radio" name="bd-band" value="3"><span>±3 pts</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-band" value="5" checked><span>±5 pts</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-band" value="8"><span>±8 pts</span></label>
+</div></fieldset>
+<fieldset class="bd-field"><legend>Scenario (illustrative moves)</legend><div class="bd-seg" role="radiogroup" aria-label="Scenario">
+<label class="bd-seg-opt"><input type="radio" name="bd-scenario" value="0" checked><span>Tech rally</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-scenario" value="1"><span>Defensive rotation</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-scenario" value="2"><span>Quiet year</span></label>
+</div></fieldset>
+</div>
+<p class="bd-status" id="bd-s4-moves">Tech rally — assumed moves: QQQ +45% · VOO +15% · SCHD −5% · Treasury +3% · Cash +2%</p>
+<div class="bd-flag" id="bd-s4-alert" role="status"><b>Alert —</b> QQQ is 36.9% of the portfolio, 6.9 points above its 30.0% target — outside the ±5 point band. Send new money to the underweight sleeves first; if the sleeve is still outside the band, trade back to target: sell $8,130 of QQQ; buy $870 of VOO, $3,435 of SCHD, $2,235 of Treasury, $1,590 of Cash.</div>
+<div class="bd-stats">
+<div class="bd-stat"><span>Portfolio after the move</span><b id="bd-s4-total">$117,900</b><small id="bd-s4-total-sub">+17.9% from $100,000</small></div>
+<div class="bd-stat"><span>Sleeves outside the band</span><b id="bd-s4-count">1 of 5</b><small id="bd-s4-count-sub">±5 point band</small></div>
+<div class="bd-stat"><span>One-way turnover to re-target</span><b id="bd-s4-turnover">$8,130</b><small id="bd-s4-turnover-sub">6.9% of the portfolio, one way</small></div>
+</div>
+<div class="bd-tablewrap"><table class="bd-table">
+<thead><tr><th scope="col">Sleeve</th><th scope="col" class="bd-num">Target</th><th scope="col" class="bd-num">After move</th><th scope="col" class="bd-num">Drift</th><th scope="col">Status</th><th scope="col" class="bd-num">Rebalance order</th></tr></thead>
+<tbody id="bd-s4-body">
+<tr><th scope="row">QQQ</th><td class="bd-num">30.0%</td><td class="bd-num">36.9%</td><td class="bd-num">+6.9 pts</td><td><span class="bd-pill bd-pill-bad">Outside band</span></td><td class="bd-num">Sell $8,130</td></tr>
+<tr><th scope="row">VOO</th><td class="bd-num">30.0%</td><td class="bd-num">29.3%</td><td class="bd-num">−0.7 pts</td><td><span class="bd-pill bd-pill-ok">Within band</span></td><td class="bd-num">Buy $870</td></tr>
+<tr><th scope="row">SCHD</th><td class="bd-num">15.0%</td><td class="bd-num">12.1%</td><td class="bd-num">−2.9 pts</td><td><span class="bd-pill bd-pill-ok">Within band</span></td><td class="bd-num">Buy $3,435</td></tr>
+<tr><th scope="row">Treasury</th><td class="bd-num">15.0%</td><td class="bd-num">13.1%</td><td class="bd-num">−1.9 pts</td><td><span class="bd-pill bd-pill-ok">Within band</span></td><td class="bd-num">Buy $2,235</td></tr>
+<tr><th scope="row">Cash</th><td class="bd-num">10.0%</td><td class="bd-num">8.7%</td><td class="bd-num">−1.3 pts</td><td><span class="bd-pill bd-pill-ok">Within band</span></td><td class="bd-num">Buy $1,590</td></tr>
+</tbody></table></div>
+<p class="bd-fine">Price moves are illustrative and rounded; dividends, taxes and trading costs are left out of the drift. The band is checked on each sleeve's share of the whole portfolio. Only when at least one sleeve is outside the band does the desk show a re-target order, and that order trades every sleeve the shortfall back to target. Rebalancing is a risk-control rule, not a return-boosting trick — more in the guide on <a href="https://bellwetherpartners.github.io/guides/portfolio-rebalancing-calendar-vs-threshold/">calendar vs threshold rebalancing</a>.</p>
+</section>
+
+<section class="bd-screen" id="bd-screen-5" role="tabpanel" aria-labelledby="bd-tab-5" tabindex="0">
+<span class="bd-eyebrow">05 · Compliance &amp; Cost Check</span>
+<h2>Before the order: cost, tax, and what this page is not</h2>
+<p class="bd-lead">The last screen puts a price on Screen 4's rebalance order, adds the tax note that belongs next to it, and lists the questions that come before any order.</p>
+<div class="bd-grid2">
+<div class="bd-card">
+<span class="bd-card-k">Estimated trading cost · Screen 4 rebalance</span>
+<strong class="bd-big" id="bd-s5-cost">$8.13</strong>
+<p class="bd-sub" id="bd-s5-cost-sub">One-way turnover $8,130 × 2 sides × 0.05% per side = $8.13 — 0.01% of the $100k model. Your assumption, not a broker quote.</p>
+<p class="bd-costctl"><label for="bd-cost">Cost per side (%)</label><span class="bd-inpwrap"><input id="bd-cost" type="number" min="0" max="5" step="0.01" value="0.05" inputmode="decimal" autocomplete="off"><span>%</span></span></p>
+</div>
+<div class="bd-card">
+<span class="bd-card-k">Tax check</span>
+<div class="bd-seg" role="radiogroup" aria-label="Account type">
+<label class="bd-seg-opt"><input type="radio" name="bd-account" value="taxable" checked><span>Taxable account</span></label>
+<label class="bd-seg-opt"><input type="radio" name="bd-account" value="protected"><span>Tax-advantaged</span></label>
+</div>
+<p class="bd-sub" id="bd-s5-tax"><b>Taxable brokerage account.</b> Screen 4 would sell about $8,130 to re-target. In the US, a gain on shares held one year or less is short-term (taxed at ordinary-income rates); longer-held shares are long-term (preferential rates). Two habits keep the bill down: send new contributions and dividends to underweight sleeves first, and when you must sell, pick lots with the highest cost basis. Wash-sale rules and loss harvesting are outside this page. This is not tax advice.</p>
+</div>
+</div>
+<h3>Pre-order checklist</h3>
+<p class="bd-lead" style="margin-bottom:4px">Six statements. Tick the ones that are true for you — the count is for your eye only; nothing is saved or sent.</p>
+<ul class="bd-checks">
+<li><label><input type="checkbox" class="bd-check" id="bd-chk-1"><span>The target weights on Screen 1 are rules I wrote down, not a forecast I read this week.</span></label></li>
+<li><label><input type="checkbox" class="bd-check" id="bd-chk-2"><span>The band on Screen 4 is set in advance, not after the market moves.</span></label></li>
+<li><label><input type="checkbox" class="bd-check" id="bd-chk-3"><span>New contributions and dividends go to the underweight sleeve before I sell anything.</span></label></li>
+<li><label><input type="checkbox" class="bd-check" id="bd-chk-4"><span>Every position is checked against a risk budget, not sized by how confident I feel.</span></label></li>
+<li><label><input type="checkbox" class="bd-check" id="bd-chk-5"><span>I know daily-reset leveraged funds add volatility drag and reset every day.</span></label></li>
+<li><label><input type="checkbox" class="bd-check" id="bd-chk-6"><span>I understand this page is education only — not investment, tax or legal advice, and not a recommendation to buy or sell any security.</span></label></li>
+</ul>
+<p class="bd-status" id="bd-s5-checks">0 of 6 checked.</p>
+<h3>This run at a glance</h3>
+<div class="bd-tablewrap"><table class="bd-table">
+<thead><tr><th scope="col">Check</th><th scope="col">This run</th><th scope="col">Status</th></tr></thead>
+<tbody id="bd-s5-summary">
+<tr><th scope="row">01 · Target weights</th><td>5 sleeves · targets total 100%</td><td><span class="bd-pill bd-pill-ok">OK</span></td></tr>
+<tr><th scope="row">02 · Overlap &amp; concentration</th><td>Top 10 companies = 25.5% of the model · largest Apple 4.90%</td><td><span class="bd-pill bd-pill-info">Measured</span></td></tr>
+<tr><th scope="row">03 · Position sizing</th><td>3 of 3 equity sleeves above the $12,500 limit</td><td><span class="bd-pill bd-pill-bad">Flag</span></td></tr>
+<tr><th scope="row">04 · Rebalance drift</th><td>1 sleeve outside ±5 — QQQ, +6.9 points</td><td><span class="bd-pill bd-pill-bad">Alert</span></td></tr>
+<tr><th scope="row">05 · Trading cost</th><td>$8.13 at 0.05% per side</td><td><span class="bd-pill bd-pill-info">Estimate</span></td></tr>
+<tr><th scope="row">Pre-order checklist</th><td>0 of 6 ticked</td><td><span class="bd-pill bd-pill-info">Open</span></td></tr>
+</tbody></table></div>
+<p class="bd-fine">No affiliate links appear on this page. No real holdings are shown and nothing you type leaves your browser. This page is education only: it is not investment, tax or legal advice, and it is not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or tax adviser.</p>
+</section>
+
+<div class="bd-pager">
+<button type="button" class="bd-pgbtn" id="bd-prev" disabled>← Previous</button>
+<span class="bd-pgstatus" id="bd-pgstatus">Screen 1 of 5</span>
+<button type="button" class="bd-pgbtn" id="bd-next">Next screen →</button>
+</div>
+<p class="bd-disclaimer"><b>Illustrative $100k model — not investment advice, not real client holdings.</b> Education only. No data leaves this browser.</p>
+</div>
+
+<section id="what-is-live" class="bd-cta">
+<span class="eyebrow">Status</span>
+<h2 style="margin-top:.2em">Where the Bellwether Desk is right now</h2>
+<p style="color:var(--mute);max-width:74ch">The Bellwether Desk is part of the Desk Toolkit. Its files are being replaced with new English editions, and it is off sale until the new files are in. This page is a worked preview of the five checks the Desk is built around, run on a made-up portfolio. While the new files are being prepared, these are live:</p>
+<div class="grid">
+<a class="card" href="https://bellwetherpartners.gumroad.com/l/rulebook-check-lite?utm_source=site&amp;utm_medium=see_inside&amp;utm_campaign=bellwether_desk" rel="noopener"><span class="tag">Free · $0</span><h3>Free Rulebook Starter</h3><p>Four chapters of the Rulebook plus a worksheet: the rules that stop the most expensive mistakes.</p><div class="price">Get the free starter →</div></a>
+<a class="card" href="https://bellwetherpartners.github.io/see-inside/rulebook-desk/"><span class="tag">See inside · $25</span><h3>Rulebook Desk</h3><p>A daily check of your own portfolio against the limits you write: target weights, bands and position caps, with the size of each fix.</p><div class="price">See inside Rulebook Desk →</div></a>
+<a class="card" href="https://bellwetherpartners.github.io/tools/etf-overlap/"><span class="tag">Free · US stocks</span><h3>ETF Overlap Calculator</h3><p>See how much QQQ, VOO and SCHD own the same companies — the source of Screen 2's numbers.</p><div class="price">Open the calculator →</div></a>
+<a class="card" href="https://bellwetherpartners.github.io/studio/demo/position-sizing/"><span class="tag">Free · US stocks</span><h3>Position Sizing Calculator</h3><p>The full calculator behind Screen 3, with 1×, 2× and 3× leverage and the volatility-drag note.</p><div class="price">Open the calculator →</div></a>
+</div>
+<p style="margin-top:18px"><a class="btn dark" href="https://bellwetherpartners.github.io/shop/#new-releases">See the Desk Toolkit status →</a></p>
+<p class="disc">Bellwether Partners is an independent financial publication. Education only. Not investment, tax, legal or real-estate advice, and not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or real-estate agent. Ad — some links on this site are affiliate links: Bellwether Partners may earn a commission if you sign up or buy through them, at no extra cost to you. <a href="https://bellwetherpartners.github.io/disclosure/">Disclosures</a>.</p>
+</section>
+</div>
+<div class="band"><div class="wrap narrow"><h2>Get the Bellwether Partners letter</h2><p>One plain-English note a week on Seoul apartments and US stocks. Free.</p>
+<form class="subscribe" action="https://seouldecoded.substack.com/subscribe" method="get" target="_blank"><input type="email" name="email" placeholder="you@example.com" required aria-label="Email"><button class="btn" type="submit" style="border:0;cursor:pointer">Subscribe free</button></form></div></div><div class="foot"><div class="wrap"><p class="serif" style="font-size:20px;color:#f7f3ea;margin:0">Bellwether Partners</p>
+<p>Bellwether Partners · New York, New York. Independent financial publication on US equities, with Seoul real estate as a comparison case. Sourced, dated, education only.</p>
+<p><a href="https://bellwetherpartners.github.io/guides/">Guides</a> · <a href="https://bellwetherpartners.github.io/tools/">Free tools</a> · <a href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a> · <a href="https://bellwetherpartners.github.io/shop/">Shop</a> · <a href="https://seouldecoded.substack.com">Newsletter</a> · <a href="https://www.youtube.com/@BellwetherPartners">YouTube</a> · <a href="https://x.com/Bellwether_Ptnr">X</a> · <a href="https://www.instagram.com/bellwether_partners/">Instagram</a> · <a href="https://bellwetherpartners.github.io/studio/">Studio</a> · <a href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a> · <a href="https://bellwetherpartners.github.io/about/">About</a></p>
+<p>Bellwether Partners is an independent financial publication. Education only. Not investment, tax, legal or real-estate advice, and not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or real-estate agent. Ad — some links on this site are affiliate links: Bellwether Partners may earn a commission if you sign up or buy through them, at no extra cost to you. <a href="https://bellwetherpartners.github.io/disclosure/">Disclosures</a>.</p><p>© 2026 Bellwether Partners</p></div></div>
+<script>
+(function(){
+'use strict';
+var DATA = {"F":{"QQQ":{"AAPL":8.17,"NVDA":5.65,"MSFT":5.56,"AMZN":4.73,"MU":4.17,"AMD":3.83,"META":3.51,"TSLA":3.42,"AVGO":3.08,"SPACEX":3.02,"GOOGL":5.3,"WMT":2.72,"CSCO":2.36,"PLTR":2.15,"COST":2.11,"PANW":1.82,"INTC":1.41,"TXN":1.25,"CRWD":1.2,"AMAT":1.19,"AMGN":1.18,"NFLX":1.17,"LRCX":1.13,"LIN":1.04,"SHOP":0.92,"KLAC":0.91,"GILD":0.89,"PEP":0.88,"ADI":0.82,"QCOM":0.81,"TMUS":0.81,"MRVL":0.7,"APP":0.68,"ISRG":0.67,"FTNT":0.64,"STX":0.64,"ASML":0.62,"VRTX":0.61,"WDC":0.6,"ADP":0.57,"SBUX":0.55,"BKNG":0.53,"SNDK":0.49,"MAR":0.48,"REGN":0.48,"CEG":0.44,"MRNA":0.44,"CMCSA":0.43,"SNPS":0.42,"CTAS":0.41,"CDNS":0.41,"CSX":0.41,"MNST":0.4,"ARM":0.39,"ADBE":0.37,"MDLZ":0.37,"ABNB":0.35,"INTU":0.35,"MPWR":0.35,"MELI":0.34,"HON":0.33,"DASH":0.32,"ORLY":0.32,"NXPI":0.32,"DDOG":0.31,"AEP":0.31,"ROST":0.29,"LITE":0.28,"FAST":0.27,"PDD":0.27,"IDXX":0.26,"PCAR":0.25,"HONA":0.25,"CCEP":0.23,"XEL":0.22,"FANG":0.22,"PYPL":0.22,"BKR":0.21,"ADSK":0.21,"KDP":0.21,"ROP":0.21,"EXC":0.21,"FER":0.2,"ALAB":0.19,"TTWO":0.18,"PAYX":0.18,"TER":0.18,"TRI":0.17,"RKLB":0.16,"AXON":0.16,"GEHC":0.16,"ODFL":0.16,"MCHP":0.16,"WDAY":0.15,"CPRT":0.14,"DXCM":0.14,"CRWV":0.12,"NBIS":0.12,"ALNY":0.11,"MSTR":0.1},"VOO":{"AAPL":8.15,"NVDA":5.83,"MSFT":5.71,"AMZN":4.01,"GOOGL":4.93,"AVGO":2.43,"META":2.2,"TSLA":1.84,"LLY":1.76,"BRK.B":1.69,"JPM":1.35,"MU":1.23,"V":1.13,"AMD":1.1,"XOM":1.05,"JNJ":1.03,"WMT":0.91,"MA":0.85,"ABBV":0.81,"COST":0.76,"CVX":0.66,"PG":0.63,"PLTR":0.61,"CSCO":0.61,"KO":0.59,"HD":0.56,"MRK":0.55,"GE":0.54,"PANW":0.52,"UNH":0.5,"BAC":0.5,"INTC":0.46,"PM":0.45,"RTX":0.42,"AMAT":0.42,"CAT":0.42,"TXN":0.41,"NFLX":0.4,"TMO":0.4,"AMGN":0.4,"LRCX":0.39,"WFC":0.39,"LIN":0.39,"GS":0.38,"CRWD":0.38,"IBM":0.36,"DIS":0.35,"GILD":0.34,"ORCL":0.34,"GEV":0.33,"MS":0.32,"MCD":0.31,"VZ":0.31,"APH":0.31,"C":0.31,"PEP":0.31,"KLAC":0.3,"ANET":0.3,"ABT":0.29,"QCOM":0.29,"UNP":0.28,"NEE":0.28,"WELL":0.28,"ADI":0.27,"BLK":0.26,"AXP":0.26,"COP":0.26,"DE":0.26,"PFE":0.26,"CRM":0.25,"T":0.25,"TJX":0.24,"SCHW":0.24,"ISRG":0.24,"ACN":0.23,"DHR":0.23,"SPGI":0.22,"BA":0.21,"PGR":0.21,"UBER":0.21,"LOW":0.21,"CB":0.21,"VRTX":0.21,"ETN":0.2,"STX":0.2,"MO":0.2,"BMY":0.2,"MRVL":0.2,"MCK":0.2,"ADP":0.2,"SBUX":0.2,"LMT":0.2,"PLD":0.19,"PH":0.19,"MDT":0.18,"WDC":0.18,"SYK":0.18,"CME":0.18,"COF":0.18,"BKNG":0.18,"NEM":0.18,"APP":0.17,"SO":0.17,"CVS":0.17,"SNDK":0.17,"MPC":0.16,"MRSH":0.16,"DUK":0.16,"BNY":0.16,"ICE":0.16,"DELL":0.16,"PSX":0.15,"MMM":0.15,"VLO":0.15,"EQIX":0.15,"REGN":0.15,"CSX":0.15,"NOW":0.15,"GD":0.15,"USB":0.14,"BX":0.14,"WM":0.14,"TT":0.14,"EMR":0.14,"CMCSA":0.14,"MRNA":0.14,"MSI":0.14,"ADBE":0.14,"MAR":0.14,"PWR":0.14,"FTNT":0.14,"HWM":0.14,"PNC":0.14,"GLW":0.14,"AMT":0.14,"MDLZ":0.13,"UPS":0.13,"JCI":0.13,"CDNS":0.13,"TRV":0.13,"HLT":0.13,"WMB":0.13,"ELV":0.13,"SHW":0.13,"SNPS":0.13,"TMUS":0.13,"RCL":0.13,"EOG":0.13,"CEG":0.12,"CL":0.12,"ECL":0.12,"CTAS":0.12,"TGT":0.12,"ORLY":0.12,"SPG":0.12,"ABNB":0.12,"NOC":0.12,"AJG":0.12,"GM":0.12,"INTU":0.12,"ITW":0.12,"NSC":0.12,"SLB":0.12,"FCX":0.11,"AON":0.11,"HON":0.11,"VRT":0.11,"HCA":0.11,"MCO":0.11,"CI":0.11,"APD":0.11,"FDX":0.11,"ROST":0.11,"AEP":0.11,"ALL":0.11,"URI":0.11,"KKR":0.11,"COR":0.11,"KMB":0.1,"TDG":0.1,"CAH":0.1,"NXPI":0.1,"BSX":0.1,"MPWR":0.1,"CRH":0.1,"DASH":0.1,"KMI":0.1,"TEL":0.1,"TRGP":0.1,"GWW":0.1,"FAST":0.1,"MNST":0.1,"EW":0.1,"D":0.09,"CMI":0.09,"HPE":0.09,"BDX":0.09,"NUE":0.09,"TFC":0.09,"APO":0.09,"DLR":0.09,"DDOG":0.09,"BE":0.09,"PCAR":0.09,"O":0.09,"AFL":0.09,"PSA":0.09,"IDXX":0.09,"OKE":0.09,"HOOD":0.09,"AME":0.09,"MET":0.08,"AZO":0.08,"HONA":0.08,"SRE":0.08,"A":0.08,"CVNA":0.08,"ADSK":0.08,"PYPL":0.08,"XEL":0.08,"ETR":0.08,"DAL":0.08,"LHX":0.08,"HUM":0.08,"WAB":0.08,"FERG":0.08,"RSG":0.08,"KEYS":0.08,"LITE":0.08,"KDP":0.08,"DVN":0.08,"NDAQ":0.08,"F":0.08,"ROP":0.08,"GRMN":0.08,"BKR":0.08,"COHR":0.07,"EXC":0.07,"CMG":0.07,"VMRK":0.07,"FITB":0.07,"MSCI":0.07,"WAT":0.07,"VYLR":0.07,"STT":0.07,"YUM":0.07,"CARR":0.07,"VTR":0.07,"AMP":0.07,"ED":0.07,"ROK":0.07,"EBAY":0.07,"NKE":0.07,"AIG":0.07,"IQV":0.07,"PRU":0.07,"TTWO":0.07,"XYZ":0.07,"FIX":0.06,"OXY":0.06,"VST":0.06,"VEEV":0.06,"CBRE":0.06,"CIEN":0.06,"SYY":0.06,"DHI":0.06,"BIIB":0.06,"WEC":0.06,"VMC":0.06,"GEHC":0.06,"CBOE":0.06,"FANG":0.06,"PEG":0.06,"HIG":0.06,"ACGL":0.06,"TER":0.06,"PAYX":0.06,"CCL":0.06,"CCI":0.06,"OKTA":0.06,"IBKR":0.06,"KR":0.06,"WDAY":0.06,"P":0.06,"UAL":0.05,"RMD":0.05,"MTD":0.05,"EXR":0.05,"MCHP":0.05,"ZTS":0.05,"NTAP":0.05,"WTW":0.05,"CNC":0.05,"ODFL":0.05,"MLM":0.05,"EQT":0.05,"ADM":0.05,"ILMN":0.05,"AEE":0.05,"PCG":0.05,"IRM":0.05,"FISV":0.05,"DXCM":0.05,"NTRS":0.05,"MTB":0.05,"ARES":0.05,"DG":0.05,"AWK":0.05,"HBAN":0.05,"TDY":0.05,"LH":0.05,"OTIS":0.05,"AXON":0.05,"CPAY":0.05,"IR":0.05,"STLD":0.05,"CINF":0.05,"LYV":0.05,"VLTO":0.05,"DGX":0.05,"ATO":0.05,"TWLO":0.05,"EME":0.05,"DTE":0.05,"CTSH":0.05,"EXPE":0.04,"EL":0.04,"DLTR":0.04,"HPQ":0.04,"ULTA":0.04,"FLEX":0.04,"DRI":0.04,"DOV":0.04,"PPG":0.04,"ES":0.04,"VICI":0.04,"HAL":0.04,"RJF":0.04,"CPRT":0.04,"ON":0.04,"CNP":0.04,"VRSK":0.04,"PPL":0.04,"CHD":0.04,"VRSN":0.04,"CFG":0.04,"WST":0.04,"HSY":0.04,"TPR":0.04,"EXPD":0.04,"JBL":0.04,"CASY":0.04,"STE":0.04,"OMC":0.04,"FE":0.04,"PHM":0.04,"WSM":0.04,"EIX":0.04,"Q":0.04,"RF":0.04,"VTRS":0.04,"HUBB":0.04,"COIN":0.04,"LUV":0.04,"SW":0.04,"TROW":0.04,"XYL":0.04,"PKG":0.04,"CMS":0.04,"SYF":0.04,"BRO":0.03,"FOXA":0.03,"KHC":0.03,"DOW":0.03,"IFF":0.03,"NI":0.03,"PFG":0.03,"PTC":0.03,"CDW":0.03,"GPN":0.03,"BR":0.03,"AMCR":0.03,"EFX":0.03,"STZ":0.03,"DD":0.03,"ZBH":0.03,"INCY":0.03,"BBY":0.03,"TSCO":0.03,"NRG":0.03,"FTV":0.03,"EXE":0.03,"EVRG":0.03,"SWKS":0.03,"SBAC":0.03,"LNT":0.03,"FFIV":0.03,"SNA":0.03,"KEY":0.03,"GIS":0.03,"L":0.03,"CF":0.03,"ESS":0.03,"TSN":0.03,"IP":0.03,"WRB":0.03,"BALL":0.03,"JBHT":0.03,"NDSN":0.03,"RVTY":0.03,"KIM":0.03,"HST":0.03,"IEX":0.03,"MAS":0.03,"J":0.03,"GPC":0.03,"CHTR":0.03,"CHRW":0.03,"SWK":0.03,"CRL":0.03,"LDOS":0.03,"APA":0.03,"ALLE":0.03,"GEN":0.03,"AIZ":0.03,"LEN":0.03,"FSLR":0.03,"TYL":0.02,"HAS":0.02,"TPL":0.02,"ZBRA":0.02,"EG":0.02,"FICO":0.02,"RL":0.02,"FDXF":0.02,"WY":0.02,"NVR":0.02,"LYB":0.02,"INVH":0.02,"AVY":0.02,"TXT":0.02,"FIS":0.02,"DOC":0.02,"BG":0.02,"RDDT":0.02,"SJM":0.02,"BAX":0.02,"AKAM":0.02,"CSGP":0.02,"CLX":0.02,"MAA":0.02,"SMCI":0.02,"GDDY":0.02,"GNRC":0.02,"IVZ":0.02,"TRMB":0.02,"ECHO":0.02,"JKHY":0.02,"PNW":0.02,"SOLV":0.02,"REG":0.02,"MKC":0.02,"HII":0.02,"GL":0.02,"COO":0.02,"TKO":0.02,"IT":0.02,"DPZ":0.02,"PNR":0.02,"TECH":0.02,"FDS":0.02,"DECK":0.02,"ROL":0.02,"LII":0.02,"AES":0.02,"ALGN":0.02,"UDR":0.02,"LULU":0.02,"BEN":0.02,"BXP":0.02,"LVS":0.02,"CPT":0.02,"ALB":0.02,"UHS":0.02,"PODD":0.02,"NWSA":0.01,"FRT":0.01,"HSIC":0.01,"NCLH":0.01,"FOX":0.01,"APTV":0.01,"AOS":0.01,"ERIE":0.01,"ARE":0.01,"MOS":0.01,"HRL":0.01,"WYNN":0.01,"MGM":0.01,"DVA":0.01,"BF.B":0.01,"SKYD":0.01,"NWS":0.01},"SCHD":{"TXN":4.34,"VZ":4.34,"ABT":4.12,"PG":4.11,"QCOM":4.1,"KO":4.06,"AMGN":4.03,"UNH":4.02,"PEP":4.01,"MRK":3.95,"CVX":3.92,"COP":3.84,"HD":3.8,"ACN":3.17,"MO":3.1,"LMT":3.04,"ADP":2.98,"BMY":2.8,"CMCSA":2.28,"BX":2.13,"UPS":2.07,"EOG":1.83,"TGT":1.78,"SLB":1.66,"KMB":1.55,"FAST":1.45,"OKE":1.41,"F":1.2,"DVN":1.18,"FITB":1.04,"PAYX":0.85,"ARES":0.72,"ADM":0.72,"DRI":0.67,"CINF":0.67,"HSY":0.6,"BR":0.53,"RF":0.5,"TROW":0.49,"PFG":0.46,"BBY":0.44,"SNA":0.44,"GIS":0.39,"EWBC":0.38,"APA":0.34,"DINO":0.32,"BAH":0.31,"FNF":0.27,"WSO":0.25,"AFG":0.24,"ORI":0.21,"ALV":0.19,"COLB":0.17,"ERIE":0.16,"NXST":0.15,"MSM":0.12,"M":0.12,"MTN":0.11,"OZK":0.11,"FHI":0.1,"CWEN":0.1,"MUR":0.09,"PAG":0.09,"KFY":0.09,"RHI":0.09,"MC":0.08,"CVBF":0.08,"IPAR":0.06,"APAM":0.05,"BANR":0.05,"MZTI":0.05,"WU":0.05,"OFG":0.04,"CNS":0.04,"CHCO":0.04,"GABC":0.04,"WEN":0.04,"AGM":0.04,"STBA":0.04,"NSP":0.04,"SRCE":0.03,"NBHC":0.03,"LKFN":0.03,"BKE":0.03,"CNA":0.02,"FLO":0.02,"PFBC":0.02,"CPF":0.02,"HAFC":0.02,"ORRF":0.02,"IBCP":0.02,"THFF":0.02,"VRTS":0.02,"CCBG":0.02,"EBF":0.01,"AMSF":0.01,"OXM":0.01,"ETD":0.01}},"N":{"AAPL":"Apple","NVDA":"NVIDIA","MSFT":"Microsoft","AMZN":"Amazon","MU":"Micron Technology","AMD":"Advanced Micro Devices","META":"Meta Platforms","TSLA":"Tesla","AVGO":"Broadcom","SPACEX":"Space Exploration Technologies","GOOGL":"Alphabet (A and C shares)","WMT":"Walmart","CSCO":"Cisco Systems","PLTR":"Palantir Technologies","COST":"Costco Wholesale","PANW":"Palo Alto Networks","INTC":"Intel","TXN":"Texas Instruments","CRWD":"CrowdStrike","AMAT":"Applied Materials","AMGN":"Amgen","NFLX":"Netflix","LRCX":"Lam Research","LIN":"Linde","SHOP":"Shopify","KLAC":"KLA","GILD":"Gilead Sciences","PEP":"PepsiCo","ADI":"Analog Devices","QCOM":"Qualcomm","TMUS":"T-Mobile US","MRVL":"Marvell Technology","APP":"AppLovin","ISRG":"Intuitive Surgical","FTNT":"Fortinet","STX":"Seagate Technology","ASML":"ASML Holding","VRTX":"Vertex Pharmaceuticals","WDC":"Western Digital","ADP":"Automatic Data Processing","SBUX":"Starbucks","BKNG":"Booking Holdings","SNDK":"Sandisk","MAR":"Marriott International","REGN":"Regeneron Pharmaceuticals","CEG":"Constellation Energy","MRNA":"Moderna","CMCSA":"Comcast","SNPS":"Synopsys","CTAS":"Cintas","CDNS":"Cadence Design Systems","CSX":"CSX","MNST":"Monster Beverage","ARM":"Arm Holdings","ADBE":"Adobe","MDLZ":"Mondelez International","ABNB":"Airbnb","INTU":"Intuit","MPWR":"Monolithic Power Systems","MELI":"MercadoLibre","HON":"Honeywell International","DASH":"DoorDash","ORLY":"O'Reilly Automotive","NXPI":"NXP Semiconductors","DDOG":"Datadog","AEP":"American Electric Power","ROST":"Ross Stores","LITE":"Lumentum","FAST":"Fastenal","PDD":"PDD Holdings","IDXX":"IDEXX Laboratories","PCAR":"PACCAR","HONA":"Honeywell Aerospace","CCEP":"Coca-Cola Europacific Partners","XEL":"Xcel Energy","FANG":"Diamondback Energy","PYPL":"PayPal","BKR":"Baker Hughes","ADSK":"Autodesk","KDP":"Keurig Dr Pepper","ROP":"Roper Technologies","EXC":"Exelon","FER":"Ferrovial","ALAB":"Astera Labs","TTWO":"Take-Two Interactive","PAYX":"Paychex","TER":"Teradyne","TRI":"Thomson Reuters","RKLB":"Rocket Lab","AXON":"Axon Enterprise","GEHC":"GE HealthCare","ODFL":"Old Dominion Freight Line","MCHP":"Microchip Technology","WDAY":"Workday","CPRT":"Copart","DXCM":"Dexcom","CRWV":"CoreWeave","NBIS":"Nebius Group","ALNY":"Alnylam Pharmaceuticals","MSTR":"Strategy","VZ":"Verizon","ABT":"Abbott Laboratories","PG":"Procter & Gamble","KO":"Coca-Cola","UNH":"UnitedHealth Group","MRK":"Merck","CVX":"Chevron","COP":"ConocoPhillips","HD":"Home Depot","ACN":"Accenture","MO":"Altria","LMT":"Lockheed Martin","BMY":"Bristol Myers Squibb","BX":"Blackstone","UPS":"United Parcel Service","EOG":"EOG Resources","TGT":"Target","SLB":"SLB","KMB":"Kimberly-Clark","OKE":"ONEOK","F":"Ford Motor","DVN":"Devon Energy","FITB":"Fifth Third Bancorp","ARES":"Ares Management","ADM":"Archer-Daniels-Midland","DRI":"Darden Restaurants","CINF":"Cincinnati Financial","HSY":"Hershey","BR":"Broadridge Financial","RF":"Regions Financial","TROW":"T. Rowe Price","PFG":"Principal Financial","BBY":"Best Buy","SNA":"Snap-on","GIS":"General Mills","EWBC":"East West Bancorp","APA":"APA","DINO":"HF Sinclair","BAH":"Booz Allen Hamilton","FNF":"Fidelity National Financial","WSO":"Watsco","AFG":"American Financial Group","ORI":"Old Republic International","ALV":"Autoliv","COLB":"Columbia Banking System","ERIE":"Erie Indemnity","NXST":"Nexstar Media","MSM":"MSC Industrial","M":"Macy's","MTN":"Vail Resorts","OZK":"Bank OZK","FHI":"Federated Hermes","CWEN":"Clearway Energy","MUR":"Murphy Oil","PAG":"Penske Automotive","KFY":"Korn Ferry","RHI":"Robert Half","MC":"Moelis","CVBF":"CVB Financial","IPAR":"Interparfums","APAM":"Artisan Partners","BANR":"Banner","MZTI":"Marzetti","WU":"Western Union","OFG":"OFG Bancorp","CNS":"Cohen & Steers","CHCO":"City Holding","GABC":"German American Bancorp","WEN":"Wendy's","AGM":"Federal Agricultural Mortgage","STBA":"S&T Bancorp","NSP":"Insperity","SRCE":"1st Source","NBHC":"National Bank Holdings","LKFN":"Lakeland Financial","BKE":"Buckle","CNA":"CNA Financial","FLO":"Flowers Foods","PFBC":"Preferred Bank","CPF":"Central Pacific Financial","HAFC":"Hanmi Financial","ORRF":"Orrstown Financial","IBCP":"Independent Bank (Michigan)","THFF":"First Financial (Indiana)","VRTS":"Virtus Investment Partners","CCBG":"Capital City Bank","EBF":"Ennis","AMSF":"AMERISAFE","OXM":"Oxford Industries","ETD":"Ethan Allen","LLY":"Eli Lilly","BRK.B":"Berkshire Hathaway B","JPM":"JPMorgan Chase","V":"Visa","XOM":"Exxon Mobil","JNJ":"Johnson & Johnson","MA":"Mastercard","ABBV":"AbbVie","GE":"GE Aerospace","BAC":"Bank of America","PM":"Philip Morris International","RTX":"RTX","CAT":"Caterpillar","TMO":"Thermo Fisher Scientific","WFC":"Wells Fargo","GS":"Goldman Sachs","IBM":"IBM","DIS":"Walt Disney","ORCL":"Oracle","GEV":"GE Vernova","MS":"Morgan Stanley"}};
+var F = DATA.F, N = DATA.N;
+var MODEL = 100000;
+var KEYS = ['QQQ','VOO','SCHD','Treasury','Cash'];
+var DEF = { QQQ:30, VOO:30, SCHD:15, Treasury:15, Cash:10 };
+var SCEN = [
+  { name:'Tech rally', moves:{ QQQ:45, VOO:15, SCHD:-5, Treasury:3, Cash:2 } },
+  { name:'Defensive rotation', moves:{ QQQ:-22, VOO:-6, SCHD:14, Treasury:7, Cash:2 } },
+  { name:'Quiet year', moves:{ QQQ:2, VOO:2, SCHD:1, Treasury:1, Cash:0 } }
+];
+var CHECKBOXES = 6;
+var state = { w: { QQQ:30, VOO:30, SCHD:15, Treasury:15, Cash:10 }, risk:1, stop:8, sigma:20, lev:1, band:5, scen:0, cost:0.05, account:'taxable' };
+
+function $(id){ return document.getElementById(id); }
+function nf(d){ return new Intl.NumberFormat('en-US', { minimumFractionDigits:d, maximumFractionDigits:d }); }
+var F0 = nf(0), F1 = nf(1), F2 = nf(2);
+function roundTo(v, d){ var m = Math.pow(10, d); return Math.round((v + (v >= 0 ? 1e-9 : -1e-9)) * m) / m; }
+function pc(v, d){
+  if (typeof v !== 'number' || !isFinite(v)) return '—';
+  var f = d === 2 ? F2 : F1;
+  return (v < 0 ? '−' : '') + f.format(Math.abs(roundTo(v, d))) + '%';
+}
+function sgn(v, d){
+  if (typeof v !== 'number' || !isFinite(v)) return '—';
+  var f = d === 2 ? F2 : (d === 0 ? F0 : F1);
+  return (v < 0 ? '−' : '+') + f.format(Math.abs(roundTo(v, d)));
+}
+function usd(v, d){
+  if (typeof v !== 'number' || !isFinite(v)) return '—';
+  var sign = v < 0 ? '−' : '';
+  var a = Math.abs(v);
+  if (d === 2) return sign + '$' + F2.format(a);
+  if (d === 1) return sign + '$' + F1.format(a);
+  return sign + '$' + F0.format(roundTo(a, 0));
+}
+function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function set(id, txt){ var el = $(id); if (el) el.textContent = txt; }
+function setHTML(id, h){ var el = $(id); if (el) el.innerHTML = h; }
+function num(v){ var x = Number(v); return isFinite(x) ? x : NaN; }
+
+function normW(){
+  var sum = 0, i, v, pct = {};
+  for (i = 0; i < KEYS.length; i++) { v = num(state.w[KEYS[i]]); if (!isFinite(v) || v < 0) v = 0; sum += v; }
+  for (i = 0; i < KEYS.length; i++) { v = num(state.w[KEYS[i]]); if (!isFinite(v) || v < 0) v = 0; pct[KEYS[i]] = sum > 0 ? v / sum * 100 : 0; }
+  return { sum: sum, pct: pct };
+}
+
+function renderAlloc(n){
+  for (var i = 0; i < KEYS.length; i++) {
+    var k = KEYS[i], p = n.pct[k];
+    set('bd-usd-' + k, usd(p / 100 * MODEL, 0));
+    var bar = $('bd-bar-' + k); if (bar) bar.style.width = p.toFixed(1) + '%';
+  }
+  var el = $('bd-alloc-total');
+  if (n.sum <= 0) {
+    el.textContent = 'Enter at least one target above 0%.';
+    el.className = 'bd-status is-warn';
+  } else if (Math.abs(n.sum - 100) < 0.01) {
+    el.textContent = 'Targets total 100% — $100,000 across 5 sleeves.';
+    el.className = 'bd-status';
+  } else {
+    el.textContent = 'Targets total ' + F1.format(roundTo(n.sum, 1)) + '% — scaled proportionally to 100% for the checks.';
+    el.className = 'bd-status is-warn';
+  }
+}
+
+function renderOverlap(n){
+  var wQ = n.pct.QQQ / 100, wV = n.pct.VOO / 100, wS = n.pct.SCHD / 100;
+  var etfPct = n.pct.QQQ + n.pct.VOO + n.pct.SCHD;
+  var M = {}, k, i;
+  var funds = [['QQQ', wQ], ['VOO', wV], ['SCHD', wS]];
+  if (etfPct > 1e-9) {
+    for (var f = 0; f < funds.length; f++) {
+      var wt = funds[f][1]; if (wt <= 1e-9) continue;
+      var Fx = F[funds[f][0]];
+      for (k in Fx) { if (Object.prototype.hasOwnProperty.call(Fx, k)) M[k] = (M[k] || 0) + Fx[k] * wt; }
+    }
+  }
+  var arr = [];
+  for (k in M) { if (Object.prototype.hasOwnProperty.call(M, k)) arr.push([k, M[k]]); }
+  arr.sort(function(a, b){ return b[1] - a[1]; });
+  var out = { top10: NaN, big: NaN, bigName: '', etfPct: etfPct };
+  if (arr.length) {
+    var top10 = 0, top5 = 0, lim10 = Math.min(10, arr.length);
+    for (i = 0; i < lim10; i++) top10 += arr[i][1];
+    for (i = 0; i < Math.min(5, arr.length); i++) top5 += arr[i][1];
+    var big = arr[0];
+    out.top10 = top10; out.big = big[1]; out.bigName = N[big[0]] || big[0];
+    set('bd-s2-top10', pc(top10, 1));
+    setHTML('bd-s2-top10-sub', 'of the whole $100k model (' + usd(top10 / 100 * MODEL, 0) + ') — ' + pc(top10 / etfPct * 100, 1) + ' of the ETF sleeve. Top five: ' + pc(top5, 1) + '.');
+    set('bd-s2-big', pc(big[1], 2));
+    set('bd-s2-big-sub', out.bigName + ' — ' + usd(big[1] / 100 * MODEL, 0) + ' of the $100k model.');
+    var rows = '';
+    for (i = 0; i < lim10; i++) {
+      k = arr[i][0]; var v = arr[i][1];
+      rows += '<tr><th scope="row">' + esc(N[k] || k) + '</th><td class="bd-num">' + pc(v / etfPct * 100, 2) + '</td><td class="bd-num">' + pc(v, 2) + '</td><td class="bd-num">' + usd(v / 100 * MODEL, 0) + '</td></tr>';
+    }
+    setHTML('bd-s2-mix-body', rows);
+  } else {
+    set('bd-s2-top10', '—'); set('bd-s2-top10-sub', 'No ETF weight in the model — raise QQQ, VOO or SCHD on Screen 1.');
+    set('bd-s2-big', '—'); set('bd-s2-big-sub', '—');
+    setHTML('bd-s2-mix-body', '<tr><td colspan="4">No ETF weight in this mix.</td></tr>');
+  }
+  set('bd-s2-sleeve', etfPct > 0.0001
+    ? 'The ETF sleeve is ' + pc(etfPct, 1) + ' of the $100k model (' + usd(etfPct / 100 * MODEL, 0) + '); Treasury and cash make up ' + pc(100 - etfPct, 1) + ' (' + usd((100 - etfPct) / 100 * MODEL, 0) + ').'
+    : 'The model holds no ETF weight in this mix — set QQQ, VOO or SCHD above 0% on Screen 1.');
+  set('bd-s2-count', arr.length + ' companies in the mix · 122 appear in more than one of the three funds · 8 appear in all three. Holdings are dated snapshots (Invesco Dec 20, 2026 · Vanguard Nov 30, 2026 · Schwab Dec 21, 2026) and change.');
+  return out;
+}
+
+function computeSize(P, rPct, sPct, L, sigPct){
+  var r = rPct / 100, s = sPct / 100, sig = sigPct / 100;
+  var target = P * r / (s * L);
+  var capped = target > P;
+  var pos = Math.min(target, P);
+  var exposure = pos * L;
+  var risk = pos * s * L;
+  var wiped = s * L >= 1;
+  var posDD = Math.min(s * L, 1);
+  var recPos = wiped ? NaN : posDD / (1 - posDD);
+  var portDD = Math.min(risk / P, 1);
+  var recPort = portDD >= 1 ? NaN : portDD / (1 - portDD);
+  var drag = (L * L - L) * sig * sig / 2;
+  return { target:target, capped:capped, pos:pos, exposure:exposure, risk:risk, wiped:wiped, posDD:posDD, recPos:recPos, portDD:portDD, recPort:recPort, drag:drag };
+}
+
+function renderSizing(n){
+  var r = num(state.risk), s = num(state.stop), sig = num(state.sigma), L = num(state.lev) || 1;
+  if (!isFinite(sig)) sig = 20;
+  sig = Math.min(Math.max(sig, 0), 150);
+  var valid = isFinite(r) && r > 0 && r <= 100 && isFinite(s) && s > 0 && s < 100;
+  var out = { valid: valid, pos: NaN, over: 0, held: 0 };
+  var flag = $('bd-s3-flag');
+
+  if (!valid) {
+    set('bd-s3-pos', '—'); set('bd-s3-pos-sub', 'Enter a risk % (0–100) and a stop-loss % (0–100).');
+    set('bd-s3-risk', '—'); set('bd-s3-risk-sub', '—');
+    set('bd-s3-rec', '—'); set('bd-s3-rec-sub', '—'); set('bd-s3-rec-sub2', '—');
+    setHTML('bd-s3-levbody', '<tr><td colspan="5">Enter a valid risk % and stop-loss %.</td></tr>');
+    setHTML('bd-s3-sleeves', '<tr><td colspan="6">Enter a valid risk % and stop-loss %.</td></tr>');
+    if (flag) { flag.className = 'bd-flag'; flag.textContent = 'Enter a risk % between 0 and 100 and a stop-loss % between 0 and 100.'; }
+    return out;
+  }
+
+  var c = computeSize(MODEL, r, s, L, sig);
+  out.pos = c.pos;
+
+  set('bd-s3-pos', usd(c.pos, 0));
+  setHTML('bd-s3-pos-sub', 'Market exposure <b>' + usd(c.exposure, 0) + '</b> at ' + L + '× · <b>' + pc(c.pos / MODEL * 100, 1) + '</b> of the $100k model');
+  set('bd-s3-risk', usd(c.risk, 0));
+  setHTML('bd-s3-risk-sub', c.capped
+    ? '<b>' + pc(c.risk / MODEL * 100, 2) + '</b> of the portfolio — under your ' + pc(r, 2) + ' budget because the position is capped at 100% of the model.'
+    : '<b>' + pc(c.risk / MODEL * 100, 2) + '</b> of the portfolio — your risk budget');
+
+  if (c.wiped) {
+    set('bd-s3-rec', '—');
+    set('bd-s3-rec-sub', 'Wipeout: a ' + pc(s, 1) + ' stop at ' + L + '× is a ' + pc(s * L, 1) + ' loss on the position — more than the position itself.');
+    set('bd-s3-rec-sub2', 'Portfolio: −100% — nothing left to recover.');
+  } else {
+    setHTML('bd-s3-rec', '<span class="bd-plus">+</span>' + pc(c.recPos * 100, 2));
+    setHTML('bd-s3-rec-sub', 'Gain needed to get back to even after a <span class="bd-neg">−' + pc(c.posDD * 100, 1) + '</span> stop-out on the position.');
+    setHTML('bd-s3-rec-sub2', 'Portfolio: <span class="bd-neg">−' + pc(c.portDD * 100, 2) + '</span> → <span class="bd-plus">+' + pc(c.recPort * 100, 2) + '</span> to recover.');
+  }
+
+  var levRows = '';
+  for (var lv = 1; lv <= 3; lv++) {
+    var cc = computeSize(MODEL, r, s, lv, sig);
+    levRows += '<tr' + (lv === L ? ' class="is-active"' : '') + '><th scope="row">' + lv + '×</th><td class="bd-num">' + usd(cc.pos, 0) + '</td><td class="bd-num">' + (cc.wiped ? 'Wipeout' : '−' + pc(cc.posDD * 100, 1)) + '</td><td class="bd-num">' + (cc.wiped ? '—' : '+' + pc(cc.recPos * 100, 2)) + '</td><td class="bd-num">' + pc(cc.drag * 100, 1) + '</td></tr>';
+  }
+  setHTML('bd-s3-levbody', levRows);
+
+  var colRisk = $('bd-s3-colrisk');
+  if (colRisk) colRisk.textContent = 'If stopped at −' + pc(s, 1) + ' (' + L + '×): at risk';
+
+  var folds = ['QQQ', 'VOO', 'SCHD'], sleeveRows = '', over = [], held = 0;
+  for (var i = 0; i < folds.length; i++) {
+    var k = folds[i], ws = n.pct[k];
+    if (ws <= 0.0001) {
+      sleeveRows += '<tr><th scope="row">' + k + '</th><td class="bd-num">—</td><td class="bd-num">' + usd(c.pos, 0) + '</td><td class="bd-num">—</td><td class="bd-num">—</td><td><span class="bd-pill bd-pill-info">Not held</span></td></tr>';
+      continue;
+    }
+    held += 1;
+    var sleeve = ws / 100 * MODEL;
+    var ratio = sleeve / c.pos;
+    var atRisk = Math.min(sleeve, sleeve * s / 100 * L);
+    var above = sleeve > c.pos + 0.005;
+    if (above) over.push({ k: k, usd: sleeve, ratio: ratio, risk: atRisk });
+    sleeveRows += '<tr><th scope="row">' + k + '</th><td class="bd-num">' + usd(sleeve, 0) + '</td><td class="bd-num">' + usd(c.pos, 0) + '</td><td class="bd-num">' + F1.format(roundTo(ratio, 1)) + '×</td><td class="bd-num">' + usd(atRisk, 0) + ' (' + pc(atRisk / MODEL * 100, 2) + ')</td><td><span class="bd-pill ' + (above ? 'bd-pill-bad' : 'bd-pill-ok') + '">' + (above ? 'Above the budget' : 'Within the budget') + '</span></td></tr>';
+  }
+  setHTML('bd-s3-sleeves', sleeveRows);
+  out.over = over.length; out.held = held;
+
+  if (over.length) {
+    flag.className = 'bd-flag';
+    flag.innerHTML = 'With a <b>' + pc(r, 2) + '</b> risk budget and a stop at <b>' + pc(s, 1) + '</b> (<b>' + L + '×</b>), the largest position this rule allows is <b>' + usd(c.pos, 0) + '</b>. ' + over.length + ' of ' + held + ' equity sleeves ' + (over.length === 1 ? 'is' : 'are') + ' larger — a full stop on ' + over[0].k + ' (' + usd(over[0].usd, 0) + ') would risk ' + usd(over[0].risk, 0) + ' (' + pc(over[0].risk / MODEL * 100, 2) + ' of the $100k model) against a ' + pc(r, 2) + ' budget. A stop-based limit is written for a single trade; if a core sleeve is held without a stop, write that exception down.';
+  } else if (held === 0) {
+    flag.className = 'bd-flag is-ok';
+    flag.textContent = 'No equity sleeve is held in this mix — nothing to check here.';
+  } else {
+    flag.className = 'bd-flag is-ok';
+    flag.innerHTML = 'All <b>' + held + '</b> equity sleeves in the model sit within the <b>' + usd(c.pos, 0) + '</b> position limit at these settings.';
+  }
+  return out;
+}
+
+function computeDrift(n){
+  var sc = SCEN[state.scen] || SCEN[0];
+  var band = num(state.band) || 5;
+  var vals = {}, i, k, total = 0;
+  for (i = 0; i < KEYS.length; i++) {
+    k = KEYS[i];
+    vals[k] = n.pct[k] / 100 * MODEL * (1 + (sc.moves[k] || 0) / 100);
+    total += vals[k];
+  }
+  var rows = [], breaches = [];
+  for (i = 0; i < KEYS.length; i++) {
+    k = KEYS[i];
+    var curW = total > 0 ? vals[k] / total * 100 : 0;
+    var drift = curW - n.pct[k];
+    var breach = Math.abs(drift) > band + 1e-9;
+    var trade = n.pct[k] / 100 * total - vals[k];
+    var row = { k: k, target: n.pct[k], cur: curW, drift: drift, breach: breach, trade: trade, val: vals[k] };
+    rows.push(row);
+    if (breach) breaches.push(row);
+  }
+  var any = breaches.length > 0, absSum = 0, sells = 0, buys = 0;
+  if (any) {
+    for (i = 0; i < rows.length; i++) {
+      absSum += Math.abs(rows[i].trade);
+      if (rows[i].trade < 0) sells += -rows[i].trade; else buys += rows[i].trade;
+    }
+  }
+  return { sc: sc, band: band, total: total, rows: rows, breaches: breaches, any: any, turnover: any ? absSum / 2 : 0, sells: any ? sells : 0, buys: any ? buys : 0 };
+}
+
+function renderDrift(n){
+  var d = computeDrift(n), i;
+  var movesTxt = [];
+  for (i = 0; i < KEYS.length; i++) movesTxt.push(KEYS[i] + ' ' + sgn(d.sc.moves[KEYS[i]] || 0, 0) + '%');
+  set('bd-s4-moves', d.sc.name + ' — assumed moves: ' + movesTxt.join(' · '));
+  set('bd-s4-total', usd(d.total, 0));
+  set('bd-s4-total-sub', sgn((d.total / MODEL - 1) * 100, 1) + '% from $100,000');
+  set('bd-s4-count', d.breaches.length + ' of ' + KEYS.length);
+  set('bd-s4-count-sub', '±' + d.band + ' point band');
+  set('bd-s4-turnover', d.any ? usd(d.turnover, 0) : '$0');
+  set('bd-s4-turnover-sub', d.any ? pc(d.turnover / d.total * 100, 1) + ' of the portfolio, one way' : 'No sleeve outside the band — no trade');
+
+  var rowsHTML = '';
+  for (i = 0; i < KEYS.length; i++) {
+    var r = d.rows[i], tr;
+    if (!d.any) tr = '—';
+    else if (r.trade < -0.5) tr = 'Sell ' + usd(-r.trade, 0);
+    else if (r.trade > 0.5) tr = 'Buy ' + usd(r.trade, 0);
+    else tr = '—';
+    rowsHTML += '<tr><th scope="row">' + r.k + '</th><td class="bd-num">' + pc(r.target, 1) + '</td><td class="bd-num">' + pc(r.cur, 1) + '</td><td class="bd-num">' + sgn(r.drift, 1) + ' pts</td><td><span class="bd-pill ' + (r.breach ? 'bd-pill-bad' : 'bd-pill-ok') + '">' + (r.breach ? 'Outside band' : 'Within band') + '</span></td><td class="bd-num">' + tr + '</td></tr>';
+  }
+  setHTML('bd-s4-body', rowsHTML);
+
+  var alertEl = $('bd-s4-alert');
+  if (d.any) {
+    var bits = [];
+    for (i = 0; i < d.breaches.length; i++) {
+      var b = d.breaches[i];
+      bits.push('<b>' + b.k + '</b> is ' + pc(b.cur, 1) + ' of the portfolio, ' + F1.format(Math.abs(roundTo(b.drift, 1))) + ' points ' + (b.drift > 0 ? 'above' : 'below') + ' its ' + pc(b.target, 1) + ' target');
+    }
+    var sellList = [], buyList = [];
+    for (i = 0; i < d.rows.length; i++) {
+      var rr = d.rows[i];
+      if (rr.trade < -0.5) sellList.push(usd(-rr.trade, 0) + ' of ' + rr.k);
+      else if (rr.trade > 0.5) buyList.push(usd(rr.trade, 0) + ' of ' + rr.k);
+    }
+    alertEl.className = 'bd-flag';
+    alertEl.innerHTML = '<b>Alert —</b> ' + bits.join('; ') + ' — outside the ±' + d.band + ' point band. Send new money to the underweight sleeves first; if the sleeve is still outside the band, trade back to target: sell ' + sellList.join(', ') + '; buy ' + buyList.join(', ') + '.';
+  } else {
+    var maxAbs = 0;
+    for (i = 0; i < d.rows.length; i++) maxAbs = Math.max(maxAbs, Math.abs(d.rows[i].drift));
+    alertEl.className = 'bd-flag is-ok';
+    alertEl.innerHTML = '<b>No alert —</b> in this scenario the largest drift is ' + F1.format(roundTo(maxAbs, 1)) + ' points (limit ±' + d.band + '). The rule says do nothing this period.';
+  }
+  return d;
+}
+
+function renderCost(n, d){
+  var costPct = num(state.cost);
+  if (!isFinite(costPct) || costPct < 0) costPct = 0;
+  if (costPct > 5) costPct = 5;
+  var cost = d.turnover * 2 * costPct / 100;
+
+  set('bd-s5-cost', d.any ? usd(cost, 2) : '$0.00');
+  if (d.any) {
+    set('bd-s5-cost-sub', 'One-way turnover ' + usd(d.turnover, 0) + ' × 2 sides × ' + F2.format(costPct) + '% per side = ' + usd(cost, 2) + ' — ' + pc(cost / MODEL * 100, 2) + ' of the $100k model. Your assumption, not a broker quote.');
+  } else {
+    set('bd-s5-cost-sub', 'No sleeve is outside the band on Screen 4, so there is no rebalance and no trading cost. Pick another scenario or band to see a cost.');
+  }
+
+  var taxEl = $('bd-s5-tax');
+  if (state.account === 'protected') {
+    taxEl.innerHTML = '<b>Tax-advantaged account (IRA, 401(k) or similar).</b> Rebalancing inside the account is not a taxable event, so this trade does not trigger a capital-gains bill. Still check the plan’s trading rules and any platform fees before you trade. This is not tax advice.';
+  } else {
+    taxEl.innerHTML = '<b>Taxable brokerage account.</b> ' + (d.any ? 'Screen 4 would sell about ' + usd(d.sells, 0) + ' to re-target. ' : 'Any sell to re-target can realize a gain. ') + 'In the US, a gain on shares held one year or less is short-term (taxed at ordinary-income rates); longer-held shares are long-term (preferential rates). Two habits keep the bill down: send new contributions and dividends to underweight sleeves first, and when you must sell, pick lots with the highest cost basis. Wash-sale rules and loss harvesting are outside this page. This is not tax advice.';
+  }
+
+  var checked = document.querySelectorAll('.bd-check:checked').length;
+  set('bd-s5-checks', checked + ' of ' + CHECKBOXES + ' checked.' + (checked === CHECKBOXES ? ' All six — the checklist is complete. Still education, not a recommendation.' : ''));
+  return { cost: cost, costPct: costPct, checked: checked };
+}
+
+function renderSummary(n, ov, sz, d, co){
+  var rows = '';
+  var sumOk = n.sum > 0 && Math.abs(n.sum - 100) < 0.01;
+  rows += '<tr><th scope="row">01 · Target weights</th><td>' + (sumOk ? '5 sleeves · targets total 100%' : (n.sum > 0 ? 'Targets total ' + F1.format(roundTo(n.sum, 1)) + '% — scaled to 100%' : 'No target above 0%')) + '</td><td><span class="bd-pill ' + (sumOk ? 'bd-pill-ok' : 'bd-pill-info') + '">' + (sumOk ? 'OK' : 'Scaled') + '</span></td></tr>';
+  rows += '<tr><th scope="row">02 · Overlap &amp; concentration</th><td>' + (isFinite(ov.top10) ? 'Top 10 companies = ' + pc(ov.top10, 1) + ' of the model · largest ' + esc(ov.bigName) + ' ' + pc(ov.big, 2) : 'No ETF weight in the model') + '</td><td><span class="bd-pill bd-pill-info">Measured</span></td></tr>';
+  rows += '<tr><th scope="row">03 · Position sizing</th><td>' + (sz.valid ? (sz.over > 0 ? sz.over + ' of ' + sz.held + ' equity sleeves above the ' + usd(sz.pos, 0) + ' limit' : 'All ' + sz.held + ' equity sleeves within the ' + usd(sz.pos, 0) + ' limit') : 'Enter a valid risk % and stop-loss %') + '</td><td>' + (sz.valid ? '<span class="bd-pill ' + (sz.over > 0 ? 'bd-pill-bad' : 'bd-pill-ok') + '">' + (sz.over > 0 ? 'Flag' : 'OK') + '</span>' : '<span class="bd-pill bd-pill-info">—</span>') + '</td></tr>';
+  var bTxt = 'No sleeve outside ±' + d.band;
+  if (d.any) { var bn = []; for (var i = 0; i < d.breaches.length; i++) bn.push(d.breaches[i].k); bTxt = d.breaches.length + (d.breaches.length === 1 ? ' sleeve' : ' sleeves') + ' outside ±' + d.band + ' — ' + bn.join(', '); }
+  rows += '<tr><th scope="row">04 · Rebalance drift</th><td>' + bTxt + '</td><td><span class="bd-pill ' + (d.any ? 'bd-pill-bad' : 'bd-pill-ok') + '">' + (d.any ? 'Alert' : 'OK') + '</span></td></tr>';
+  rows += '<tr><th scope="row">05 · Trading cost</th><td>' + (d.any ? usd(co.cost, 2) + ' at ' + F2.format(co.costPct) + '% per side' : 'No trade — $0.00') + '</td><td><span class="bd-pill bd-pill-info">Estimate</span></td></tr>';
+  rows += '<tr><th scope="row">Pre-order checklist</th><td>' + co.checked + ' of ' + CHECKBOXES + ' ticked</td><td><span class="bd-pill ' + (co.checked === CHECKBOXES ? 'bd-pill-ok' : 'bd-pill-info') + '">' + (co.checked === CHECKBOXES ? 'Complete' : 'Open') + '</span></td></tr>';
+  setHTML('bd-s5-summary', rows);
+}
+
+function renderAll(){
+  var n = normW();
+  renderAlloc(n);
+  var ov = renderOverlap(n);
+  var sz = renderSizing(n);
+  var d = renderDrift(n);
+  var co = renderCost(n, d);
+  renderSummary(n, ov, sz, d, co);
+}
+
+/* ---- Wiring ---- */
+var desk = $('desk');
+if (desk) desk.classList.add('bd-js');
+
+var wInputs = document.querySelectorAll('input[data-w]');
+for (var wi = 0; wi < wInputs.length; wi++) {
+  (function(el){
+    el.addEventListener('input', function(){ state.w[el.getAttribute('data-w')] = el.value; renderAll(); });
+    el.addEventListener('change', function(){ state.w[el.getAttribute('data-w')] = el.value; renderAll(); });
+  })(wInputs[wi]);
+}
+var allocReset = $('bd-alloc-reset');
+if (allocReset) allocReset.addEventListener('click', function(){
+  for (var i = 0; i < KEYS.length; i++) { state.w[KEYS[i]] = DEF[KEYS[i]]; var el = $('bd-w-' + KEYS[i]); if (el) el.value = DEF[KEYS[i]]; }
+  renderAll();
+});
+
+var riskEl = $('bd-risk'), stopEl = $('bd-stop'), sigEl = $('bd-sigma');
+if (riskEl) riskEl.addEventListener('input', function(){ state.risk = riskEl.value; renderAll(); });
+if (stopEl) stopEl.addEventListener('input', function(){ state.stop = stopEl.value; renderAll(); });
+if (sigEl) sigEl.addEventListener('input', function(){ state.sigma = sigEl.value; renderAll(); });
+var levInputs = document.querySelectorAll('input[name="bd-lev"]');
+for (var li = 0; li < levInputs.length; li++) levInputs[li].addEventListener('change', function(){ if (this.checked) { state.lev = Number(this.value); renderAll(); } });
+var s3Reset = $('bd-s3-reset');
+if (s3Reset) s3Reset.addEventListener('click', function(){
+  state.risk = 1; state.stop = 8; state.sigma = 20; state.lev = 1;
+  if (riskEl) riskEl.value = '1'; if (stopEl) stopEl.value = '8'; if (sigEl) sigEl.value = '20';
+  for (var i = 0; i < levInputs.length; i++) levInputs[i].checked = (levInputs[i].value === '1');
+  renderAll();
+});
+
+var bandInputs = document.querySelectorAll('input[name="bd-band"]');
+for (var bi = 0; bi < bandInputs.length; bi++) bandInputs[bi].addEventListener('change', function(){ if (this.checked) { state.band = Number(this.value); renderAll(); } });
+var scenInputs = document.querySelectorAll('input[name="bd-scenario"]');
+for (var si = 0; si < scenInputs.length; si++) scenInputs[si].addEventListener('change', function(){ if (this.checked) { state.scen = Number(this.value); renderAll(); } });
+
+var costEl = $('bd-cost');
+if (costEl) costEl.addEventListener('input', function(){ state.cost = costEl.value; renderAll(); });
+var acctInputs = document.querySelectorAll('input[name="bd-account"]');
+for (var ai = 0; ai < acctInputs.length; ai++) acctInputs[ai].addEventListener('change', function(){ if (this.checked) { state.account = this.value; renderAll(); } });
+var checks = document.querySelectorAll('.bd-check');
+for (var ci = 0; ci < checks.length; ci++) checks[ci].addEventListener('change', renderAll);
+
+/* ---- Tabs ---- */
+var TAB_COUNT = 5, cur = 1;
+function show(i, doScroll){
+  cur = i;
+  for (var t = 1; t <= TAB_COUNT; t++) {
+    var tab = $('bd-tab-' + t), scr = $('bd-screen-' + t), on = (t === i);
+    if (tab) { tab.setAttribute('aria-selected', on ? 'true' : 'false'); tab.tabIndex = on ? 0 : -1; }
+    if (scr) scr.classList.toggle('is-active', on);
+  }
+  set('bd-pgstatus', 'Screen ' + i + ' of ' + TAB_COUNT);
+  var pv = $('bd-prev'), nx = $('bd-next');
+  if (pv) pv.disabled = (i === 1);
+  if (nx) nx.disabled = (i === TAB_COUNT);
+  if (doScroll && desk) desk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+for (var ti = 1; ti <= TAB_COUNT; ti++) {
+  (function(t){
+    var tab = $('bd-tab-' + t);
+    if (tab) tab.addEventListener('click', function(){ show(t, false); });
+  })(ti);
+}
+var tablist = document.querySelector('.bd-tabs');
+if (tablist) tablist.addEventListener('keydown', function(e){
+  var k = e.key, t = cur;
+  if (k === 'ArrowRight') t = cur % TAB_COUNT + 1;
+  else if (k === 'ArrowLeft') t = (cur + TAB_COUNT - 2) % TAB_COUNT + 1;
+  else if (k === 'Home') t = 1;
+  else if (k === 'End') t = TAB_COUNT;
+  else return;
+  e.preventDefault();
+  show(t, false);
+  var tb = $('bd-tab-' + t); if (tb) tb.focus();
+});
+var prevBtn = $('bd-prev'), nextBtn = $('bd-next');
+if (prevBtn) prevBtn.addEventListener('click', function(){ if (cur > 1) show(cur - 1, true); });
+if (nextBtn) nextBtn.addEventListener('click', function(){ if (cur < TAB_COUNT) show(cur + 1, true); });
+
+show(1, false);
+renderAll();
+})();
+</script>
+</body></html>
