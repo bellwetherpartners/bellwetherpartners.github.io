@@ -30,3 +30,13 @@ article em:first-of-type{color:var(--mute)}.crumb{font-size:13px;color:var(--mut
 .calc label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}.calc input,.calc select{width:100%;padding:11px;border:1px solid var(--line);font-size:17px;background:#fff}
 .calc .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
 .out div{background:var(--navy);color:var(--ivory);padding:16px}.out b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;color:var(--gold)}
+
+/* Recommended research tools — compact paid-link pairing (disclosure adjacent) */
+.aff-pair{margin:28px 0 0;padding:16px 18px 15px;background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold)}
+.aff-pair-disc{font-size:12.5px!important;line-height:1.55;color:var(--mute);margin:0 0 12px;max-width:74ch}
+.aff-pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.aff-pair-grid a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:var(--ivory);border:1px solid var(--line);text-decoration:none;color:var(--navy);font-size:15px;line-height:1.35;font-weight:600}
+.aff-pair-grid a:hover{border-color:var(--gold)}
+.aff-pair-grid a b{display:block;font-weight:600}
+.aff-pair-grid a small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
+.aff-pair-grid a .aff-go{color:var(--gold);font-weight:700;font-size:13px;white-space:nowrap}
