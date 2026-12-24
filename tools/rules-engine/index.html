@@ -69,7 +69,7 @@
 <form class="calc" id="r" autocomplete="off"><fieldset><legend>Holdings</legend><div id="r-rows"></div><button type="button" class="add" id="r-add">Add a holding</button></fieldset>
 <label for="r-band">Your band (percentage points either side of target)</label><input id="r-band" type="number" inputmode="decimal" min="0" step="any" value="5"></form>
 <p class="err" id="r-err" role="alert"></p>
-<div id="r-res" aria-live="polite"><p class="say" id="r-say"></p><div class="scroll" id="r-table"></div></div>
+<div id="r-res" aria-live="polite"><p class="say" id="r-say"></p><div class="scroll" id="r-table"></div><p>Want this check before every order, with your own limits saved? <a href="https://bellwetherpartners.github.io/see-inside/bellwether-desk/">See inside Bellwether Desk ($29)</a></p></div>
 <details class="how"><summary>Formula, limits and sources</summary>
 <p>Drift = current weight − target weight, in percentage points. If any holding has drifted by the full band or more, amount to target = target weight × total − current value for every holding. Taxes and trading costs are not included.</p>
 <p>Source: <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing">Investor.gov (SEC), Rebalancing</a>. Compare methods in <a href="https://bellwetherpartners.github.io/guides/portfolio-rebalancing-calendar-vs-threshold/">calendar vs threshold rebalancing</a>.</p></details>
