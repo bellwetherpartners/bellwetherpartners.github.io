@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bellwetherpartners.github.io/tools/rules-engine/rules-engine.schema.json",
+  "title": "Bellwether Rules Engine v1.0",
+  "description": "Deterministic, browser-runnable rules engine for fee_drag, rebalance_check and wash_sale_window. Pure functions: no network calls, no storage, no market data. Money rounds half away from zero to 2 decimals only at the end.",
+  "x-rules-version": "1.0",
+  "x-as-of": "2026-12-24",
+  "x-notice": "Education only. Not investment or tax advice.",
+  "x-disclaimer": "Education only. Not investment or tax advice. Wash sale results depend on facts this tool cannot see. Check with a tax professional.",
+  "x-funnel": {
+    "button": "Get the Desk · $29",
+    "links": {
+      "fee_drag": "https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=agent&utm_medium=rules_engine&utm_campaign=fee_drag",
+      "rebalance_check": "https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=agent&utm_medium=rules_engine&utm_campaign=rebalance_check",
+      "wash_sale_window": "https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=agent&utm_medium=rules_engine&utm_campaign=wash_sale_window"
+    }
+  },
+  "$defs": {
+    "fee_drag": {
+      "title": "fee_drag input",
+      "description": "without_fee = P(1+r)^n; with_fee = P(1+r-f)^n; gap = without_fee - with_fee. Subtract first, round last. Base case: principal 100000, years 30, gross_return 0.07, annual_fee 0.01 -> without_fee 761225.50, with_fee 574349.12, gap 186876.39, whole-dollar display 186876, 24.55% of the no-fee total. If the fee is charged on the balance instead ((1+r)*(1-f)), the base-case gap is 198146.71.",
+      "type": "object",
+      "required": ["principal", "years", "gross_return", "annual_fee"],
+      "additionalProperties": false,
+      "properties": {
+        "principal": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Starting principal, greater than 0."
+        },
+        "years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Whole number of years, 1 to 100."
+        },
+        "gross_return": {
+          "type": "number",
+          "exclusiveMinimum": -1,
+          "maximum": 1,
+          "description": "Gross annual return as a decimal, above -1 and up to 1."
+        },
+        "annual_fee": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Annual fee as a decimal, from 0 to below 1 + gross_return. Modeled as points subtracted from the annual return."
+        }
+      }
+    },
+    "rebalance_check": {
+      "title": "rebalance_check input",
+      "description": "drift_points = (value / total - target) x 100; band_breached = any |drift_points| >= band_points; amount_to_target = target x total - value if breached, else 0. Amounts net to zero before rounding. Output is always labelled 'amount to target', never 'buy' or 'sell'. Every holding needs a target (runtime error targets.<asset> / missing_target); targets must sum to 1 (runtime error targets / must_sum_to_1). Base case: stocks 72, bonds 40, targets 60/40, band 5 -> stocks 64.29%, drift 4.29, no breach; band 4 -> breach, stocks -4.80, bonds +4.80.",
+      "type": "object",
+      "required": ["holdings", "targets", "band_points"],
+      "additionalProperties": false,
+      "properties": {
+        "holdings": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": "Map of asset name to current value, greater than or equal to 0."
+        },
+        "targets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "description": "Map of asset name to target weight as a decimal from 0 to 1. Values must sum to 1 at runtime. A holding with no target returns error targets.<asset>, code missing_target."
+        },
+        "band_points": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 100,
+          "description": "Rebalance band in percentage points, greater than 0 and less than 100."
+        }
+      }
+    },
+    "wash_sale_window": {
+      "title": "wash_sale_window input",
+      "description": "window = sale_date - 30 days to sale_date + 30 days, both ends included (61 days). Match replacement_buys in the window earliest first until shares_sold is used up. disallowed_loss = matched shares x loss_per_share; allowed_loss = total loss - disallowed_loss. Taxable: new basis per matched share = purchase price + loss_per_share. IRA: basis is not increased and the amount is reported separately. Spouse: loss disallowed; basis returned as 'not determined'. same_security missing -> status 'not_determined' with window dates only and no dollar figure. Leave out the original purchase of the shares that were sold. Same-day replacement purchases with different account types return error same_day_order_ambiguous. Not covered in v1: several loss sales, options, short sales, dividends reinvested without being listed as purchases, state tax.",
+      "type": "object",
+      "required": ["sale_date", "shares_sold", "loss_per_share"],
+      "additionalProperties": false,
+      "properties": {
+        "sale_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Sale date in YYYY-MM-DD format."
+        },
+        "shares_sold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Shares sold at a loss, greater than 0."
+        },
+        "loss_per_share": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Loss per share in dollars, greater than 0."
+        },
+        "same_security": {
+          "type": "boolean",
+          "description": "Stated by the caller: true if the replacement purchases are the same security. The tool never judges whether securities are substantially identical. If missing, status is 'not_determined' and no dollar figure is returned."
+        },
+        "replacement_buys": {
+          "type": "array",
+          "description": "Replacement purchases. Leave out the original purchase of the shares that were sold.",
+          "items": {
+            "type": "object",
+            "required": ["date", "shares", "price", "account"],
+            "additionalProperties": false,
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "Purchase date in YYYY-MM-DD format."
+              },
+              "shares": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "price": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Purchase price per share in dollars."
+              },
+              "account": {
+                "enum": ["taxable", "ira", "spouse"],
+                "description": "Account that made the replacement purchase: taxable, ira or spouse."
+              }
+            }
+          }
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "required": ["title", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "fee_drag_result": {
+      "type": "object",
+      "required": ["principal", "years", "gross_return", "annual_fee", "without_fee", "with_fee", "gap", "gap_display", "gap_pct_of_without_fee"],
+      "properties": {
+        "principal": { "type": "number" },
+        "years": { "type": "integer" },
+        "gross_return": { "type": "number" },
+        "annual_fee": { "type": "number" },
+        "without_fee": { "type": "number" },
+        "with_fee": { "type": "number" },
+        "gap": { "type": "number" },
+        "gap_display": { "type": "integer", "description": "Whole-dollar display of the unrounded gap." },
+        "gap_pct_of_without_fee": { "type": "number", "description": "Gap as a percentage of the no-fee total, rounded to 2 decimals." }
+      }
+    },
+    "rebalance_allocation": {
+      "type": "object",
+      "required": ["asset", "value", "actual_pct", "target_pct", "target_weight", "drift_points", "band_breached", "amount_to_target"],
+      "properties": {
+        "asset": { "type": "string" },
+        "value": { "type": "number" },
+        "actual_pct": { "type": "number" },
+        "target_pct": { "type": "number" },
+        "target_weight": { "type": "number" },
+        "drift_points": { "type": "number" },
+        "band_breached": { "type": "boolean" },
+        "amount_to_target": { "type": "number", "description": "Gap to target: target x total - value if any band is breached, else 0." }
+      }
+    },
+    "rebalance_check_result": {
+      "type": "object",
+      "required": ["total", "band_points", "band_breached", "output_label", "allocations"],
+      "properties": {
+        "total": { "type": "number" },
+        "band_points": { "type": "number" },
+        "band_breached": { "type": "boolean" },
+        "output_label": { "const": "amount to target" },
+        "allocations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rebalance_allocation" }
+        }
+      }
+    },
+    "wash_sale_match": {
+      "type": "object",
+      "required": ["date", "account", "shares_available", "shares_matched", "purchase_price", "loss_disallowed", "basis_per_share", "basis_treatment"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "account": { "enum": ["taxable", "ira", "spouse"] },
+        "shares_available": { "type": "number" },
+        "shares_matched": { "type": "number" },
+        "purchase_price": { "type": "number" },
+        "loss_disallowed": { "type": "number" },
+        "basis_per_share": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "null" },
+            { "const": "not determined" }
+          ],
+          "description": "Taxable: purchase price + loss_per_share. IRA: null (not increased). Spouse: 'not determined'."
+        },
+        "basis_treatment": {
+          "enum": ["added to basis", "not increased (IRA)", "not determined (spouse)"]
+        }
+      }
+    },
+    "wash_sale_window_result": {
+      "type": "object",
+      "required": ["status", "sale_date", "window_start", "window_end", "window_days"],
+      "properties": {
+        "status": { "enum": ["wash_sale", "no_wash_sale", "not_determined"] },
+        "sale_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "window_start": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "window_end": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "window_days": { "const": 61 },
+        "reason": { "type": "string" },
+        "shares_sold": { "type": "number" },
+        "shares_matched": { "type": "number" },
+        "shares_unmatched": { "type": "number" },
+        "loss_per_share": { "type": "number" },
+        "total_loss": { "type": "number" },
+        "disallowed_loss": { "type": "number" },
+        "allowed_loss": { "type": "number" },
+        "shares_matched_taxable": { "type": "number" },
+        "shares_matched_ira": { "type": "number" },
+        "shares_matched_spouse": { "type": "number" },
+        "taxable_basis_increase": { "type": "number" },
+        "ira_disallowed_loss": { "type": "number" },
+        "ira_basis_increase": { "const": 0 },
+        "spouse_disallowed_loss": { "type": "number" },
+        "matches": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/wash_sale_match" }
+        }
+      }
+    },
+    "response": {
+      "title": "Shared response envelope",
+      "type": "object",
+      "required": ["tool", "rules_version", "result", "formula", "assumptions", "citations", "as_of", "notice"],
+      "properties": {
+        "tool": { "enum": ["fee_drag", "rebalance_check", "wash_sale_window"] },
+        "rules_version": { "const": "1.0" },
+        "result": { "type": "object" },
+        "formula": { "type": "string" },
+        "assumptions": { "type": "array", "items": { "type": "string" } },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } },
+        "as_of": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notice": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "fee_drag_response": {
+      "allOf": [
+        { "$ref": "#/$defs/response" },
+        {
+          "properties": {
+            "tool": { "const": "fee_drag" },
+            "result": { "$ref": "#/$defs/fee_drag_result" }
+          }
+        }
+      ]
+    },
+    "rebalance_check_response": {
+      "allOf": [
+        { "$ref": "#/$defs/response" },
+        {
+          "properties": {
+            "tool": { "const": "rebalance_check" },
+            "result": { "$ref": "#/$defs/rebalance_check_result" }
+          }
+        }
+      ]
+    },
+    "wash_sale_window_response": {
+      "allOf": [
+        { "$ref": "#/$defs/response" },
+        {
+          "properties": {
+            "tool": { "const": "wash_sale_window" },
+            "result": { "$ref": "#/$defs/wash_sale_window_result" }
+          }
+        }
+      ]
+    },
+    "error": {
+      "title": "Error payload",
+      "type": "object",
+      "required": ["field", "code"],
+      "properties": {
+        "field": { "type": "string" },
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "error_response": {
+      "type": "object",
+      "required": ["tool", "rules_version", "as_of", "error"],
+      "properties": {
+        "tool": { "enum": ["fee_drag", "rebalance_check", "wash_sale_window"] },
+        "rules_version": { "const": "1.0" },
+        "as_of": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "error": { "$ref": "#/$defs/error" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/fee_drag_response" },
+    { "$ref": "#/$defs/rebalance_check_response" },
+    { "$ref": "#/$defs/wash_sale_window_response" },
+    { "$ref": "#/$defs/error_response" }
+  ]
+}
