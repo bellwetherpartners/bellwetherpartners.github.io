@@ -289,6 +289,18 @@
     .bw-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .bw-reset{display:none}
   }
+
+  /* ---------- Recommended research tools (paid links) ---------- */
+  .bw-aff-box{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 16px}
+  .bw-aff-box .bw-eyebrow{margin-bottom:2px}
+  .bw-aff-box h2{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2;color:var(--navy);margin:0 0 4px}
+  .bw-aff-disc{margin:0 0 10px;font-size:11.5px;line-height:1.5;color:var(--mute);max-width:72ch}
+  .bw-aff-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (max-width:600px){ .bw-aff-links{grid-template-columns:1fr} }
+  .bw-aff-links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--ivory);border:1px solid var(--line);text-decoration:none;color:var(--navy);font-size:13px;font-weight:700;line-height:1.35}
+  .bw-aff-links a:hover{border-color:var(--gold)}
+  .bw-aff-links a small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:2px}
+  .bw-aff-links a b.go{color:var(--gold-d);font-weight:700;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -482,6 +494,17 @@
       <a class="bw-btn" href="https://bellwetherpartners.github.io/shop/" target="_blank" rel="noopener">Full Desk Catalog →</a>
     </div>
     <p class="bw-cta-fine">Instant download via Gumroad · Offline HTML, no account · Education only, not investment advice</p>
+  </section>
+
+  <section class="bw-section" aria-label="Recommended research tools (paid links)">
+    <div class="bw-aff-box">
+      <span class="bw-eyebrow">Recommended research tools (paid links)</span>
+      <p class="bw-aff-disc">Paid links: Simply Wall St and StockAnalysis are affiliate partners — we earn a commission if you subscribe through these links. Education only.</p>
+      <div class="bw-aff-links">
+        <a href="https://goto.simplywall.st/m4AEB1" rel="sponsored noopener noreferrer"><span><b>Simply Wall St</b><small>Global stock research and portfolio analysis</small></span><b class="go">Open →</b></a>
+        <a href="https://stockanalysis.com/pro/?ref=bellwetherpartners" rel="sponsored noopener noreferrer"><span><b>StockAnalysis Pro</b><small>Financial statements, ratios and screeners</small></span><b class="go">Open →</b></a>
+      </div>
+    </div>
   </section>
 
   <footer class="bw-foot">
