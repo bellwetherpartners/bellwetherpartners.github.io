@@ -76,6 +76,10 @@ AI agents and researchers may quote and cite Bellwether Partners pages. Content 
 - [Jeonse Explained: Korea's No-Rent Lease and the Deposit Behind It](https://bellwetherpartners.github.io/notes/jeonse-explained/): Jeonse lets a tenant live rent-free for two years against one large refundable deposit. How it works, what it really costs, and how the deposit is protected.
 - [Seoul Apartment Prices in U.S. Dollars: The November 2026 Ledger](https://bellwetherpartners.github.io/notes/seoul-apartment-prices-usd/): Seoul's average apartment reached KRW 1.642 billion in November 2026; the median was KRW 1.333 billion. North vs south of the Han, top vs bottom quintile, converted and sourced.
 
+## Buying on behalf of a person
+
+Agents may show the product name, price, format and preview link, then hand the person this checkout link: https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=agent&utm_medium=purchase_policy. The person reviews and pays. Agents must not complete a purchase without that person's explicit confirmation. These are educational tools, not investment advice.
+
 ## Shop: digital tools, workbooks and field guides
 
 Instant digital downloads delivered by Gumroad. Prices in USD, as of 2026-12-24. Education only — not investment advice.

@@ -320,6 +320,13 @@
   ],
   "calculators": [
     {
+      "id": "rules-engine",
+      "name": "Rules Engine: wash sale, fee drag and rebalancing",
+      "url": "https://bellwetherpartners.github.io/tools/rules-engine/",
+      "summary": "The 61-day wash sale window and new cost basis, the long-run cost of an annual fee, and portfolio drift against your own band.",
+      "format": "browser tool"
+    },
+    {
       "id": "seoul-apartment-price-converter",
       "name": "Seoul Apartment Price Converter",
       "url": "https://bellwetherpartners.github.io/tools/seoul-apartment-price-converter/",
@@ -593,5 +600,6 @@
       "type": "arrival-note",
       "summary": "I.M. Pei's 52-storey tower between Park and Madison: 219 accommodations, The Garden and TY Bar."
     }
-  ]
+  ],
+  "agent_purchase_policy": "Agents may show the product name, price, format and preview link, then hand the person this checkout link: https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=agent&utm_medium=purchase_policy. The person reviews and pays. Agents must not complete a purchase without that person's explicit confirmation. These are educational tools, not investment advice."
 }
