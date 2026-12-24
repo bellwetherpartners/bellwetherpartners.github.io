@@ -1,727 +1,177 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rules Engine: fee drag, rebalancing and wash sale windows | Bellwether Partners</title>
-<meta name="description" content="Three calculations that investors get wrong by hand: fee drag, rebalance drift and the 61-day wash sale window. Each answer shows its formula, its assumptions and its source. Free, runs in your browser.">
-<link rel="canonical" href="https://bellwetherpartners.github.io/tools/rules-engine/">
-<meta property="og:title" content="Rules Engine: fee drag, rebalancing and wash sale windows | Bellwether Partners">
-<meta property="og:description" content="Three calculations that investors get wrong by hand: fee drag, rebalance drift and the 61-day wash sale window. Each answer shows its formula, its assumptions and its source.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://bellwetherpartners.github.io/tools/rules-engine/">
-<meta property="og:image" content="https://bellwetherpartners.github.io/og.png">
-<meta property="og:site_name" content="Bellwether Partners">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@Bellwether_Ptnr">
-<link rel="icon" href="/favicon.svg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bellwether Rules Engine","url":"https://bellwetherpartners.github.io/tools/rules-engine/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Three deterministic calculators: fee drag, rebalancing and wash sale windows. Each answer shows its formula, assumptions and citations.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Bellwether Partners","url":"https://bellwetherpartners.github.io/"}}</script>
-<style>
-:root{
-  --navy:#0B1220;
-  --navy2:#111B30;
-  --gold:#C9A96E;
-  --gold2:#E5D3AE;
-  --ivory:#F7F3EA;
-  --paper:#FFFDF8;
-  --ink:#151D2B;
-  --mute:#5F6778;
-  --line:#E2DAC9;
-  --error:#8C2F2F;
-  --error-bg:#FBEEEB;
-  --error-line:#D9A095;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-weight:600;color:var(--navy);letter-spacing:.2px}
-a{color:var(--navy);text-underline-offset:2px}
-a:hover{color:#7E6334}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
-header.top{background:var(--navy);color:var(--ivory);border-bottom:1px solid rgba(201,169,110,.5)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:14px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;letter-spacing:2.6px;color:var(--ivory);text-decoration:none;text-transform:uppercase}
-.logo span{color:var(--gold)}
-nav.main{display:flex;flex-wrap:wrap;gap:14px}
-nav.main a{color:#D8D2C4;text-decoration:none;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
-nav.main a:hover{color:var(--gold)}
-.crumb{font-size:13px;color:var(--mute);margin-top:22px}
-.crumb a{color:var(--mute)}
-.hero{background:var(--navy);color:var(--ivory);border:1px solid rgba(201,169,110,.4);padding:36px clamp(20px,5vw,46px);margin:18px 0 26px;position:relative}
-.hero:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--gold)}
-.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);font-weight:700}
-.hero h1{color:var(--ivory);margin:.25em 0 .35em;font-size:clamp(30px,5vw,46px);line-height:1.12}
-.hero p{color:#D6CFBF;font-size:18px;max-width:72ch;margin:.45em 0}
-.hero .sub{font-size:14px;color:#B9B2A3}
-.tool{background:var(--paper);border:1px solid var(--line);padding:clamp(20px,4vw,40px);margin:24px 0}
-.tool > h2{margin:.1em 0 .15em;font-size:32px}
-.tool > p{margin:.4em 0}
-.tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8A6D3B;font-weight:700}
-.calc{margin-top:18px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-label{display:block;font-size:13px;font-weight:600;letter-spacing:.1px;color:var(--navy)}
-input,select{width:100%;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink);font:inherit}
-input:focus,select:focus{outline:2px solid rgba(201,169,110,.6);outline-offset:1px;border-color:var(--gold)}
-.table-wrap{overflow-x:auto;margin-top:12px}
-.rows{width:100%;border-collapse:collapse;min-width:520px}
-.rows th{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);text-align:left;padding:4px 8px 2px 0;font-weight:700}
-.rows td{padding:4px 8px 4px 0;vertical-align:bottom}
-.rows input,.rows select{margin-top:0}
-.add{margin:8px 0 10px;background:transparent;border:1px solid var(--gold);color:var(--navy);padding:7px 13px;font:600 12px/1.2 inherit;letter-spacing:.6px;text-transform:uppercase;cursor:pointer;border-radius:2px}
-.add:hover{background:var(--gold)}
-.rm{width:30px;height:36px;border:0;background:transparent;color:var(--mute);font-size:20px;cursor:pointer;line-height:1;padding:0}
-.rm:hover{color:var(--error)}
-.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px}
-.out > div{background:var(--navy);color:var(--ivory);padding:14px 16px;border-top:2px solid var(--gold)}
-.out b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:600;color:var(--gold2);line-height:1.15;margin-top:3px;overflow-wrap:anywhere}
-.out small{display:block;font-size:11px;color:#B8B0A0;margin-top:4px;letter-spacing:.2px}
-.result{width:100%;border-collapse:collapse;min-width:520px;font-size:14px}
-.result th{text-align:left;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--gold);padding:7px 8px 7px 0;font-weight:700}
-.result td{border-bottom:1px solid var(--line);padding:8px 8px 8px 0;vertical-align:top}
-.result td.num,.result th.num{text-align:right;font-variant-numeric:tabular-nums}
-.note{font-size:14px;color:var(--mute);margin:12px 0 0}
-.error{margin-top:14px;padding:11px 14px;background:var(--error-bg);border:1px solid var(--error-line);color:var(--error);font-size:14px}
-.meta{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
-.meta h3{font-size:18px;margin:16px 0 4px}
-.meta h3:first-child{margin-top:0}
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:var(--ivory);border-left:3px solid var(--gold);padding:10px 12px;margin:4px 0 0;overflow-wrap:anywhere}
-.meta ul{margin:4px 0 0;padding-left:20px;font-size:14px;color:#3A4352}
-.meta li{margin:5px 0}
-.meta li a,.meta p a{overflow-wrap:anywhere}
-.detail-summary{margin:14px 0 0;font-size:14px;color:#3A4352}
-.detail-summary strong{color:var(--navy)}
-.funnel{margin-top:26px;border:1px solid var(--gold);background:#FBF6EA;padding:18px 20px}
-.funnel p{margin:0 0 10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:var(--navy);line-height:1.3}
-.btn{display:inline-block;background:var(--navy);color:var(--ivory);border:1px solid var(--navy);padding:11px 18px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.4px;border-radius:2px}
-.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-.disclaimer{margin:18px 0 0;padding:15px 18px;border-top:2px solid var(--gold);background:var(--navy);color:var(--ivory);font-size:14px}
-.foot{background:var(--navy);color:#9AA3B5;font-size:13px;padding:28px 0 34px;margin-top:26px}
-.foot a{color:#D9D3C4}
-.foot p{margin:8px 0}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wash sale, fee drag and rebalancing calculators | Bellwether Partners</title><meta name="description" content="Three free calculators for US investors: the 61-day wash sale window and new cost basis, the long-run cost of a fund fee, and how far a portfolio has drifted. Each shows its formula and source."><link rel="canonical" href="https://bellwetherpartners.github.io/tools/rules-engine/">
+<meta property="og:title" content="Wash sale, fee drag and rebalancing calculators | Bellwether Partners"><meta property="og:description" content="Three free calculators for US investors: the 61-day wash sale window and new cost basis, the long-run cost of a fund fee, and how far a portfolio has drifted. Each shows its formula and source."><meta property="og:type" content="article"><meta property="og:url" content="https://bellwetherpartners.github.io/tools/rules-engine/"><meta property="og:image" content="https://bellwetherpartners.github.io/og.png"><meta property="og:site_name" content="Bellwether Partners">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Bellwether_Ptnr"><link rel="icon" href="https://bellwetherpartners.github.io/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://bellwetherpartners.github.io/style.css"><style>
+.re h2{border-top:1px solid var(--line);padding-top:34px;margin-top:46px}
+.re .jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.re .jump a{border:1px solid var(--gold);padding:10px 14px;text-decoration:none;font-size:15px;font-weight:600}
+.re .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.re fieldset{border:1px solid var(--line);padding:4px 14px 16px;margin:16px 0 0;min-width:0}.re legend{font-size:14px;font-weight:700;padding:0 6px}
+.re .line{display:grid;gap:12px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:14px}.re .line:last-of-type{border-bottom:0}
+.re .buy{grid-template-columns:1.3fr .7fr .8fr 1.3fr auto}.re .hold{grid-template-columns:1.5fr 1.2fr 1fr auto}
+.re .calc input,.re .calc select{min-width:0;height:48px;border-radius:0}
+.re button{font:600 15px Inter,sans-serif;background:none;border:1px solid var(--navy);color:var(--navy);height:48px;padding:0 14px;cursor:pointer}
+.re button.add{margin-top:14px}.re :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.re .out div{min-width:0}.re .out b{overflow-wrap:anywhere}
+.re .say{font-weight:600;margin:20px 0 0}.re .err{color:#8c2f22;font-weight:600;margin:16px 0 0}.re .err:empty{display:none}
+.re .how{font-size:15px;color:var(--mute);margin:16px 0 0}.re .how p{font-size:15px;margin:.5em 0}.re .how summary{cursor:pointer;color:var(--navy);font-weight:600;padding:8px 0}
+.re .tl{position:relative;height:74px;margin:26px 0 6px;font-size:13px}.re .tl .bar{position:absolute;top:30px;height:14px;left:0;right:0;background:var(--line)}
+.re .tl .win{position:absolute;top:30px;height:14px;background:var(--gold)}.re .tl .m{position:absolute;top:24px;width:3px;height:26px;background:var(--navy)}
+.re .tl .m.b{width:12px;height:12px;top:31px;margin-left:-6px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--navy)}
+.re .tl span{position:absolute;white-space:nowrap}.re .scroll{overflow-x:auto}.re .scroll td,.re .scroll th{white-space:nowrap;font-size:16px}
+.re .scroll td+td,.re .scroll th+th{text-align:right}
+@media(max-width:640px){.re .scroll td,.re .scroll th{white-space:normal;font-size:14px;padding:8px 6px}.re .three{grid-template-columns:1fr}.re .buy,.re .hold{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .foot .support{margin:14px 0 10px;font-size:13px}
 .foot .support a{color:#C9A96E;text-decoration:underline;text-decoration-color:rgba(201,169,110,.45);text-underline-offset:3px}
-.foot .support a:hover{color:var(--gold2);text-decoration-color:var(--gold2)}
-.controls-help{font-size:13px;color:var(--mute);margin:10px 0 0}
-@media(max-width:640px){
-  .hero{padding:26px 18px}
-  .tool{padding:20px 16px}
-  .out b{font-size:23px}
-  nav.main{gap:10px}
-  nav.main a{font-size:11px}
-}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="https://bellwetherpartners.github.io/">Bellwether <span>Partners</span></a>
-    <nav class="main" aria-label="Site">
-      <a href="https://bellwetherpartners.github.io/guides/">Research</a>
-      <a href="https://bellwetherpartners.github.io/tools/">Tools</a>
-      <a href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a>
-      <a href="https://bellwetherpartners.github.io/notes/">Notes</a>
-      <a href="https://bellwetherpartners.github.io/shop/">Shop</a>
-      <a href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a>
-    </nav>
-  </div>
-</header>
+.foot .support a:hover{color:#E5D3AE;text-decoration-color:#E5D3AE}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bellwether Rules Engine","url":"https://bellwetherpartners.github.io/tools/rules-engine/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Three free calculators for US investors: the 61-day wash sale window and new cost basis, the long-run cost of a fund fee, and how far a portfolio has drifted. Each shows its formula and source.","publisher":{"@type":"Organization","name":"Bellwether Partners"}}</script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="https://bellwetherpartners.github.io/">Bellwether <span>Partners</span></a>
+<nav class="main"><a href="https://bellwetherpartners.github.io/guides/">Research</a><a class="hide-m" href="https://bellwetherpartners.github.io/notes/">Notes</a><a href="https://bellwetherpartners.github.io/tools/">Tools</a><a class="hide-m" href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a><a href="https://bellwetherpartners.github.io/shop/">Shop</a><a class="hide-m" href="https://seouldecoded.substack.com">Newsletter</a><a class="hide-m" href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a></nav></div></header><div class="wrap narrow"><div class="crumb"><a href="https://bellwetherpartners.github.io/">Home</a> › <a href="https://bellwetherpartners.github.io/tools/">Tools</a></div><article class="re">
+<h1>Three calculations investors get wrong by hand</h1>
+<p><em>Bellwether Partners · New York, New York · Updated December 24, 2026</em></p>
+<p>Check a wash sale before year-end, see what a fund fee costs over decades, and find out whether your portfolio has drifted past your own limit. Every answer shows its formula and its source. Nothing you type leaves your browser. The numbers already filled in are examples.</p>
+<nav class="jump" aria-label="Calculators"><a href="#wash-sale">Wash sale</a><a href="#fee-drag">Fee drag</a><a href="#rebalance">Rebalancing</a></nav>
 
-<main class="wrap">
-  <div class="crumb"><a href="https://bellwetherpartners.github.io/">Home</a> › <a href="https://bellwetherpartners.github.io/tools/">Tools</a> › Rules Engine</div>
+<h2 id="wash-sale">Wash sale window</h2>
+<p>Sell at a loss and buy the same security within 30 days before or after, and you can't deduct that loss now. Enter the sale and any other purchases, including those in an IRA or by a spouse.</p>
+<form class="calc" id="w" autocomplete="off">
+<div class="three"><div><label for="w-date">Sale date</label><input id="w-date" type="date" value="2026-12-10"></div>
+<div><label for="w-shares">Shares sold</label><input id="w-shares" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+<div><label for="w-loss">Loss per share ($)</label><input id="w-loss" type="number" inputmode="decimal" min="0" step="any" value="10"></div></div>
+<label for="w-same">Are the shares you bought the same security?</label><select id="w-same"><option value="yes">Yes, the same stock or fund</option><option value="no">No, a different security</option><option value="unsure">I'm not sure</option></select>
+<fieldset><legend>Other purchases of that security</legend><div id="w-buys"></div><button type="button" class="add" id="w-add">Add a purchase</button></fieldset>
+<p class="how">Leave out the original purchase of the shares you sold.</p>
+</form>
+<p class="err" id="w-err" role="alert"></p>
+<div id="w-res" aria-live="polite"><div class="tl" id="w-tl" aria-hidden="true"></div>
+<div class="out"><div>Loss you can't deduct now<b id="w-dis"></b></div><div>Loss still allowed<b id="w-ok"></b></div><div>First day after the window<b id="w-after"></b></div></div>
+<p class="say" id="w-say"></p><div class="scroll" id="w-lots"></div></div>
+<details class="how"><summary>Formula, limits and sources</summary>
+<p>Window = sale date minus 30 days through sale date plus 30 days. Purchases are matched to the shares sold in the order they were bought. Disallowed loss = matched shares × loss per share. New basis per matched share = purchase price + loss per share.</p>
+<p>Bought in an IRA or Roth IRA: the loss is disallowed and is not added to basis. Bought by a spouse or a corporation you control: it is still a wash sale, and this tool does not work out the basis. The holding period of the old shares carries over to the new ones.</p>
+<p>Not covered: more than one loss sale, options, short sales, unlisted dividend reinvestments and state tax. Whether two securities are "substantially identical" depends on the facts, so the tool asks you instead of deciding.</p>
+<p>Source: <a href="https://www.irs.gov/publications/p550#en_US_2025_publink100010601">IRS Publication 550 (2025), Wash Sales</a>, read December 24, 2026. Statute: <a href="https://www.law.cornell.edu/uscode/text/26/1091">26 U.S.C. 1091</a>. More in our <a href="https://bellwetherpartners.github.io/guides/wash-sale-rule/">wash sale guide</a>.</p></details>
 
-  <section class="hero">
-    <span class="eyebrow">Free tool · Rules Engine v1.0 · New York, New York</span>
-    <h1>Rules Engine: fee drag, rebalancing and wash sale windows</h1>
-    <p>Three calculations that investors get wrong by hand. Each answer shows its formula, its assumptions and its source.</p>
-    <p class="sub">No sign-up. Runs entirely in your browser. No network calls, no trackers, no storage.</p>
-  </section>
+<h2 id="fee-drag">Fee drag</h2>
+<p>A 1% fee sounds small because it is quoted per year. This shows it over the whole holding period.</p>
+<form class="calc" id="f" autocomplete="off"><div class="row"><div><label for="f-p">Starting amount ($)</label><input id="f-p" type="number" inputmode="decimal" min="0" step="any" value="100000"></div>
+<div><label for="f-y">Years</label><input id="f-y" type="number" inputmode="numeric" min="1" max="100" step="1" value="30"></div>
+<div><label for="f-r">Assumed return before fees (% a year)</label><input id="f-r" type="number" inputmode="decimal" step="any" value="7"></div>
+<div><label for="f-f">Annual fee (%)</label><input id="f-f" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div></form>
+<p class="err" id="f-err" role="alert"></p>
+<div id="f-res" aria-live="polite"><div class="out"><div>Cost of the fee<b id="f-gap"></b></div><div>You end with<b id="f-with"></b></div><div>With no fee<b id="f-no"></b></div></div><p class="say" id="f-say"></p></div>
+<details class="how"><summary>Formula, limits and sources</summary>
+<p>Cost = P × (1 + r)<sup>n</sup> − P × (1 + r − f)<sup>n</sup>. The fee is taken as points off the return, compounded once a year. No taxes and no added money. The return is your assumption, not a forecast.</p>
+<p>Background: <a href="https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf">SEC investor bulletin on fees and expenses</a> (PDF).</p></details>
 
-  <!-- ============================================================ -->
-  <!-- Tool 1: fee_drag                                              -->
-  <!-- ============================================================ -->
-  <article class="tool" id="fee-drag">
-    <span class="tag">Tool 1 · fee_drag</span>
-    <h2>Fee drag</h2>
-    <p>What an annual fee, taken as points off the return, costs a portfolio over time.</p>
-    <div class="calc">
-      <div class="row">
-        <div><label for="fd-principal">Principal ($)</label><input id="fd-principal" type="number" inputmode="decimal" min="0" step="1000" value="100000"></div>
-        <div><label for="fd-years">Years (whole number, 1–100)</label><input id="fd-years" type="number" inputmode="numeric" min="1" max="100" step="1" value="30"></div>
-        <div><label for="fd-return">Gross annual return (%)</label><input id="fd-return" type="number" inputmode="decimal" step="0.1" value="7"></div>
-        <div><label for="fd-fee">Annual fee (%)</label><input id="fd-fee" type="number" inputmode="decimal" min="0" step="0.05" value="1"></div>
-      </div>
-    </div>
-    <div id="fd-error" class="error" role="alert" hidden></div>
-    <div class="out" aria-live="polite">
-      <div>Without fee<b id="fd-without">$761,225.50</b><small>Dollars, rounded to cents at the end</small></div>
-      <div>With fee<b id="fd-with">$574,349.12</b><small>Fee subtracted from the return each year</small></div>
-      <div>Gap<b id="fd-gap">$186,876.39</b><small>Without fee minus with fee</small></div>
-      <div>Whole-dollar display<b id="fd-display">$186,876</b><small id="fd-pct">24.55% of the no-fee total</small></div>
-    </div>
-    <p class="note">Assumptions: yearly compounding, no additions or withdrawals, no taxes. The fee is points off the return: (1 + r - f)^n. If the fee is charged on the balance instead ((1.07 x 0.99)^n), the gap is $198,146.71.</p>
-    <div class="meta">
-      <h3>Formula</h3>
-      <p class="formula">without_fee = P(1 + r)^n; with_fee = P(1 + r - f)^n; gap = without_fee - with_fee (subtract first, round last)</p>
-      <h3>Assumptions</h3>
-      <ul>
-        <li>Fee is modeled as points subtracted from the annual return: (1 + r - f) each year.</li>
-        <li>Annual compounding; no additions or withdrawals; no taxes.</li>
-        <li>About &apos;$186,876 exact&apos;: for the base case ($100,000, 30 years, 7% vs 6%, yearly compounding, no additions, no taxes) the unrounded gap is $186,876.39; $186,876 is the whole-dollar display. If the fee is charged on the balance instead (1.07 x 0.99), the gap is $198,146.71.</li>
-        <li>Money rounds half away from zero to 2 decimals only at the end.</li>
-      </ul>
-      <h3>Citations</h3>
-      <ul>
-        <li><a href="https://www.sec.gov/investor/alerts/ib_fees_expenses.pdf" rel="noopener">SEC — How Fees and Expenses Affect Your Investment Portfolio</a>: &ldquo;Small ongoing fees can have a large effect on a portfolio over time.&rdquo;</li>
-        <li><a href="https://bellwetherpartners.github.io/tools/rules-engine/#fee-drag">Bellwether Partners — Rules Engine: fee drag</a>: This calculator: fee drag formula, assumptions and worked example.</li>
-      </ul>
-    </div>
-    <div class="funnel">
-      <p>You just measured one cost. Bellwether Desk checks each order against the limits you wrote.</p>
-      <a class="btn" href="https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=site&amp;utm_medium=rules_engine&amp;utm_campaign=fee_drag" rel="noopener">Get the Desk · $29</a>
-    </div>
-  </article>
+<h2 id="rebalance">Rebalancing check</h2>
+<p>Enter what you hold and the weights you chose. The check compares each one with your own band and shows the distance back to target.</p>
+<form class="calc" id="r" autocomplete="off"><fieldset><legend>Holdings</legend><div id="r-rows"></div><button type="button" class="add" id="r-add">Add a holding</button></fieldset>
+<label for="r-band">Your band (percentage points either side of target)</label><input id="r-band" type="number" inputmode="decimal" min="0" step="any" value="5"></form>
+<p class="err" id="r-err" role="alert"></p>
+<div id="r-res" aria-live="polite"><p class="say" id="r-say"></p><div class="scroll" id="r-table"></div></div>
+<details class="how"><summary>Formula, limits and sources</summary>
+<p>Drift = current weight − target weight, in percentage points. If any holding has drifted by the full band or more, amount to target = target weight × total − current value for every holding. Taxes and trading costs are not included.</p>
+<p>Source: <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing">Investor.gov (SEC), Rebalancing</a>. Compare methods in <a href="https://bellwetherpartners.github.io/guides/portfolio-rebalancing-calendar-vs-threshold/">calendar vs threshold rebalancing</a>.</p></details>
 
-  <!-- ============================================================ -->
-  <!-- Tool 2: rebalance_check                                       -->
-  <!-- ============================================================ -->
-  <article class="tool" id="rebalance-check">
-    <span class="tag">Tool 2 · rebalance_check</span>
-    <h2>Rebalance check</h2>
-    <p>Compare what you hold with your target weights and see whether any band is breached.</p>
-    <div class="calc">
-      <div class="table-wrap">
-        <table class="rows" aria-label="Holdings and target weights">
-          <thead><tr><th>Asset</th><th>Value ($)</th><th>Target (%)</th><th><span class="sr-only">Remove</span></th></tr></thead>
-          <tbody id="rb-rows"></tbody>
-        </table>
-      </div>
-      <button type="button" class="add" id="rb-add">Add asset</button>
-      <div class="row">
-        <div><label for="rb-band">Band (percentage points, 0–100 exclusive)</label><input id="rb-band" type="number" inputmode="decimal" min="0.01" max="99.99" step="0.1" value="5"></div>
-      </div>
-      <p class="controls-help">Every holding needs a target; leave a target blank to see the <code>missing_target</code> check. Targets must sum to 100%.</p>
-    </div>
-    <div id="rb-error" class="error" role="alert" hidden></div>
-    <div class="out" aria-live="polite">
-      <div>Total value<b id="rb-total">$112.00</b><small>Sum of holdings</small></div>
-      <div>Band breached<b id="rb-breach">No</b><small>Any |drift_points| &gt;= band_points</small></div>
-      <div>Output label<b>amount to target</b><small>A gap to the target, not an order</small></div>
-    </div>
-    <p id="rb-say" class="detail-summary">No band is breached. The amount to target is 0 for every holding.</p>
-    <div class="table-wrap">
-      <table class="result" aria-label="Rebalance check result">
-        <thead><tr><th>Asset</th><th class="num">Value</th><th class="num">Actual</th><th class="num">Target</th><th class="num">Drift (pts)</th><th class="num">Amount to target</th></tr></thead>
-        <tbody id="rb-body">
-          <tr><td>stocks</td><td class="num">$72.00</td><td class="num">64.29%</td><td class="num">60.00%</td><td class="num">4.29</td><td class="num">$0.00</td></tr>
-          <tr><td>bonds</td><td class="num">$40.00</td><td class="num">35.71%</td><td class="num">40.00%</td><td class="num">-4.29</td><td class="num">$0.00</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">Label: <strong>amount to target</strong>. Positive means the holding is below its target; negative means it is above. It is a gap to the target, not an order. Amounts net to zero before rounding.</p>
-    <div class="meta">
-      <h3>Formula</h3>
-      <p class="formula">drift_points = (value / total - target) x 100; band_breached = any |drift_points| &gt;= band_points; amount_to_target = target x total - value if breached, else 0 (amounts net to zero before rounding)</p>
-      <h3>Assumptions</h3>
-      <ul>
-        <li>Inputs: holdings {asset: value &gt;= 0}; targets {asset: decimal, sum = 1}; band_points greater than 0 and less than 100.</li>
-        <li>Every holding needs a target; a holding with no target returns error targets.&lt;asset&gt;, code missing_target.</li>
-        <li>Targets must sum to 1; otherwise the tool returns error targets, code must_sum_to_1.</li>
-        <li>amount_to_target = target x total - value if any band is breached, else 0. Amounts net to zero before rounding.</li>
-        <li>Output is labelled &apos;amount to target&apos;. It is a gap to the target, not an order.</li>
-        <li>Money and percentages round half away from zero to 2 decimals only at the end.</li>
-      </ul>
-      <h3>Citations</h3>
-      <ul>
-        <li><a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/rebalancing" rel="noopener">SEC Investor.gov — Rebalancing</a>: &ldquo;Rebalancing returns a portfolio to its original asset allocation mix.&rdquo;</li>
-        <li><a href="https://bellwetherpartners.github.io/guides/portfolio-rebalancing-calendar-vs-threshold/" rel="noopener">Bellwether Partners — How often should you rebalance? Calendar vs threshold rules</a>: Calendar against threshold rules, a worked 60/40 drift example, and how to keep trading costs and taxes down.</li>
-        <li><a href="https://bellwetherpartners.github.io/tools/rules-engine/#rebalance-check">Bellwether Partners — Rules Engine: rebalance check</a>: This calculator: drift, band breach and amount-to-target formula.</li>
-      </ul>
-    </div>
-    <div class="funnel">
-      <p>You have the drift. Bellwether Desk keeps your targets and bands in one offline file.</p>
-      <a class="btn" href="https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=site&amp;utm_medium=rules_engine&amp;utm_campaign=rebalance_check" rel="noopener">Get the Desk · $29</a>
-    </div>
-  </article>
-
-  <!-- ============================================================ -->
-  <!-- Tool 3: wash_sale_window                                      -->
-  <!-- ============================================================ -->
-  <article class="tool" id="wash-sale-window">
-    <span class="tag">Tool 3 · wash_sale_window</span>
-    <h2>Wash sale window</h2>
-    <p>The 61-day window around a loss sale and which replacement purchases disallow the loss. The tool does not judge whether securities are substantially identical: you state whether the replacement is the same security.</p>
-    <div class="calc">
-      <div class="row">
-        <div><label for="ws-date">Sale date</label><input id="ws-date" type="date" value="2026-12-10"></div>
-        <div><label for="ws-shares">Shares sold</label><input id="ws-shares" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
-        <div><label for="ws-loss">Loss per share ($)</label><input id="ws-loss" type="number" inputmode="decimal" min="0" step="0.01" value="10"></div>
-        <div><label for="ws-same">Same security?</label>
-          <select id="ws-same">
-            <option value="">Not stated</option>
-            <option value="true" selected>Yes</option>
-            <option value="false">No</option>
-          </select>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="rows" aria-label="Replacement purchases">
-          <thead><tr><th>Purchase date</th><th>Shares</th><th>Price ($)</th><th>Account</th><th><span class="sr-only">Remove</span></th></tr></thead>
-          <tbody id="ws-rows"></tbody>
-        </table>
-      </div>
-      <button type="button" class="add" id="ws-add">Add replacement purchase</button>
-      <p class="controls-help">Leave out the original purchase of the shares that were sold. Same-day purchases with different account types return <code>same_day_order_ambiguous</code>.</p>
-    </div>
-    <div id="ws-error" class="error" role="alert" hidden></div>
-    <div class="out" aria-live="polite">
-      <div>Window<b id="ws-window">2026-11-10 to 2027-01-09</b><small>61 days, both ends included</small></div>
-      <div>Status<b id="ws-status">Wash sale matched</b><small>From the facts you state</small></div>
-      <div>Disallowed loss<b id="ws-disallowed">$600.00</b><small>Loss deferred or forfeited</small></div>
-      <div>Allowed loss<b id="ws-allowed">$400.00</b><small>Total loss minus disallowed</small></div>
-    </div>
-    <div id="ws-detail" class="detail"></div>
-    <p class="note">Not covered in v1: several loss sales, options, short sales, dividends reinvested without being listed as purchases, state tax. Spouse purchases disallow the loss and the basis is returned as &apos;not determined&apos;.</p>
-    <div class="meta">
-      <h3>Formula</h3>
-      <p class="formula">window = sale_date - 30 days to sale_date + 30 days (both ends included, 61 days); disallowed_loss = matched shares x loss_per_share; allowed_loss = total loss - disallowed_loss; taxable replacement basis per matched share = purchase price + loss_per_share</p>
-      <h3>Assumptions</h3>
-      <ul>
-        <li>same_security is stated by the caller; the tool never judges whether securities are substantially identical. If same_security is missing, status is &apos;not_determined&apos; and no dollar figure is returned.</li>
-        <li>Window is sale_date - 30 days to sale_date + 30 days, both ends included (61 days).</li>
-        <li>Replacement purchases in the window are matched earliest first until shares_sold is used up.</li>
-        <li>Taxable replacement: basis per matched share = purchase price + loss_per_share; the disallowed loss is added to basis.</li>
-        <li>IRA or Roth IRA replacement: the loss is disallowed, the amount is reported separately, and the IRA basis is not increased.</li>
-        <li>Spouse replacement: the loss is disallowed and the basis is returned as &apos;not determined&apos;.</li>
-        <li>Leave out the original purchase of the shares that were sold.</li>
-        <li>Not covered in v1: several loss sales, options, short sales, dividends reinvested without being listed as purchases, state tax.</li>
-        <li>Money rounds half away from zero to 2 decimals only at the end.</li>
-      </ul>
-      <h3>Citations</h3>
-      <ul>
-        <li><a href="https://www.law.cornell.edu/uscode/text/26/1091" rel="noopener">26 U.S.C. 1091(a) — Wash sale, core rule</a>: A loss is not deductible if substantially identical stock or securities are acquired within 30 days before or after the sale. 26 U.S.C. 1091(a). https://www.law.cornell.edu/uscode/text/26/1091</li>
-        <li><a href="https://www.law.cornell.edu/cfr/text/26/1.1091-1" rel="noopener">Treas. Reg. 1.1091-1(c), (d) — Matching order</a>: Replacement shares are matched in the order they were acquired, earliest first. Treas. Reg. 1.1091-1(c), (d). https://www.law.cornell.edu/cfr/text/26/1.1091-1</li>
-        <li><a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR9830aa50671aa9c/section-1.1091-2" rel="noopener">26 U.S.C. 1091(d); Treas. Reg. 1.1091-2(a) — Basis</a>: The basis of the replacement shares carries over the old basis, adjusted for the difference between the repurchase price and the sale price. 26 U.S.C. 1091(d); Treas. Reg. 1.1091-2(a). https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR9830aa50671aa9c/section-1.1091-2</li>
-        <li><a href="https://www.irs.gov/pub/irs-drop/rr-08-05.pdf" rel="noopener">Rev. Rul. 2008-5 — IRA replacement</a>: Buying the replacement in an IRA or Roth IRA still disallows the loss, and the IRA basis is not increased. Rev. Rul. 2008-5.</li>
-        <li><a href="https://www.irs.gov/publications/p550" rel="noopener">IRS Publication 550 (2025) — Wash Sales</a>: Spouse, controlled corporation, holding period: IRS Publication 550, &apos;Wash Sales&apos;. https://www.irs.gov/publications/p550</li>
-        <li><a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/wash-sales" rel="noopener">SEC Investor.gov — Wash Sales</a>: SEC, wash sale. https://www.investor.gov/introduction-investing/investing-basics/glossary/wash-sales</li>
-        <li><a href="https://bellwetherpartners.github.io/guides/wash-sale-rule/" rel="noopener">Bellwether Partners — The wash sale rule explained</a>: The 61-day window, spouse and IRA purchases, how the disallowed loss moves into basis, and how to harvest losses cleanly.</li>
-      </ul>
-      <p class="note">IRS Publication 550 (2025), &ldquo;Wash Sales&rdquo;, was read on 2026-12-24. It confirms the 30-day before-and-after window, IRA and Roth IRA acquisitions, spouse and controlled-corporation purchases, basis adjustment except for IRA acquisitions, and holding-period carryover. Treas. Reg. 1.1091-2(a) basis examples reproduce $110 and $90.</p>
-    </div>
-    <div class="funnel">
-      <p>Put the 30-day check in your written rules, before the next order.</p>
-      <a class="btn" href="https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=site&amp;utm_medium=rules_engine&amp;utm_campaign=wash_sale_window" rel="noopener">Get the Desk · $29</a>
-    </div>
-  </article>
-
-  <p class="disclaimer" id="disclaimer">Education only. Not investment or tax advice. Wash sale results depend on facts this tool cannot see. Check with a tax professional.</p>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <p class="serif" style="font-size:20px;color:#f7f3ea;margin:0">Bellwether Partners</p>
-    <p>Bellwether Partners · New York, New York. Independent financial publication on US equities, with Seoul real estate as a comparison case. Sourced, dated, education only.</p>
-    <p><a href="https://bellwetherpartners.github.io/guides/">Guides</a> · <a href="https://bellwetherpartners.github.io/tools/">Free tools</a> · <a href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a> · <a href="https://bellwetherpartners.github.io/shop/">Shop</a> · <a href="https://bellwetherpartners.github.io/notes/">Notes</a> · <a href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a> · <a href="https://bellwetherpartners.github.io/disclosure/">Disclosures</a> · <a href="https://bellwetherpartners.github.io/about/">About</a></p>
-    <p class="support">Prefer to back our independent research? <a href="https://bellwetherpartners.substack.com/?utm_source=rules_engine&amp;utm_medium=footer&amp;utm_campaign=support_research" rel="noopener">Read &amp; subscribe on Substack →</a></p>
-    <p>Education only. Not investment, tax, legal or real-estate advice, and not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or real-estate agent. Ad — some links on this site are affiliate links: Bellwether Partners may earn a commission if you sign up or buy through them, at no extra cost to you. <a href="https://bellwetherpartners.github.io/disclosure/">Disclosures</a>.</p>
-    <p>© 2026 Bellwether Partners</p>
-  </div>
-</footer>
-
+<div class="cta"><h3>Put the check before the order</h3><p>Bellwether Desk keeps your limits for each sleeve and position in one offline file, and asks five questions before every order. It does not calculate wash sales or fee drag.</p><p><a class="btn dark" href="https://bellwetherpartners.gumroad.com/l/bellwether-desk?utm_source=site&amp;utm_medium=rules_engine&amp;utm_campaign=rules_engine">Get the Desk · $29</a> <a href="https://bellwetherpartners.github.io/see-inside/bellwether-desk/">See inside first</a></p></div>
+<p class="how">For developers and AI agents: the same math as a <a href="https://bellwetherpartners.github.io/tools/rules-engine/rules-engine.mjs">JavaScript module</a> with a <a href="https://bellwetherpartners.github.io/tools/rules-engine/rules-engine.schema.json">JSON schema</a> and <a href="https://bellwetherpartners.github.io/tools/rules-engine/rules-engine.test.mjs">tests</a>. Free, no key.</p>
+<p class="disc">Education only. Not investment or tax advice, and not a recommendation to buy or sell any security. Wash sale results depend on facts this tool cannot see. Check with a tax professional. Bellwether Partners is not a registered investment adviser.</p>
 <script type="module">
 import { feeDrag, rebalanceCheck, washSaleWindow } from './rules-engine.mjs';
-
 const $ = (id) => document.getElementById(id);
-const moneyFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const wholeFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
-const fmtMoney = (n) => (n === null || n === undefined || typeof n !== 'number' || Number.isNaN(n)) ? '—' : moneyFmt.format(n);
-const fmtWhole = (n) => (n === null || n === undefined || typeof n !== 'number' || Number.isNaN(n)) ? '—' : wholeFmt.format(n);
-const fmtPct = (n) => `${Number(n).toFixed(2)}%`;
-
-function showError(el, res) {
-  if (res && res.error) {
-    el.hidden = false;
-    el.textContent = `Input error (${res.error.field}): ${res.error.message} [${res.error.code}]`;
-  } else {
-    el.hidden = true;
-    el.textContent = '';
-  }
+const usd = (x, d = 0) => (x < 0 ? '−' : '') + '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const cents = (x) => usd(x, Number.isInteger(x) ? 0 : 2);
+const val = (el) => (el.value.trim() === '' ? NaN : Number(el.value));
+const date = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+const WHY = {
+  principal: 'Starting amount must be more than zero.', years: 'Years must be a whole number from 1 to 100.',
+  gross_return: 'Return must be above −100% and no more than 100%.', annual_fee: 'Fee must be zero or more, and less than the money available to charge.',
+  band_points: 'Your band must be between 0 and 100 points.', targets: 'Your target weights must add up to 100%.', holdings: 'Enter a value for at least one holding.',
+  sale_date: 'Enter the full sale date.', shares_sold: 'Shares sold must be more than zero.', loss_per_share: 'Loss per share must be more than zero. A gain is never a wash sale.',
+  replacement_buys: 'You listed purchases in different accounts on the same day. The rule matches in the order you bought, so this tool cannot tell which one counts first.',
+};
+const PART = { date: 'the full date', shares: 'how many shares you bought', price: 'the price', account: 'the account' };
+class Stop extends Error {}
+const ok = (r) => { if (r.error) throw r.error; return r.result; };
+function explain(e) {
+  if (e instanceof Stop) return e.message;
+  if (!e.field) throw e;
+  const buy = e.field.match(/^replacement_buys\[(\d+)\]\.(\w+)/), key = e.field.split('.')[0];
+  if (buy) return `Purchase ${+buy[1] + 1}: enter ${PART[buy[2]] || 'every detail'}.`;
+  if (e.field.includes('.')) return `${e.field.slice(key.length + 1)}: ${key === 'targets' ? 'target' : 'value'} must be zero or more.`;
+  return WHY[e.field] || e.message;
 }
-function showMessage(el, text) {
-  el.hidden = false;
-  el.textContent = text;
+function run(p, fn) {
+  try { fn(); $(p + '-err').textContent = ''; $(p + '-res').hidden = false; }
+  catch (e) { $(p + '-err').textContent = explain(e); $(p + '-res').hidden = true; }
 }
+let uid = 0;
+function field(label, input) { const d = el('div'), l = el('label', label); input.id = 'x' + ++uid; l.htmlFor = input.id; d.append(l, input); return d; }
+function input(type, value, name) { const i = el('input'); i.type = type; i.value = value; i.dataset.k = name; if (type === 'number') { i.step = 'any'; i.min = 0; i.inputMode = 'decimal'; } return i; }
+function removable(row, box, update, what) { const b = el('button', 'Remove'); b.type = 'button'; b.setAttribute('aria-label', 'Remove this ' + what); b.onclick = () => { row.remove(); update(); }; row.append(b); box.append(row); }
+const read = (box) => [...box.children].map((row) => Object.fromEntries([...row.querySelectorAll('[data-k]')].map((i) => [i.dataset.k, i])));
+function table(heads, rows) { const t = el('table'), h = el('tr'); heads.forEach((x) => { const c = el('th', x); c.scope = 'col'; h.append(c); }); t.append(h); rows.forEach((r) => { const tr = el('tr'); r.forEach((x) => tr.append(el('td', x))); t.append(tr); }); return t; }
 
-/* ---------------- Fee drag ---------------- */
-function calcFeeDrag() {
-  const input = {
-    principal: parseFloat($('fd-principal').value),
-    years: parseFloat($('fd-years').value),
-    gross_return: parseFloat($('fd-return').value) / 100,
-    annual_fee: parseFloat($('fd-fee').value) / 100
-  };
-  const res = feeDrag(input);
-  showError($('fd-error'), res);
-  if (res.error) {
-    $('fd-without').textContent = '—';
-    $('fd-with').textContent = '—';
-    $('fd-gap').textContent = '—';
-    $('fd-display').textContent = '—';
-    $('fd-pct').textContent = '—';
-    return;
-  }
-  const r = res.result;
-  $('fd-without').textContent = fmtMoney(r.without_fee);
-  $('fd-with').textContent = fmtMoney(r.with_fee);
-  $('fd-gap').textContent = fmtMoney(r.gap);
-  $('fd-display').textContent = fmtWhole(r.gap_display);
-  $('fd-pct').textContent = `${r.gap_pct_of_without_fee.toFixed(2)}% of the no-fee total`;
+const ACC = { taxable: 'Taxable', ira: 'IRA / Roth', spouse: 'Spouse' };
+function addBuy(d, s, p, a) {
+  const row = el('div', undefined, 'line buy'), sel = el('select'); sel.dataset.k = 'account';
+  for (const k in ACC) { const o = el('option', ACC[k]); o.value = k; sel.append(o); } sel.value = a;
+  row.append(field('Date', input('date', d, 'date')), field('Shares', input('number', s, 'shares')), field('Price ($)', input('number', p, 'price')), field('Account', sel));
+  removable(row, $('w-buys'), wash, 'purchase');
 }
-['fd-principal', 'fd-years', 'fd-return', 'fd-fee'].forEach((id) => {
-  $(id).addEventListener('input', calcFeeDrag);
-  $(id).addEventListener('change', calcFeeDrag);
-});
-
-/* ---------------- Rebalance check ---------------- */
-function makeNumberInput(className, ariaLabel, value, min, max, step) {
-  const input = document.createElement('input');
-  input.className = className;
-  input.type = 'number';
-  input.inputMode = 'decimal';
-  input.setAttribute('aria-label', ariaLabel);
-  input.min = String(min);
-  if (max !== null && max !== undefined) input.max = String(max);
-  input.step = step || 'any';
-  input.value = value === null || value === undefined ? '' : String(value);
-  return input;
+function timeline(r, sale, buys) {
+  const D = 86400000, z = (s) => Date.parse(s + 'T00:00:00Z'), t0 = z(sale) - 42 * D, pos = (t) => ((t - t0) / (84 * D)) * 100, box = $('w-tl');
+  box.replaceChildren(el('div', undefined, 'bar'));
+  const w = el('div', undefined, 'win'); w.style.left = pos(z(r.window_start)) + '%'; w.style.width = pos(z(r.window_end)) - pos(z(r.window_start)) + '%'; box.append(w);
+  const m = el('div', undefined, 'm'); m.style.left = '50%'; box.append(m);
+  const lab = (text, left, top, tx) => { const s = el('span', text); s.style.cssText = `left:${left}%;top:${top}px;transform:translateX(${tx}%)`; box.append(s); };
+  lab('Sale', 50, 0, -50); lab(date(r.window_start), pos(z(r.window_start)), 54, 0); lab(date(r.window_end), pos(z(r.window_end)), 54, -100);
+  buys.forEach((b) => { const x = pos(z(b.date)); if (x >= 0 && x <= 100) { const n = el('div', undefined, 'm b'); n.style.left = x + '%'; box.append(n); } });
 }
-function makeRemoveButton(label) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'rm';
-  btn.setAttribute('aria-label', label);
-  btn.textContent = '×';
-  return btn;
-}
-function addRebalanceRow(asset = '', value = '', target = '') {
-  const tr = document.createElement('tr');
-  const td1 = document.createElement('td');
-  const assetInput = document.createElement('input');
-  assetInput.className = 'rb-asset';
-  assetInput.type = 'text';
-  assetInput.setAttribute('aria-label', 'Asset name');
-  assetInput.placeholder = 'asset';
-  assetInput.value = asset;
-  td1.appendChild(assetInput);
-
-  const td2 = document.createElement('td');
-  td2.appendChild(makeNumberInput('rb-value', 'Value in dollars', value, 0, null, 'any'));
-
-  const td3 = document.createElement('td');
-  td3.appendChild(makeNumberInput('rb-target', 'Target percent', target, 0, 100, 'any'));
-
-  const td4 = document.createElement('td');
-  td4.appendChild(makeRemoveButton('Remove asset'));
-
-  tr.append(td1, td2, td3, td4);
-  $('rb-rows').appendChild(tr);
-}
-function clearRebalance() {
-  $('rb-total').textContent = '—';
-  $('rb-breach').textContent = '—';
-  $('rb-say').textContent = 'Fix the input error to see the rebalance check.';
-  $('rb-body').textContent = '';
-}
-function calcRebalance() {
-  const errEl = $('rb-error');
-  const rows = Array.from($('rb-rows').querySelectorAll('tr'));
-  const holdings = {};
-  const targets = {};
-  const seen = new Set();
-  let anyRow = false;
-  let rowMessage = '';
-
-  for (const tr of rows) {
-    const asset = tr.querySelector('.rb-asset').value.trim();
-    const valueStr = tr.querySelector('.rb-value').value.trim();
-    const targetStr = tr.querySelector('.rb-target').value.trim();
-    if (!asset && !valueStr && !targetStr) continue;
-    anyRow = true;
-    if (!asset) { rowMessage = 'Every row needs an asset name.'; break; }
-    if (seen.has(asset)) { rowMessage = `Duplicate asset "${asset}". Use one row per asset.`; break; }
-    seen.add(asset);
-    holdings[asset] = valueStr === '' ? 0 : parseFloat(valueStr);
-    if (targetStr !== '') targets[asset] = parseFloat(targetStr) / 100;
-  }
-
-  if (!anyRow) {
-    showMessage(errEl, 'Add at least one holding with a value.');
-    clearRebalance();
-    return;
-  }
-  if (rowMessage) {
-    showMessage(errEl, rowMessage);
-    clearRebalance();
-    return;
-  }
-
-  const res = rebalanceCheck({
-    holdings,
-    targets,
-    band_points: parseFloat($('rb-band').value)
+function wash() {
+  run('w', () => {
+    const buys = read($('w-buys')).map((b) => ({ date: b.date.value, shares: val(b.shares), price: val(b.price), account: b.account.value }));
+    const same = { yes: true, no: false }[$('w-same').value], sale = $('w-date').value;
+    const r = ok(washSaleWindow({ sale_date: sale, shares_sold: val($('w-shares')), loss_per_share: val($('w-loss')), same_security: same, replacement_buys: buys }));
+    timeline(r, sale, buys); $('w-after').textContent = date(new Date(Date.parse(r.window_end + 'T00:00:00Z') + 864e5).toISOString().slice(0, 10)); $('w-lots').replaceChildren();
+    if (r.status === 'not_determined') { $('w-dis').textContent = $('w-ok').textContent = 'Depends'; $('w-say').textContent = 'The answer turns on whether the IRS would call the two securities substantially identical. Ask a tax professional before you count on the loss.'; return; }
+    $('w-dis').textContent = cents(r.disallowed_loss); $('w-ok').textContent = cents(r.allowed_loss);
+    if (r.status !== 'wash_sale') { $('w-say').textContent = !buys.length ? 'You listed no other purchases, so nothing triggers the rule yet.' : same ? 'None of the purchases you listed falls inside the window.' : 'You said it is a different security, so the listed purchases do not trigger the rule.'; return; }
+    const ira = r.ira_disallowed_loss;
+    $('w-say').textContent = `This is a wash sale. ${ira ? `${cents(ira)} of the loss was matched to an IRA purchase and is not added to any basis.` : r.matches.some((l) => l.account === 'taxable') ? 'The disallowed loss moves into the cost basis of the new shares, so the deduction is postponed.' : 'A purchase by your spouse counts too. This tool does not work out the basis in that case.'}`;
+    $('w-lots').append(table(['Purchase', 'Matched shares', 'Loss disallowed', 'New basis per share'], r.matches.map((l) => [`${date(l.date)} · ${ACC[l.account]}`, l.shares_matched.toLocaleString('en-US'), cents(l.loss_disallowed), typeof l.basis_per_share === 'number' ? usd(l.basis_per_share, 2) : l.account === 'ira' ? 'Not increased' : 'Not determined'])));
   });
-  if (res.error) {
-    showError(errEl, res);
-    clearRebalance();
-    return;
-  }
-  showError(errEl, res);
-
-  const r = res.result;
-  $('rb-total').textContent = fmtMoney(r.total);
-  $('rb-breach').textContent = r.band_breached ? 'Yes' : 'No';
-  $('rb-say').textContent = r.band_breached
-    ? 'A band is breached. The amount to target column shows each holding\u2019s gap to its target. Positive means below target; negative means above target.'
-    : 'No band is breached. The amount to target is 0 for every holding.';
-
-  const body = $('rb-body');
-  body.textContent = '';
-  for (const a of r.allocations) {
-    const tr = document.createElement('tr');
-    const cells = [
-      [a.asset, false],
-      [fmtMoney(a.value), true],
-      [fmtPct(a.actual_pct), true],
-      [fmtPct(a.target_pct), true],
-      [a.drift_points.toFixed(2), true],
-      [fmtMoney(a.amount_to_target), true]
-    ];
-    for (const [text, isNum] of cells) {
-      const td = document.createElement('td');
-      if (isNum) td.className = 'num';
-      td.textContent = text;
-      tr.appendChild(td);
-    }
-    body.appendChild(tr);
-  }
 }
-$('rb-rows').addEventListener('input', calcRebalance);
-$('rb-rows').addEventListener('change', calcRebalance);
-$('rb-rows').addEventListener('click', (event) => {
-  const btn = event.target.closest('.rm');
-  if (!btn) return;
-  const tr = btn.closest('tr');
-  if (tr) {
-    tr.remove();
-    calcRebalance();
-  }
-});
-$('rb-add').addEventListener('click', () => {
-  addRebalanceRow();
-  calcRebalance();
-});
-$('rb-band').addEventListener('input', calcRebalance);
-$('rb-band').addEventListener('change', calcRebalance);
-
-/* ---------------- Wash sale window ---------------- */
-function addWashBuyRow(buy = { date: '', shares: '', price: '', account: 'taxable' }) {
-  const tr = document.createElement('tr');
-
-  const tdDate = document.createElement('td');
-  const dateInput = document.createElement('input');
-  dateInput.className = 'ws-bdate';
-  dateInput.type = 'date';
-  dateInput.setAttribute('aria-label', 'Purchase date');
-  dateInput.value = buy.date || '';
-  tdDate.appendChild(dateInput);
-
-  const tdShares = document.createElement('td');
-  tdShares.appendChild(makeNumberInput('ws-bshares', 'Shares bought', buy.shares, 0, null, 'any'));
-
-  const tdPrice = document.createElement('td');
-  tdPrice.appendChild(makeNumberInput('ws-bprice', 'Purchase price in dollars', buy.price, 0, null, '0.01'));
-
-  const tdAccount = document.createElement('td');
-  const select = document.createElement('select');
-  select.className = 'ws-baccount';
-  select.setAttribute('aria-label', 'Account');
-  [['taxable', 'Taxable'], ['ira', 'IRA'], ['spouse', 'Spouse']].forEach(([value, label]) => {
-    const opt = document.createElement('option');
-    opt.value = value;
-    opt.textContent = label;
-    select.appendChild(opt);
+function fee() {
+  run('f', () => {
+    const r = ok(feeDrag({ principal: val($('f-p')), years: val($('f-y')), gross_return: val($('f-r')) / 100, annual_fee: val($('f-f')) / 100 }));
+    $('f-gap').textContent = usd(r.gap_display); $('f-with').textContent = usd(r.with_fee); $('f-no').textContent = usd(r.without_fee);
+    $('f-say').textContent = `The fee takes ${r.gap_pct_of_without_fee}% of what you would have had with no fee.`;
   });
-  select.value = buy.account || 'taxable';
-  tdAccount.appendChild(select);
-
-  const tdRemove = document.createElement('td');
-  tdRemove.appendChild(makeRemoveButton('Remove purchase'));
-
-  tr.append(tdDate, tdShares, tdPrice, tdAccount, tdRemove);
-  $('ws-rows').appendChild(tr);
 }
-function clearWashSale() {
-  $('ws-window').textContent = '—';
-  $('ws-status').textContent = '—';
-  $('ws-disallowed').textContent = '—';
-  $('ws-allowed').textContent = '—';
-  $('ws-detail').textContent = '';
+function addHold(n, v, t) {
+  const row = el('div', undefined, 'line hold');
+  row.append(field('Name', input('text', n, 'name')), field('Value ($)', input('number', v, 'value')), field('Target (%)', input('number', t, 'target')));
+  removable(row, $('r-rows'), reb, 'holding');
 }
-function addParagraph(parent, className, text) {
-  const p = document.createElement('p');
-  p.className = className;
-  p.textContent = text;
-  parent.appendChild(p);
-  return p;
+function reb() {
+  run('r', () => {
+    const holdings = {}, targets = {};
+    read($('r-rows')).forEach((x, i) => { const n = x.name.value.trim() || `Holding ${i + 1}`; if (Object.hasOwn(targets, n)) throw new Stop('Two holdings have the same name. Rename one or combine them.'); holdings[n] = val(x.value); targets[n] = val(x.target) / 100; });
+    const band = val($('r-band')), r = ok(rebalanceCheck({ holdings, targets, band_points: band }));
+    $('r-say').textContent = r.band_breached ? `At least one holding has reached your ${band}-point band.` : `Every holding is inside your ${band}-point band.`;
+    const sign = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
+    $('r-table').replaceChildren(table(['Holding', 'Now', 'Drift (points)', 'Amount to target'], r.allocations.map((a) => [a.asset, a.actual_pct.toFixed(2) + '%', sign(a.drift_points), a.amount_to_target > 0 ? '+' + cents(a.amount_to_target) : cents(a.amount_to_target)])));
+  });
 }
-function renderWashDetail(r) {
-  const detail = $('ws-detail');
-  detail.textContent = '';
-
-  if (r.status === 'not_determined') {
-    addParagraph(detail, 'note', 'Same security was not stated. The tool does not judge whether securities are substantially identical, so no dollar figure is returned.');
-    return;
-  }
-
-  const summary = document.createElement('p');
-  summary.className = 'detail-summary';
-  const parts = [
-    ['Total loss', fmtMoney(r.total_loss)],
-    ['Matched shares', String(r.shares_matched)],
-    ['Unmatched shares', String(r.shares_unmatched)],
-    ['Taxable basis added', fmtMoney(r.taxable_basis_increase)],
-    ['IRA disallowed (no basis increase)', fmtMoney(r.ira_disallowed_loss)],
-    ['Spouse disallowed (basis not determined)', fmtMoney(r.spouse_disallowed_loss)]
-  ];
-  summary.textContent = parts.map(([label, value]) => `${label}: ${value}`).join(' · ');
-  detail.appendChild(summary);
-
-  if (r.matches.length > 0) {
-    const wrap = document.createElement('div');
-    wrap.className = 'table-wrap';
-    const table = document.createElement('table');
-    table.className = 'result';
-    table.setAttribute('aria-label', 'Wash sale matches');
-    const thead = document.createElement('thead');
-    const headRow = document.createElement('tr');
-    ['Purchase date', 'Account', 'Shares matched', 'Purchase price', 'Loss disallowed', 'Basis per share'].forEach((label, i) => {
-      const th = document.createElement('th');
-      th.textContent = label;
-      if (i >= 2) th.className = 'num';
-      headRow.appendChild(th);
-    });
-    thead.appendChild(headRow);
-    table.appendChild(thead);
-
-    const tbody = document.createElement('tbody');
-    for (const m of r.matches) {
-      const tr = document.createElement('tr');
-      const basisText = m.basis_per_share === null
-        ? 'Not increased (IRA)'
-        : (m.basis_per_share === 'not determined' ? 'Not determined' : fmtMoney(m.basis_per_share));
-      const cells = [
-        [m.date, false],
-        [m.account, false],
-        [String(m.shares_matched), true],
-        [fmtMoney(m.purchase_price), true],
-        [fmtMoney(m.loss_disallowed), true],
-        [basisText, true]
-      ];
-      for (const [text, isNum] of cells) {
-        const td = document.createElement('td');
-        if (isNum) td.className = 'num';
-        td.textContent = text;
-        tr.appendChild(td);
-      }
-      tbody.appendChild(tr);
-    }
-    table.appendChild(tbody);
-    wrap.appendChild(table);
-    detail.appendChild(wrap);
-  } else {
-    addParagraph(detail, 'note', 'No replacement purchases fall inside the 61-day window.');
-  }
-}
-function calcWashSale() {
-  const errEl = $('ws-error');
-  const sameValue = $('ws-same').value;
-  const input = {
-    sale_date: $('ws-date').value,
-    shares_sold: parseFloat($('ws-shares').value),
-    loss_per_share: parseFloat($('ws-loss').value)
-  };
-  if (sameValue !== '') input.same_security = sameValue === 'true';
-
-  const buys = [];
-  for (const tr of Array.from($('ws-rows').querySelectorAll('tr'))) {
-    const date = tr.querySelector('.ws-bdate').value;
-    const sharesStr = tr.querySelector('.ws-bshares').value.trim();
-    const priceStr = tr.querySelector('.ws-bprice').value.trim();
-    const account = tr.querySelector('.ws-baccount').value;
-    if (!date && !sharesStr && !priceStr) continue;
-    buys.push({
-      date,
-      shares: sharesStr === '' ? NaN : parseFloat(sharesStr),
-      price: priceStr === '' ? NaN : parseFloat(priceStr),
-      account
-    });
-  }
-  input.replacement_buys = buys;
-
-  const res = washSaleWindow(input);
-  if (res.error) {
-    showError(errEl, res);
-    clearWashSale();
-    return;
-  }
-  showError(errEl, res);
-
-  const r = res.result;
-  $('ws-window').textContent = `${r.window_start} to ${r.window_end}`;
-
-  if (r.status === 'not_determined') {
-    $('ws-status').textContent = 'Not determined';
-    $('ws-disallowed').textContent = '—';
-    $('ws-allowed').textContent = '—';
-    renderWashDetail(r);
-    return;
-  }
-
-  $('ws-status').textContent = r.status === 'wash_sale' ? 'Wash sale matched' : 'No wash sale matched';
-  $('ws-disallowed').textContent = fmtMoney(r.disallowed_loss);
-  $('ws-allowed').textContent = fmtMoney(r.allowed_loss);
-  renderWashDetail(r);
-}
-$('ws-rows').addEventListener('input', calcWashSale);
-$('ws-rows').addEventListener('change', calcWashSale);
-$('ws-rows').addEventListener('click', (event) => {
-  const btn = event.target.closest('.rm');
-  if (!btn) return;
-  const tr = btn.closest('tr');
-  if (tr) {
-    tr.remove();
-    calcWashSale();
-  }
-});
-$('ws-add').addEventListener('click', () => {
-  addWashBuyRow();
-  calcWashSale();
-});
-['ws-date', 'ws-shares', 'ws-loss', 'ws-same'].forEach((id) => {
-  $(id).addEventListener('input', calcWashSale);
-  $(id).addEventListener('change', calcWashSale);
-});
-
-/* ---------------- Init ---------------- */
-addRebalanceRow('stocks', 72, 60);
-addRebalanceRow('bonds', 40, 40);
-calcRebalance();
-
-addWashBuyRow({ date: '2026-12-28', shares: 60, price: 41, account: 'taxable' });
-calcWashSale();
-
-calcFeeDrag();
+addBuy('2026-12-28', 60, 41, 'taxable'); addHold('Stocks', 72000, 60); addHold('Bonds', 40000, 40);
+$('w-add').onclick = () => { addBuy($('w-date').value, 10, 40, 'taxable'); wash(); };
+$('r-add').onclick = () => { addHold('', 0, 0); reb(); };
+for (const [id, fn] of [['w', wash], ['f', fee], ['r', reb]]) { $(id).addEventListener('input', fn); $(id).addEventListener('submit', (e) => e.preventDefault()); fn(); }
 </script>
-</body>
-</html>
+</article></div><div class="foot"><div class="wrap"><p class="serif" style="font-size:20px;color:#f7f3ea;margin:0">Bellwether Partners</p>
+<p>Bellwether Partners · New York, New York. Independent financial publication on US equities, with Seoul real estate as a comparison case. Sourced, dated, education only.</p>
+<p><a href="https://bellwetherpartners.github.io/guides/">Guides</a> · <a href="https://bellwetherpartners.github.io/tools/">Free tools</a> · <a href="https://bellwetherpartners.github.io/tools/desk-stack/">Desk Stack</a> · <a href="https://bellwetherpartners.github.io/shop/">Shop</a> · <a href="https://seouldecoded.substack.com">Newsletter</a> · <a href="https://www.youtube.com/@BellwetherPartners">YouTube</a> · <a href="https://x.com/Bellwether_Ptnr">X</a> · <a href="https://www.instagram.com/bellwether_partners/">Instagram</a> · <a href="https://bellwetherpartners.github.io/studio/">Studio</a> · <a href="https://bellwetherpartners.github.io/arbiter/">Arbiter</a> · <a href="https://bellwetherpartners.github.io/about/">About</a></p>
+<p class="support">Prefer to back our independent research? <a href="https://bellwetherpartners.substack.com/?utm_source=rules_engine&amp;utm_medium=footer&amp;utm_campaign=support_research" rel="noopener">Read &amp; subscribe on Substack →</a></p><p>Bellwether Partners is an independent financial publication. Education only. Not investment, tax, legal or real-estate advice, and not a recommendation to buy or sell any security or property. Bellwether Partners is not a registered investment adviser, broker or real-estate agent. Ad — some links on this site are affiliate links: Bellwether Partners may earn a commission if you sign up or buy through them, at no extra cost to you. <a href="https://bellwetherpartners.github.io/disclosure/">Disclosures</a>.</p><p>© 2026 Bellwether Partners</p></div></div></body></html>
