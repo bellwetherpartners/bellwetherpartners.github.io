@@ -110,6 +110,34 @@
   ],
   "products": [
     {
+      "id": "mandatebench",
+      "sku": "mandatebench",
+      "gumroad_product_id": "xbbidd",
+      "name": "MandateBench — Filing-Agent Grader · Q3 2026 Full Pack (120 tasks)",
+      "price": 299.00,
+      "currency": "USD",
+      "price_type": "fixed",
+      "url": "https://bellwetherpartners.gumroad.com/l/mandatebench",
+      "as_of": "2026-12-26",
+      "summary": "A ground-truth test pack for software that reads SEC 13F filings: 120 verified SEC 13F QA tasks across 17 trap families, built from 24 SEC EDGAR Form 13F filings (incl. Wellington Q3 2026 13F-HR/A), with a deterministic Python 3 stdlib grader. Ships a 120/120 perfect baseline and a 5/120 (4.2%) mock buggy baseline.",
+      "metrics": {
+        "tasks": 120,
+        "trap_families": 17,
+        "sec_edgar_filings": 24,
+        "grader": "deterministic Python 3 stdlib",
+        "perfect_baseline": "120/120",
+        "mock_buggy_baseline": "5/120 (4.2%)"
+      },
+      "format": "ZIP (65.7 KB): JSONL task pack, answers, buggy baseline, grade.py, SOURCES_120.md, README, LICENSE",
+      "topics": [
+        "AI evaluation",
+        "SEC 13F",
+        "LLM evaluation",
+        "SEC filings"
+      ],
+      "publisher_note": "MandateBench Research. Engineering evaluation data only — not investment, legal, or tax advice; not affiliated with the U.S. SEC."
+    },
+    {
       "id": "13f-conviction-pack",
       "sku": "13f-conviction-pack",
       "name": "The 13F Conviction Pack — 2026 Q3",
