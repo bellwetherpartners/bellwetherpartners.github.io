@@ -8,7 +8,7 @@ Bellwether Partners is not a registered investment adviser, broker, asset manage
 - Location: New York, New York
 - Website: https://bellwetherpartners.github.io/
 - Machine-readable catalog (JSON): https://bellwetherpartners.github.io/data/bellwether-catalog.json
-- Catalog date: 2026-12-24
+- Catalog date: 2026-12-26
 
 ## Citation policy
 
@@ -82,8 +82,9 @@ Agents may show the product name, price, format and preview link, then hand the 
 
 ## Shop: digital tools, workbooks and field guides
 
-Instant digital downloads delivered by Gumroad. Prices in USD, as of 2026-12-24. Education only — not investment advice.
+Instant digital downloads delivered by Gumroad. Prices in USD, as of 2026-12-26. Education only — not investment advice.
 
+- [The 13F Conviction Pack — 2026 Q3 — $39](https://bellwetherpartners.gumroad.com/l/13f-conviction-pack): Six verified Q3 2026 SEC Form 13F-HR books (Berkshire Hathaway, Appaloosa, Duquesne, Bridgewater, Citadel, Pershing Square) in one 4-tab Excel workbook, with a blank Write-Your-Own-13F concentration calculator and a 3-page Year-End 5-Line Check guide PDF. XLSX + PDF. Our own product. Machine-readable data: https://bellwetherpartners.github.io/api/v1/13f/index.json
 - [Bellwether Desk — $29](https://bellwetherpartners.gumroad.com/l/bellwether-desk): Set your own limits for each sleeve and position, then run a five-question check before every order. Includes a watchlist and a decision journal. Offline HTML file. Preview: https://bellwetherpartners.github.io/see-inside/bellwether-desk/
 - [Portfolio Risk Map — $29](https://bellwetherpartners.gumroad.com/l/portfolio-risk-map): See where your money doubles up, which positions carry the risk, and what a shock could cost. Offline HTML file; opens with sample data.
 - [The American Old Money Ledger — Private Edition — $49](https://bellwetherpartners.gumroad.com/l/old-money-ledger): Twelve rules American fortunes kept, each with a real moment from American financial history and a page to write your own version. 25-page printable PDF. Education and history only.
@@ -99,6 +100,13 @@ Instant digital downloads delivered by Gumroad. Prices in USD, as of 2026-12-24.
 - [Free Rulebook Starter — $0](https://bellwetherpartners.gumroad.com/l/rulebook-check-lite): Four chapters of the Rulebook plus a worksheet: the rules that stop the most expensive mistakes. Offline HTML file; free.
 - [Seoul Home Field Guide — $29](https://bellwetherpartners.gumroad.com/l/seoul-home-field-guide): A Seoul home-hunting field guide for newcomers: jeonse safety checks, 2025–27 foreign-buyer rules, documents and Korean housing vocabulary. Offline HTML file.
 - [Seoul Redevelopment Navigator — $15](https://bellwetherpartners.gumroad.com/l/seoul-redevelopment-navigator): Seoul reconstruction and redevelopment stages with a timeline estimator, contribution calculator, 25-point checklist and 25-term glossary. Korean with English terms. Offline HTML file.
+
+## 13F data (machine-readable JSON)
+
+Static, read-only JSON for SEC Form 13F-HR holdings (Q3 2026: period 2026-09-30, filed 2026-11-16). CC BY 4.0 — attribute "Bellwether Partners, New York, New York". Education only — not investment advice.
+
+- [13F API index](https://bellwetherpartners.github.io/api/v1/13f/index.json): Endpoint list, the six verified Q3 2026 managers (CIK, accession, reported value, top-1 / top-5 / top-10 share) and the limits of a 13F.
+- [Berkshire Hathaway — 13F-HR, Q3 2026](https://bellwetherpartners.github.io/api/v1/13f/berkshire-2026-q3.json): $304.2B reported value, 27 issuers, top 5 = 71.54% of the reported book. Each figure carries its SEC EDGAR filing URL.
 
 ## The Arbiter (luxury travel editorial)
 

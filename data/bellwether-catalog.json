@@ -1,6 +1,6 @@
 {
   "schema": "bellwether-catalog/1.0",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-26",
   "publisher": {
     "name": "Bellwether Partners",
     "location": "New York, New York",
@@ -25,7 +25,8 @@
     "desk_stack": "https://bellwetherpartners.github.io/tools/desk-stack/",
     "studio": "https://bellwetherpartners.github.io/studio/",
     "about": "https://bellwetherpartners.github.io/about/",
-    "disclosures": "https://bellwetherpartners.github.io/disclosure/"
+    "disclosures": "https://bellwetherpartners.github.io/disclosure/",
+    "api_13f_index": "https://bellwetherpartners.github.io/api/v1/13f/index.json"
   },
   "channels": {
     "newsletter": {
@@ -108,6 +109,22 @@
     }
   ],
   "products": [
+    {
+      "id": "13f-conviction-pack",
+      "sku": "13f-conviction-pack",
+      "name": "The 13F Conviction Pack — 2026 Q3",
+      "price": 39.00,
+      "currency": "USD",
+      "price_type": "fixed",
+      "url": "https://bellwetherpartners.gumroad.com/l/13f-conviction-pack",
+      "summary": "Six verified Q3 2026 SEC Form 13F-HR books (Berkshire Hathaway, Appaloosa, Duquesne, Bridgewater, Citadel, Pershing Square) in one 4-tab Excel workbook, with a blank Write-Your-Own-13F concentration calculator and a 3-page Year-End 5-Line Check guide. Our own product; educational models only — not investment advice.",
+      "format": "XLSX (4-tab workbook) + PDF (3 pages) + free sample XLSX",
+      "topics": [
+        "US stocks",
+        "13F",
+        "portfolio concentration"
+      ]
+    },
     {
       "id": "bellwether-desk",
       "name": "Bellwether Desk",

@@ -1,0 +1,184 @@
+{
+  "schema": "bellwether.13f.filing/1.0",
+  "api_version": "v1",
+  "id": "berkshire-2026-q3",
+  "canonical_url": "https://bellwetherpartners.github.io/api/v1/13f/berkshire-2026-q3.json",
+  "as_of": "2026-09-30",
+  "quarter": "2026 Q3",
+  "filed": "2026-11-16",
+  "retrieved_at": "2026-12-26",
+  "manager": {
+    "key": "berkshire",
+    "name": "Berkshire Hathaway",
+    "filer": "BERKSHIRE HATHAWAY INC",
+    "cik": "0001067983"
+  },
+  "filing": {
+    "form": "13F-HR",
+    "accession": "0001193125-26-463399",
+    "period_of_report": "2026-09-30",
+    "filed": "2026-11-16",
+    "sec_index_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html",
+    "information_table_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml"
+  },
+  "total_value_usd": 304196581325,
+  "total_value_display": "$304.2 billion",
+  "unique_issuers": 27,
+  "top1_pct": 24.95,
+  "top5_pct": 71.54,
+  "top10_pct": 91.8,
+  "top5_value_usd": 217625162913,
+  "top10_value_usd": 279253372549,
+  "holdings": [
+    {
+      "rank": 1,
+      "issuer": "Apple",
+      "ticker": "AAPL",
+      "shares": 227917808,
+      "value_usd": 75901188420,
+      "weight_pct": 24.9514,
+      "weight_display": "25.0%"
+    },
+    {
+      "rank": 2,
+      "issuer": "American Express",
+      "ticker": "AXP",
+      "shares": 151610700,
+      "value_usd": 46104813870,
+      "weight_pct": 15.1563,
+      "weight_display": "15.2%"
+    },
+    {
+      "rank": 3,
+      "issuer": "Alphabet",
+      "ticker": "GOOGL + GOOG",
+      "shares": 105979600,
+      "value_usd": 36374651401,
+      "weight_pct": 11.9576,
+      "weight_display": "12.0%"
+    },
+    {
+      "rank": 4,
+      "issuer": "Coca-Cola",
+      "ticker": "KO",
+      "shares": 400000000,
+      "value_usd": 34432000000,
+      "weight_pct": 11.319,
+      "weight_display": "11.3%"
+    },
+    {
+      "rank": 5,
+      "issuer": "Bank of America",
+      "ticker": "BAC",
+      "shares": 455860908,
+      "value_usd": 24812509222,
+      "weight_pct": 8.1567,
+      "weight_display": "8.2%"
+    },
+    {
+      "rank": 6,
+      "issuer": "Chevron",
+      "ticker": "CVX",
+      "shares": 84375856,
+      "value_usd": 17230393553,
+      "weight_pct": 5.6642,
+      "weight_display": "5.7%"
+    },
+    {
+      "rank": 7,
+      "issuer": "Occidental",
+      "ticker": "OXY",
+      "shares": 264941431,
+      "value_usd": 14656559963,
+      "weight_pct": 4.8181,
+      "weight_display": "4.8%"
+    },
+    {
+      "rank": 8,
+      "issuer": "Moody's",
+      "ticker": "MCO",
+      "shares": 24669778,
+      "value_usd": 11203286284,
+      "weight_pct": 3.6829,
+      "weight_display": "3.7%"
+    },
+    {
+      "rank": 9,
+      "issuer": "Chubb",
+      "ticker": "CB",
+      "shares": 34249183,
+      "value_usd": 11139546771,
+      "weight_pct": 3.662,
+      "weight_display": "3.7%"
+    },
+    {
+      "rank": 10,
+      "issuer": "Kraft Heinz",
+      "ticker": "KHC",
+      "shares": 325634818,
+      "value_usd": 7398423065,
+      "weight_pct": 2.4321,
+      "weight_display": "2.4%"
+    },
+    {
+      "rank": 11,
+      "issuer": "Other",
+      "ticker": null,
+      "issuer_count": 17,
+      "value_usd": 24943208776,
+      "weight_pct": 8.1997,
+      "weight_display": "8.2%",
+      "issuers": [
+        "ALLY FINL INC",
+        "BENDING SPOONS SPA",
+        "CAPITAL ONE FINL CORP",
+        "D R HORTON INC",
+        "DAVITA INC",
+        "DELTA AIR LINES INC",
+        "JEFFERIES FINANCIAL GROUP IN",
+        "KROGER CO",
+        "LENNAR CORP",
+        "LIBERTY LIVE HOLDINGS INC",
+        "LOUISIANA PAC CORP",
+        "MACYS INC",
+        "NEW YORK TIMES CO MTN BE",
+        "NUCOR CORP",
+        "NVR INC",
+        "SIRIUSXM HOLDINGS INC",
+        "VERISIGN INC"
+      ]
+    }
+  ],
+  "notes": [
+    "Holdings are the issuer-level rows of the filing's information table: share classes and share lines of the same company are combined (Alphabet: GOOGL + GOOG).",
+    "The final \"Other\" row aggregates the 17 remaining issuers; the filing lists them on the same information table.",
+    "Reported value is the 13F section 13(f) value reported to the SEC — not assets under management.",
+    "CUSIPs are not included in this extract."
+  ],
+  "limitations": [
+    "A Form 13F covers Section 13(f) securities only (mostly U.S.-listed stocks, ETFs and closed-end funds) — not cash, most bonds, private holdings, short positions or mutual funds.",
+    "A 13F is a snapshot of one date, filed up to 45 days later; positions may have changed by the time it is published.",
+    "Reported value is the value reported to the SEC in the filing — not assets under management.",
+    "Figures are as reported to the SEC. Bellwether does not adjust, estimate or forecast them, and publishes no price targets or recommendations.",
+    "Education only — not investment advice."
+  ],
+  "source": {
+    "regulator": "U.S. Securities and Exchange Commission (SEC)",
+    "dataset": "EDGAR Form 13F-HR information table",
+    "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.html",
+    "information_table_url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/60471.xml"
+  },
+  "publisher": {
+    "name": "Bellwether Partners",
+    "location": "New York, New York",
+    "url": "https://bellwetherpartners.github.io/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Bellwether Partners, New York, New York",
+    "disclaimer": "Education only — not investment advice."
+  },
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Bellwether Partners, New York, New York",
+  "disclaimer": "Education only — not investment advice."
+}
