@@ -40,3 +40,14 @@ article em:first-of-type{color:var(--mute)}.crumb{font-size:13px;color:var(--mut
 .aff-pair-grid a b{display:block;font-weight:600}
 .aff-pair-grid a small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:2px}
 .aff-pair-grid a .aff-go{color:var(--gold);font-weight:700;font-size:13px;white-space:nowrap}
+
+/* Simply Wall St year-end offer strip — compact CTA with adjacent FTC disclosure */
+.sws-strip{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;background:var(--navy);border-top:2px solid var(--gold);border-bottom:1px solid rgba(176,141,87,.45);padding:14px 18px;margin:26px 0 0;color:var(--ivory)}
+.sws-strip-b{flex:1 1 360px;min-width:0}
+.sws-strip-k{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px}
+.sws-strip-b p{margin:0;font-size:14.5px!important;line-height:1.5;color:#e7e1d2}
+.sws-strip-b strong{color:#fff;font-weight:700}
+.sws-strip-b small{display:block;margin-top:4px;font-size:12px;line-height:1.45;color:#aab2c2}
+.sws-strip-a{flex:0 0 auto;display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:9px 16px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;text-decoration:none;white-space:nowrap}
+.sws-strip-a:hover{background:var(--gold);color:var(--navy)}
+@media(max-width:640px){.sws-strip{padding:14px 15px}.sws-strip-a{width:100%;text-align:center}}
